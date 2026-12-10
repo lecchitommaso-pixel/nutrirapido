@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NutriRapido – piani dieta veloci</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mute:#6b7385;--line:#e3e6ec;--acc:#2f7d5b;--acc2:#e8f3ee;--warn:#c98a00;--bad:#c0392b;--ok:#2f7d5b;--p:#3b6fd8;--c:#d98c1f;--f:#b0479a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;display:flex;align-items:center;gap:16px;padding:0 16px;height:52px;position:sticky;top:0;z-index:20}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.3px}
+nav{display:flex;gap:4px}
+nav button{background:transparent;border:0;color:#d7ebe2;font-size:14px;padding:8px 12px;border-radius:6px;cursor:pointer}
+nav button.on,nav button:hover{background:rgba(255,255,255,.16);color:#fff}
+main{padding:16px;max-width:1400px;margin:0 auto}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:6px;cursor:pointer}
+button:hover{border-color:#b9c0cc}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri:hover{filter:brightness(1.08)}
+button.dang{color:var(--bad)}
+button.sm{padding:3px 7px;font-size:12px}
+button.ic{border:0;background:transparent;padding:2px 5px;color:var(--mute)}
+button.ic:hover{color:var(--ink);background:#eef0f4}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd3bb;border-color:var(--acc)}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mute{color:var(--mute)}
+.small{font-size:12px}
+h2{font-size:17px;margin:0 0 10px}
+h3{font-size:15px;margin:0}
+.list .it{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between}
+.list .it:hover{background:#f0f2f5}
+.list .it.on{background:var(--acc2);font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.days{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.days button{min-width:92px;text-align:left;line-height:1.2}
+.days button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.days button small{display:block;font-size:11px;opacity:.8}
+.totbar{position:sticky;top:52px;z-index:10;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.meter .lab{display:flex;justify-content:space-between;font-size:12px}
+.meter .lab b{font-size:15px}
+.bar{height:8px;background:#eceff3;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.st-ok{color:var(--ok)}.st-warn{color:var(--warn)}.st-bad{color:var(--bad)}
+.bar i.st-ok{background:var(--ok)}.bar i.st-warn{background:var(--warn)}.bar i.st-bad{background:var(--bad)}
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}
+.meal{padding:10px 12px}
+.meal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px}
+.meal .hd .acts{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.meal td input.g{width:64px;text-align:right;padding:3px 5px}
+.meal tfoot td{font-weight:600;border-bottom:0}
+.adder{position:relative;margin-top:6px;display:flex;gap:6px}
+.adder input.q{flex:1}
+.adder input.qg{width:70px;text-align:right}
+.dd{position:absolute;left:0;right:80px;top:100%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:30;max-height:300px;overflow:auto}
+.dd div{padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.dd div.on,.dd div:hover{background:var(--acc2)}
+.dd div span{color:var(--mute);font-size:12px;white-space:nowrap}
+.pc{color:var(--p)}.cc{color:var(--c)}.fc{color:var(--f)}
+.alts{font-size:12px;color:var(--mute);font-style:italic}
+.sugg{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff8e6;border:1px solid #f0d58a;font-size:13px}
+.sugg ul{margin:4px 0 6px 18px;padding:0}
+.note{width:100%;margin-top:6px;font-size:12px;resize:vertical;min-height:28px}
+.modal-bg{position:fixed;inset:0;background:rgba(20,25,35,.45);display:flex;align-items:flex-start;justify-content:center;z-index:100;padding-top:6vh}
+.modal{background:#fff;border-radius:12px;width:min(760px,94vw);max-height:86vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{display:flex;justify-content:space-between}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);padding:5px 9px;border-radius:20px;color:var(--ink);font-size:13px;cursor:pointer}
+.tag{display:inline-block;font-size:11px;background:#eef0f4;border-radius:10px;padding:1px 7px;color:var(--mute)}
+.sub tr:hover td{background:var(--acc2);cursor:pointer}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:9px 16px;border-radius:8px;z-index:200;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.week td,.week th{font-size:12px}
+.week tr.on td{background:var(--acc2)}
+.week tr{cursor:pointer}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  header,main,.modal-bg,.toast{display:none!important}
+  #print{display:block;font-size:12px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print h1{font-size:20px;margin:0}
+  #print .ph{display:flex;justify-content:space-between;border-bottom:2px solid #2f7d5b;padding-bottom:8px;margin-bottom:12px}
+  #print .pday{page-break-inside:avoid;margin-bottom:14px}
+  #print .pday h2{font-size:15px;background:#e8f3ee;padding:4px 8px;margin:0 0 6px;border-radius:4px}
+  #print .pmeal{margin:0 0 6px 0}
+  #print .pmeal b{display:block;margin-bottom:2px}
+  #print table td,#print table th{padding:2px 6px;border-bottom:1px solid #ddd}
+  #print .pb{page-break-before:always}
+}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.meals{grid-template-columns:1fr}.meters{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥗 NutriRapido</h1>
+  <nav id="nav">
+    <button data-v="pazienti">Pazienti</button>
+    <button data-v="piano">Piano dieta</button>
+    <button data-v="modelli">Modelli</button>
+    <button data-v="alimenti">Alimenti</button>
+    <button data-v="impostazioni">Impostazioni e backup</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   NutriRapido – prototipo. Tutti i dati restano in questo browser
+   (localStorage). Fare backup regolari da "Impostazioni e backup".
+   ============================================================ */
+
+// --- Database alimenti di partenza (valori per 100 g di parte edibile, indicativi:
+// --- verificare/aggiornare con le tabelle CREA o BDA-IEO). nome|categoria|kcal|prot|carb|grassi|fibra
+const BASE_FOODS = `
+Pasta di semola (cruda)|Cereali e derivati|353|10.9|79.1|1.4|2.7
+Pasta integrale (cruda)|Cereali e derivati|324|13.4|66.2|2.5|8
+Pasta all'uovo (cruda)|Cereali e derivati|366|13|70|4|2.5
+Riso brillato (crudo)|Cereali e derivati|332|6.7|80.4|0.4|1
+Riso integrale (crudo)|Cereali e derivati|337|7.5|77.4|1.9|1.9
+Riso basmati (crudo)|Cereali e derivati|350|8|78|0.6|1
+Pane comune|Cereali e derivati|289|8.1|66.9|0.5|3.1
+Pane integrale|Cereali e derivati|224|7.5|48.5|1.3|6.5
+Pane di segale|Cereali e derivati|219|8.3|45.4|1.7|6.5
+Fette biscottate|Cereali e derivati|408|11.3|82.3|6|3.5
+Fette biscottate integrali|Cereali e derivati|385|13|72|6|9
+Gallette di riso|Cereali e derivati|380|8|81|3|2
+Gallette di mais|Cereali e derivati|380|8|81|2.5|3
+Fiocchi d'avena|Cereali e derivati|372|13.5|60|7|10
+Corn flakes|Cereali e derivati|361|6.6|87.4|0.7|3.8
+Muesli|Cereali e derivati|363|9.7|66|5.8|7
+Crackers|Cereali e derivati|428|9.4|80|10|3
+Crackers integrali|Cereali e derivati|410|11|68|10|8
+Grissini|Cereali e derivati|431|12.3|68.4|13.9|3.5
+Farro (crudo)|Cereali e derivati|335|15|67|2.5|7
+Orzo perlato (crudo)|Cereali e derivati|319|10.4|70.5|1.4|9.2
+Quinoa (cruda)|Cereali e derivati|368|14|64|6|7
+Cous cous (crudo)|Cereali e derivati|362|12.8|77|0.6|5
+Grano saraceno (crudo)|Cereali e derivati|343|13|71|3.4|10
+Gnocchi di patate|Cereali e derivati|133|3.2|30|0.2|1.6
+Piadina|Cereali e derivati|310|8|50|9|2
+Pizza margherita|Cereali e derivati|271|11|37|9|2
+Farina tipo 00|Cereali e derivati|340|11|77.3|0.7|2.2
+Patate|Tuberi|85|2.1|18|1|1.6
+Patate dolci|Tuberi|86|1.6|20|0.1|3
+Ceci secchi|Legumi|316|21.8|46.9|4.9|13.6
+Lenticchie secche|Legumi|291|22.7|51.1|2.5|13.8
+Lenticchie decorticate secche|Legumi|325|24|56|1.5|8
+Fagioli borlotti secchi|Legumi|291|20.2|47.5|2|17.3
+Fagioli cannellini secchi|Legumi|279|23.4|45.5|1.6|17.6
+Piselli surgelati|Legumi|70|5.5|9|0.6|6
+Ceci in scatola (sgocciolati)|Legumi|120|7|16|2.4|5
+Fagioli in scatola (sgocciolati)|Legumi|91|6|14|0.5|5
+Lenticchie in scatola (sgocciolate)|Legumi|92|7|14|0.4|5
+Edamame|Legumi|121|12|9|5|5
+Tofu|Legumi|120|13|2|7|1
+Hummus di ceci|Legumi|177|8|14|10|6
+Pasta di legumi (cruda)|Legumi|340|24|52|2.5|9
+Petto di pollo|Carne|100|23.3|0|0.8|0
+Petto di tacchino|Carne|107|24|0|1.2|0
+Coscia di pollo (senza pelle)|Carne|121|19|0|5|0
+Manzo magro|Carne|108|21.3|0|2.6|0
+Macinato di bovino magro (5%)|Carne|137|21|0|5|0
+Vitello magro|Carne|92|20.7|0|1|0
+Lonza di maiale|Carne|146|21|0|6.8|0
+Coniglio|Carne|118|20|0|4.3|0
+Cavallo|Carne|105|21|0.5|2|0
+Prosciutto crudo sgrassato|Salumi|145|27.8|0.3|3.7|0
+Prosciutto cotto sgrassato|Salumi|132|22.2|1|4.4|0
+Bresaola|Salumi|151|32|0.4|2|0
+Fesa di tacchino (affettato)|Salumi|105|20|1|2|0
+Speck|Salumi|303|28|0.5|20.9|0
+Salame|Salumi|392|26.7|1|31.6|0
+Mortadella|Salumi|288|14.7|1|25|0
+Merluzzo|Pesce|71|17|0|0.3|0
+Salmone fresco|Pesce|185|18.4|1|12|0
+Salmone affumicato|Pesce|147|25.4|0|4.5|0
+Tonno fresco|Pesce|159|21.5|0.1|8.1|0
+Tonno al naturale (sgocciolato)|Pesce|103|25.1|0|0.3|0
+Tonno sott'olio (sgocciolato)|Pesce|192|25.2|0|10.1|0
+Orata|Pesce|121|19.7|1|4.6|0
+Spigola (branzino)|Pesce|82|16.5|0.6|1.5|0
+Sogliola|Pesce|83|16.9|0.8|1.4|0
+Pesce spada|Pesce|109|16.9|1|4.2|0
+Sgombro|Pesce|170|17|0.5|11.1|0
+Alici|Pesce|96|16.8|1.5|2.6|0
+Gamberi|Pesce|71|13.6|2.9|0.6|0
+Calamari|Pesce|68|12.6|0.6|1.7|0
+Polpo|Pesce|57|10.6|1.4|1|0
+Cozze|Pesce|84|11.7|3.4|2.7|0
+Uovo intero|Uova|128|12.4|0|8.7|0
+Albume|Uova|43|10.7|0|0|0
+Tuorlo|Uova|325|15.8|0|29.1|0
+Latte intero|Latte e yogurt|64|3.3|4.9|3.6|0
+Latte parzialmente scremato|Latte e yogurt|46|3.5|5|1.5|0
+Latte scremato|Latte e yogurt|36|3.6|5.3|0.2|0
+Yogurt bianco intero|Latte e yogurt|66|3.8|4.3|3.9|0
+Yogurt bianco magro|Latte e yogurt|43|3.4|4|0.9|0
+Yogurt greco 0%|Latte e yogurt|57|10|4|0.4|0
+Yogurt greco intero (5%)|Latte e yogurt|93|9|3|5|0
+Skyr|Latte e yogurt|63|11|4|0.2|0
+Kefir|Latte e yogurt|52|3.3|4.5|2|0
+Bevanda di soia|Latte e yogurt|39|3.3|2.5|1.8|0.5
+Bevanda di avena|Latte e yogurt|45|1|6.7|1.5|0.8
+Bevanda di mandorla (senza zucchero)|Latte e yogurt|15|0.5|0.3|1.2|0.3
+Parmigiano Reggiano|Formaggi|392|33|0|28.4|0
+Grana Padano|Formaggi|384|33|0|28|0
+Mozzarella vaccina|Formaggi|253|18.7|0.7|19.5|0
+Mozzarella light|Formaggi|163|19|1|9|0
+Ricotta vaccina|Formaggi|146|8.8|3.5|10.9|0
+Fiocchi di latte|Formaggi|98|11|3.4|4.3|0
+Stracchino|Formaggi|300|18.5|0|25.1|0
+Feta|Formaggi|250|15.6|1.5|20.2|0
+Scamorza|Formaggi|334|25|1|25|0
+Formaggio spalmabile light|Formaggi|150|8|4|11|0
+Zucchine|Verdure|11|1.3|1.4|0.1|1.2
+Pomodori|Verdure|17|1.2|2.8|0.2|1
+Pomodorini ciliegino|Verdure|20|1|3.5|0.2|1.3
+Lattuga|Verdure|15|1.4|2.2|0.3|1.5
+Rucola|Verdure|28|2.6|3.9|0.3|0.9
+Spinaci|Verdure|31|3.4|2.9|0.7|1.9
+Broccoli|Verdure|27|3|3.1|0.4|3.1
+Cavolfiore|Verdure|25|3.2|2.7|0.2|2.4
+Cavolo cappuccio|Verdure|19|1.4|2.5|0.1|2.6
+Carote|Verdure|35|1.1|7.6|0.2|3.1
+Peperoni|Verdure|22|0.9|4.2|0.3|1.9
+Melanzane|Verdure|18|1.1|2.6|0.1|2.6
+Finocchi|Verdure|9|1.2|1|0|2.2
+Cetrioli|Verdure|14|0.7|1.8|0.5|0.8
+Fagiolini|Verdure|18|2.1|2.4|0.1|2.9
+Asparagi|Verdure|29|3.6|3.3|0.2|2.1
+Carciofi|Verdure|22|2.7|2.5|0.2|5.5
+Cipolle|Verdure|28|1|5.7|0.1|1
+Funghi champignon|Verdure|20|3|1|0.3|2.3
+Zucca|Verdure|18|1.1|3.5|0.1|1
+Bietole|Verdure|17|1.3|2.8|0.1|1.2
+Radicchio rosso|Verdure|13|1.4|1.6|0.1|3
+Insalata mista|Verdure|17|1.5|2.5|0.3|1.8
+Minestrone di verdure surgelato|Verdure|34|2|5|0.3|3
+Passata di pomodoro|Verdure|30|1.3|6|0.2|1.5
+Mela|Frutta|53|0.2|13.7|0.1|2
+Pera|Frutta|35|0.3|8.8|0.1|3.8
+Banana|Frutta|65|1.2|15.4|0.3|1.8
+Arancia|Frutta|34|0.7|7.8|0.2|1.6
+Clementine|Frutta|37|0.9|8.7|0.2|1.2
+Kiwi|Frutta|44|1.2|9|0.6|2.2
+Fragole|Frutta|27|0.9|5.3|0.4|1.6
+Pesca|Frutta|27|0.8|6.1|0.1|1.6
+Albicocche|Frutta|28|0.4|6.8|0.1|1.5
+Uva|Frutta|61|0.5|15.6|0.1|1.5
+Ananas|Frutta|40|0.5|10|0|1
+Mirtilli|Frutta|25|0.9|5.1|0.2|3.1
+Frutti di bosco misti|Frutta|40|1|7|0.3|5
+Anguria|Frutta|16|0.4|3.7|0|0.2
+Melone|Frutta|33|0.8|7.4|0.2|0.7
+Ciliegie|Frutta|38|0.8|9|0.1|1.3
+Prugne|Frutta|42|0.5|10.5|0.1|1.5
+Datteri secchi|Frutta|253|2.7|63.1|0.6|8.7
+Uvetta|Frutta|283|1.9|72|0.6|5
+Avocado|Frutta|160|2|1.8|14.7|6.7
+Mandorle|Frutta secca e semi|603|22|4.6|55.3|12.7
+Noci|Frutta secca e semi|654|15.2|7|65.2|6.7
+Nocciole|Frutta secca e semi|655|13.8|6.1|64.1|8.1
+Anacardi|Frutta secca e semi|594|17|30|46|3.3
+Pistacchi|Frutta secca e semi|608|18.1|8.1|56.1|10.6
+Arachidi tostate|Frutta secca e semi|598|25|8.5|50|8
+Burro di arachidi|Frutta secca e semi|588|25|12|50|6
+Semi di chia|Frutta secca e semi|486|17|8|31|34
+Semi di zucca|Frutta secca e semi|559|30|5|49|6
+Semi di lino|Frutta secca e semi|534|18|2|42|27
+Olio extravergine d'oliva|Oli e grassi|899|0|0|99.9|0
+Olio di semi|Oli e grassi|899|0|0|99.9|0
+Burro|Oli e grassi|758|0.8|1.1|83.4|0
+Olive verdi|Oli e grassi|142|0.8|1|15|3
+Pesto alla genovese|Oli e grassi|520|5|4|54|1
+Zucchero|Dolci e altro|392|0|104.5|0|0
+Miele|Dolci e altro|304|0.6|80.3|0|0
+Marmellata|Dolci e altro|222|0.5|58.7|0|1
+Confettura extra senza zuccheri aggiunti|Dolci e altro|150|0.5|38|0|1.5
+Biscotti secchi|Dolci e altro|416|6.6|84.8|7.9|2.5
+Biscotti frollini|Dolci e altro|457|7|70|18|2
+Cornetto semplice|Dolci e altro|410|7.5|52|20|2
+Cioccolato fondente 70%|Dolci e altro|540|8|33|42|11
+Cacao amaro in polvere|Dolci e altro|355|20.4|11.5|25.6|30
+Proteine whey (polvere)|Dolci e altro|380|78|7|6|0
+`;
+
+// --- Banca dati svizzera dei valori nutritivi V7.1 (USAV/BLV, naehrwertdaten.ch, licenza aperta con citazione della fonte).
+// --- Selezione di alimenti generici, nomi tradotti in italiano. idSvizzero|nome|categoria|kcal|prot|carb|grassi|fibra
+const CH_FOODS = `
+10536|Sciroppo d'agave|Dolci e altro|310|0.1|76.2|0.5|0.2
+14093|Sciroppo d'acero|Dolci e altro|271|0|67.2|0.2|0
+13466|Alga nori, essiccata|Verdure|255|31.5|10.5|1.6|36.3
+13398|Amaranto, cotto|Cereali e derivati|119|5|18.1|2.1|3.5
+13397|Amaranto, crudo|Cereali e derivati|376|15.8|56.8|7|11
+868|Amaretti (secchi)|Dolci e altro|464|8.8|76.7|13|2.6
+14095|Ananas al naturale in scatola, con succo|Frutta|59|0.4|13.6|0.1|0.9
+617|Ananas sciroppato, sgocciolato|Frutta|70|0.5|15.9|0.1|1.6
+377|Ananas, crudo|Frutta|52|0.5|11.7|0.1|1.2
+435|Mela essiccata|Frutta|264|1.4|55.4|1.6|11.2
+378|Mela, cruda|Frutta|52|0.3|11.6|0.3|1.4
+628|Purea di mela senza zucchero|Frutta|55|0.3|11.7|0.3|2.1
+621|Albicocche sciroppate, sgocciolate|Frutta|62|0.9|13.7|0.1|1.4
+469|Albicocche secche|Frutta|239|2.9|59.1|0.5|8.3
+379|Albicocche, crude|Frutta|44|0.8|9|0.1|1.7
+1653|Melanzane, al vapore|Verdure|21|1.1|2.4|0.1|2.7
+349|Melanzane, crude|Verdure|21|1.1|2.4|0.1|2.7
+380|Avocado, crudo|Frutta secca e semi|158|1.6|1.2|15.1|5.5
+741|Banana essiccata|Frutta|273|3|60.2|1|5.5
+381|Banana, cruda|Frutta|90|1.1|19.7|0.2|2.7
+271|Noci|Frutta secca e semi|709|15.7|6.9|67.3|6.7
+13402|Olio di noci|Oli e grassi|900|0|0|100|0
+1119|Frutti di bosco (media), crudi|Frutta|43|0.9|7|0.5|3.7
+382|Pera, cruda|Frutta|54|0.5|10.9|0.3|2.9
+433|Pera essiccata|Frutta|288|2.3|59.7|1.4|13.5
+1164|Verdure a foglia (media), lessate|Verdure|22|1.3|2.6|0.3|2.1
+1127|Insalata a foglia (media), cruda|Verdure|17|1.3|1.6|0.3|1.3
+1191|Formaggio erborinato (media)|Formaggi|370|19.1|0.1|32.6|0
+1004|Cavolfiore, al vapore|Verdure|26|1.8|2.1|0.7|2
+350|Cavolfiore, crudo|Verdure|26|1.8|2.1|0.7|2
+13388|Fagioli (tutte le varietà), lessati|Legumi|111|7.7|14.5|0.6|8.5
+13387|Fagioli (tutte le varietà), secchi|Legumi|305|20.9|40.7|1.5|22.6
+1009|Fagiolini, al vapore|Verdure|33|2|4.3|0.2|3.1
+353|Fagiolini, crudi|Verdure|32|1.9|4.1|0.2|3
+705|Bresaola|Salumi|155|32.4|0.4|2.6|0
+613|Brie|Formaggi|297|21.4|0|23.5|0
+1005|Broccoli, al vapore|Verdure|35|3.3|2.9|0.5|2.8
+351|Broccoli, crudi|Verdure|39|3.6|3.2|0.6|3.2
+383|More, crude|Frutta|47|1.1|6.5|0.7|5.2
+10446|Pane (media)|Cereali e derivati|264|9.2|44.6|4.6|3.7
+421|Grano saraceno, decorticato|Cereali e derivati|341|13.1|62.4|3.1|5.8
+420|Farina di grano saraceno|Cereali e derivati|343|12|65.4|2.8|4.7
+14115|Burger vegano di soia o piselli, crudo|Legumi|197|18|4.1|11.1|4.3
+14297|Burro salato|Oli e grassi|732|0.7|0.7|80.7|0
+836|Cornetto al burro|Cereali e derivati|432|8.7|43.5|24.2|2.6
+834|Cornetto integrale|Cereali e derivati|365|6.8|37.3|19.7|5.2
+529|Latticello|Latte e yogurt|34|3.4|4|0.5|0
+275|Anacardi|Frutta secca e semi|619|21.5|23.2|48.1|3.6
+1037|Champignon, stufati|Verdure|29|4.2|1.2|0.3|2.3
+375|Champignon, crudi|Verdure|25|3.7|1.1|0.3|1.9
+629|Champignon in scatola|Verdure|19|2.2|0.5|0.3|2.5
+13457|Semi di chia|Frutta secca e semi|482|21.4|1.8|34.1|40.9
+447|Indivia belga, cruda|Verdure|20|1.1|2.8|0.2|1.2
+437|Cavolo cinese, crudo|Verdure|14|1.4|1.2|0.2|1.1
+458|Radicchio rosso, crudo|Verdure|19|1.4|1.6|0.1|3
+14008|Cookie al cioccolato|Dolci e altro|502|6.5|59|25.9|3.4
+715|Coppa|Salumi|319|28.8|0.3|22.5|0
+940|Corn flakes|Cereali e derivati|376|7.6|81.5|1.2|4.4
+758|Cotechino|Salumi|450|17.2|0|42.3|0
+1093|Prosciutto cotto|Salumi|93|15.7|0.6|3.1|0
+14191|Cous cous, cotto|Cereali e derivati|158|5|31|1|2.3
+384|Datteri secchi|Frutta|287|2.4|64.7|0.4|7.5
+1041|Farina di farro, tipo 1100|Cereali e derivati|348|14.3|65|2.2|5.7
+1042|Farina di farro integrale|Cereali e derivati|345|15|58|2.5|15.3
+1043|Farina di farro bianca, tipo 550|Cereali e derivati|348|13.3|68.2|1.6|4
+13350|Merluzzo, filetto al vapore|Pesce|74|17|0|0.6|0
+285|Merluzzo, crudo|Pesce|78|18.1|0|0.6|0
+14160|Edamame, sgusciati, surgelati|Verdure|143|11.5|5.1|7.4|5.5
+14301|Castagne arrostite|Frutta secca e semi|210|3.9|41.1|1.7|7.1
+272|Castagne, crude|Frutta secca e semi|190|2.9|36.5|1.9|7.5
+765|Pesce persico, crudo|Pesce|79|18|0|0.7|0
+376|Finferli, crudi|Verdure|24|2.3|0.2|0.5|4.7
+459|Lattuga iceberg, cruda|Verdure|15|0.8|2.1|0.2|1
+555|Emmental|Formaggi|407|28.4|0|32.6|0
+467|Indivia, cruda|Verdure|16|1.8|1.2|0.2|1.2
+630|Piselli in scatola|Verdure|87|4.8|12.8|0.8|5
+1010|Piselli, al vapore|Verdure|99|7.6|12.5|0.8|5.8
+369|Piselli freschi, crudi|Verdure|90|6.9|11.3|0.7|5.3
+14219|Piselli surgelati|Verdure|81|5.3|10.8|0.7|5.3
+13389|Piselli secchi|Legumi|331|21.3|51.9|1.7|11.6
+13390|Piselli secchi, lessati|Legumi|137|9|21.2|0.7|5
+385|Fragole, crude|Frutta|38|0.6|6|0.4|3.8
+282|Arachidi|Frutta secca e semi|623|26.1|14.8|49.1|8.6
+596|Olio di arachidi|Oli e grassi|900|0|0|100|0
+13400|Cavolo riccio (kale), crudo|Verdure|44|4.3|2.5|0.9|4.2
+13401|Cavolo riccio (kale), stufato|Verdure|44|4.3|2.6|0.9|4.2
+387|Fichi secchi|Frutta|267|3.1|55.9|1.2|10
+386|Fichi, crudi|Frutta|71|1.2|13.5|0.5|4.1
+1008|Finocchi, al vapore|Verdure|22|1|2.5|0.4|2.4
+352|Finocchi, crudi|Verdure|23|1|2.6|0.4|2.6
+13345|Pesce (media), filetto al vapore|Pesce|123|17.9|0|5.8|0
+1098|Pesce (media), crudo|Pesce|124|19.1|0|5.3|0
+1169|Bastoncini di pesce, al forno|Pesce|251|16.7|17.6|12.4|0.8
+773|Bastoncini di pesce, surgelati|Pesce|232|15.5|15.5|11.9|0.7
+1111|Carne (media), cruda|Carne|140|21.5|0|6|0
+13351|Passera, filetto al vapore|Pesce|78|15.5|0|1.8|0
+481|Passera, cruda|Pesce|80|16.5|0|1.6|0
+13349|Trota, lessata|Pesce|115|16.6|0|5.4|0
+13976|Trota affumicata|Pesce|177|23.4|0|9.3|0
+289|Trota, cruda|Pesce|127|17.7|0|6.2|0
+567|Formaggio fresco cremoso (doppia panna)|Formaggi|351|11.1|4.5|32.1|0
+14207|Formaggio spalmabile (20% grassi)|Formaggi|226|7.5|1.4|21.2|0
+1123|Frutta (media), cruda|Frutta|56|0.7|11.5|0.3|2.1
+1120|Frutta secca essiccata (media)|Frutta|278|2.5|60.5|1.1|8.2
+14293|Gamberi sgusciati, lessati|Pesce|86|19|0|1.1|0
+766|Gamberi sgusciati, crudi|Pesce|74|16.6|0|0.8|0
+1108|Pollame senza pelle (media), crudo|Carne|114|22.9|0.1|2.5|0
+1109|Pollame con pelle (media), crudo|Carne|161|20|0|9|0
+1105|Carne macinata mista, cruda|Carne|183|20.1|0|11.4|0
+13317|Carne macinata mista, cotta|Carne|205|24.4|0|12|0
+14145|Macinato vegano di soia o piselli, crudo|Legumi|167|14.8|5|8.4|6.2
+14193|Verdure (media), lessate|Verdure|28|1.2|4|0.3|2
+1152|Verdure (media), crude|Verdure|29|1.3|4.3|0.3|2
+739|Fiocchi d'orzo|Cereali e derivati|333|8.5|66.1|1.5|10.3
+1104|Straccetti di carne (media), crudi|Carne|111|22.5|0.2|2.3|0
+14146|Straccetti vegani di soia o piselli, crudi|Legumi|139|20.7|3.5|3.3|6.5
+14138|Fiocchi di cereali integrali e riso, naturali|Cereali e derivati|382|8.5|80.7|1.5|5.6
+1696|Fiocchi di cereali (media)|Cereali e derivati|352|11.5|63.5|3.7|9.5
+13488|Barretta di cereali, senza copertura|Dolci e altro|418|8.2|64|13|6
+483|Gorgonzola|Formaggi|357|19|0.1|31.2|0
+13882|Melagrana, cruda|Frutta|81|1.4|14.3|1.2|2.3
+388|Pompelmo, crudo|Frutta|39|0.9|8|0.2|0.9
+530|Groviera (Gruyère)|Formaggi|394|26.4|0|32|0
+491|Cetriolini sott'aceto|Verdure|14|0.7|2.1|0.1|1
+354|Cetrioli, crudi|Verdure|12|0.7|1.8|0|0.8
+198|Fiocchi d'avena|Cereali e derivati|381|13.5|59.5|7.5|10.5
+14114|Bevanda d'avena, naturale|Latte e yogurt|47|0.5|7.8|1.5|0.2
+769|Crusca d'avena|Cereali e derivati|371|18.5|50.8|7|15.4
+13399|Latte parzialmente scremato 1,5%, UHT|Latte e yogurt|46|3.2|4.8|1.5|0
+191|Burro light (50% grassi)|Oli e grassi|391|4.8|3.5|39.8|0
+833|Pane semibianco|Cereali e derivati|240|9.4|46.4|1.1|3.7
+1193|Formaggio duro/semiduro (media)|Formaggi|395|26.6|0|32.1|0
+14192|Grano duro precotto, cotto|Cereali e derivati|149|5.9|27.4|0.9|3.8
+423|Semola di grano duro|Cereali e derivati|347|13.3|66.8|1.6|6.3
+270|Nocciole|Frutta secca e semi|661|16.4|10.1|59.5|9.7
+703|Crema spalmabile nocciole e cacao|Dolci e altro|549|6|55.9|32.8|2.7
+14108|Olio di nocciola|Oli e grassi|900|0|0|100|0
+753|Halibut, crudo|Pesce|118|20.6|0|3.9|0
+14101|Mirtilli liofilizzati|Frutta|338|6.1|56.4|4.4|24.4
+389|Mirtilli, crudi|Frutta|51|0.9|10.6|0.2|1.5
+390|Lamponi, crudi|Frutta|44|1.2|5.8|0.8|4.3
+691|Prosciutto cotto (coscia)|Salumi|104|20.2|0.7|2.3|0
+487|Cervo (media), crudo|Carne|112|20.6|0|3.3|0
+422|Miglio, decorticato|Cereali e derivati|360|10.6|68.8|3.9|3.8
+938|Fiocchi di miglio integrali|Cereali e derivati|360|10.6|68.8|3.9|3.9
+472|Miele millefiori|Dolci e altro|306|0.4|76|0|0
+1070|Uovo intero, sodo|Uova|156|14|0.3|10.9|0
+290|Uovo intero, crudo|Uova|140|12.6|0.3|9.8|0
+410|Tuorlo d'uovo, crudo|Uova|349|16.4|0.3|31.3|0
+411|Albume d'uovo, crudo|Uova|45|10.8|0.4|0|0
+1134|Legumi (media), lessati|Legumi|127|9.6|14|1.9|7.7
+1133|Legumi (media), secchi|Legumi|335|25.1|37.7|4.9|19.8
+505|Fiocchi di latte (cottage cheese)|Formaggi|100|12.4|2.4|4.5|0
+58|Yogurt bifidus, bianco|Latte e yogurt|66|4|4.5|3.6|0
+590|Yogurt magro aromatizzato, con dolcificanti|Latte e yogurt|47|4.4|7|0.1|0
+588|Yogurt magro alla frutta, con dolcificanti|Latte e yogurt|49|4.5|7|0.1|0.9
+14204|Yogurt intero cremoso, bianco|Latte e yogurt|114|3.6|4.3|9.2|0
+53|Yogurt alla fragola|Latte e yogurt|101|3.4|15.2|2.7|0.9
+1192|Yogurt zuccherato (media)|Latte e yogurt|105|3.7|14.7|3.4|0.4
+52|Yogurt bianco|Latte e yogurt|66|3.9|4.5|3.6|0
+587|Yogurt bianco magro|Latte e yogurt|42|4.7|5.5|0.1|0
+54|Yogurt al cioccolato|Latte e yogurt|120|3.9|16.9|3.9|0.8
+56|Yogurt alla vaniglia|Latte e yogurt|98|3.7|14|3|0
+14170|Yogurt vegetale al cocco, bianco|Latte e yogurt|92|0.7|5|7.6|0.3
+14171|Yogurt vegetale alla mandorla, bianco|Latte e yogurt|60|1.3|4.8|4|0
+13451|Yogurt di soia, bianco|Latte e yogurt|43|4.1|2.1|1.9|0.8
+13453|Yogurt di soia alla frutta, zuccherato|Latte e yogurt|76|3.6|11.1|1.7|1.1
+391|Ribes rosso, crudo|Frutta|50|1.6|7.1|0.7|4.6
+392|Ribes nero, crudo|Frutta|71|1.3|9.7|0.9|5.8
+69|Panna da caffè|Oli e grassi|161|2.6|3.8|15|0
+978|Cacao amaro magro in polvere|Dolci e altro|343|24.8|19.6|12|28.9
+581|Cacao amaro in polvere|Dolci e altro|380|22.4|11.6|20.6|29.5
+393|Cachi, crudi|Frutta|77|0.9|16|0.3|3.4
+1071|Vitello, petto, lessato|Carne|234|23.5|0|15.5|0
+1|Vitello, petto, crudo|Carne|204|18.3|0|14.5|0
+660|Vitello, filetto, crudo|Carne|119|21.2|0|3.8|0
+11|Vitello, macinato, crudo|Carne|105|20.5|0|2.6|0
+13|Vitello, straccetti, crudi|Carne|98|22|0|1.1|0
+13325|Vitello, straccetti, cotti in padella|Carne|123|28.2|0|1.1|0
+661|Vitello, stinco, crudo|Carne|116|20.7|0|3.7|0
+2|Vitello, costoletta, cruda|Carne|161|20.7|0|8.7|0
+10|Fegato di vitello, crudo|Carne|127|19.6|4.6|3.4|0
+3|Vitello, lombata, crudo|Carne|113|22.8|0|2.4|0
+13324|Vitello, bistecca di lombata, cotta|Carne|144|27.3|0|3.9|0
+658|Vitello, spalla, crudo|Carne|122|20.2|0|4.6|0
+1106|Vitello (media), crudo|Carne|127|21.1|0|4.8|0
+13316|Scaloppina di vitello, cotta in padella|Carne|128|28.4|0|1.6|0
+764|Calamari, crudi|Pesce|77|14.4|2.2|1.2|0
+686|Coniglio (media), crudo|Carne|150|20.5|0|7.5|0
+13329|Coniglio (media), lessato|Carne|177|26.1|0|8|0
+16|Coniglio, filetto, crudo|Carne|111|24.3|0|1.5|0
+14282|Capperi sott'aceto|Verdure|38|2.2|3.5|0.9|3.6
+1002|Carote, al vapore|Verdure|44|0.7|8|0.4|2.8
+355|Carote, crude|Verdure|42|0.6|7.6|0.4|2.7
+14259|Patate novelle con buccia, lessate|Tuberi|66|1.8|13.6|0.1|1.8
+1057|Patate pelate, al vapore|Tuberi|75|2|15.6|0.1|2.1
+813|Patate pelate, crude|Tuberi|76|2|15.6|0.1|2.1
+14258|Patate con buccia, al forno|Tuberi|100|2.5|20.7|0.2|2.6
+14197|Gnocchi di patate, cotti|Cereali e derivati|177|5|33.6|2.1|2
+497|Fecola di patate|Cereali e derivati|336|0.6|83.1|0.1|0.1
+863|Purè di patate (latte intero e burro)|Tuberi|95|2.2|12.9|3.5|1.6
+539|Formaggio in salamoia (vacca)|Formaggi|256|16|1.4|20.7|0
+549|Formaggio in salamoia (pecora e capra, tipo feta)|Formaggi|281|14.8|0.7|24.3|0
+438|Taccole, crude|Verdure|48|3.8|6.4|0.3|2.3
+1012|Taccole, al vapore|Verdure|52|4.1|6.9|0.3|2.5
+1059|Ceci, lessati|Legumi|131|7.3|16.8|2|8.4
+439|Ceci secchi|Legumi|338|18.6|44.3|4.9|21
+394|Ciliegie, crude|Frutta|62|0.8|13|0.4|1.6
+395|Kiwi, crudo|Frutta|58|0.9|11|0.6|2.4
+918|Pane croccante integrale (knäckebrot)|Cereali e derivati|325|12|57.9|1.7|14.8
+920|Pane croccante integrale ai semi di lino|Cereali e derivati|345|12.9|52.4|5.8|16
+356|Aglio, crudo|Verdure|107|6.4|16.3|0.5|5.8
+357|Sedano rapa, crudo|Verdure|32|1.4|4|0.3|3.8
+1013|Sedano rapa, al vapore|Verdure|32|1.4|4|0.3|3.8
+14104|Muesli croccante zuccherato (media)|Cereali e derivati|432|9.4|58.8|15.9|7.7
+943|Muesli con frutta e frutta secca, senza zucchero|Cereali e derivati|372|11.3|57.4|8.3|10.8
+942|Muesli con frutta e frutta secca, zuccherato|Cereali e derivati|365|11.4|62.3|5.6|10.1
+704|Pancetta cotta|Salumi|322|17.8|0.6|27.6|0
+1167|Cavoli (media), crudi|Verdure|32|2.2|3.3|0.5|2.8
+10582|Cavoli (media), lessati|Verdure|31|2.1|3.1|0.5|2.7
+449|Cavolo rapa, crudo|Verdure|27|1.9|3.7|0.2|1.4
+601|Grasso di cocco|Oli e grassi|894|0.8|0|99|0
+284|Cocco, polpa fresca|Frutta secca e semi|384|4.6|4.8|36.5|9
+742|Cocco essiccato (rapè)|Frutta secca e semi|653|7.6|5.3|61.3|24.7
+14124|Bevanda di cocco, naturale|Latte e yogurt|22|0.4|2.8|1|0.1
+13458|Latte di cocco|Oli e grassi|214|2.4|3.1|21.3|0.1
+526|Latte condensato zuccherato|Latte e yogurt|339|8|54.3|10|0
+696|Confettura|Dolci e altro|246|0.5|58.7|0.5|2.2
+697|Confettura light con dolcificanti|Dolci e altro|136|0.5|31.9|0.5|0.8
+448|Lattuga cappuccina, cruda|Verdure|16|1.3|1.1|0.4|1.3
+1099|Crostacei (media), crudi|Pesce|84|18.1|0.4|1.1|0
+480|Zucca, cruda|Verdure|28|1.1|4.6|0.1|2.2
+1020|Zucca, al vapore|Verdure|29|1.1|4.7|0.1|2.2
+276|Semi di zucca|Frutta secca e semi|615|35.6|4.7|49.1|6
+13404|Olio di semi di zucca|Oli e grassi|900|0|0|100|0
+193|Salmone affumicato|Pesce|173|23.2|0|8.9|0
+210|Salmone selvaggio, crudo|Pesce|182|19.7|0|11.5|0
+194|Salmone d'allevamento, crudo|Pesce|223|19.9|0|15.9|0
+13354|Salmone d'allevamento, filetto al vapore|Pesce|200|18.7|0|13.9|0
+675|Agnello, filetto, crudo|Carne|122|20.4|0|4.5|0
+4|Agnello, cosciotto, crudo|Carne|155|20.2|0|8.2|0
+13304|Agnello, cosciotto, arrosto|Carne|203|28.6|0|9.8|0
+5|Agnello, costoletta, cruda|Carne|179|20.2|0|10.9|0
+1110|Agnello/montone (media), crudo|Carne|137|20.5|0|6.1|0
+441|Lattuga romana, cruda|Verdure|17|1.2|1.2|0.3|2.1
+358|Porro, crudo|Verdure|32|2|4|0.2|3.2
+1015|Porro, stufato|Verdure|34|2.1|4.2|0.2|3.3
+10377|Fegato (media), crudo|Carne|133|20.3|3.6|4.2|0
+13405|Olio di semi di lino|Oli e grassi|900|0|0|100|0
+277|Semi di lino|Frutta secca e semi|533|21.3|3.6|42.2|26.9
+1060|Lenticchie, lessate|Legumi|111|8.8|13.5|0.5|8.5
+370|Lenticchie secche|Legumi|313|24.4|38.8|1.5|23.2
+13386|Lenticchie decorticate, lessate|Legumi|131|11|16.5|0.6|7.6
+13385|Lenticchie decorticate, secche|Legumi|325|27|41.8|1.5|18.2
+852|Savoiardi|Dolci e altro|413|12.2|71.8|8.3|1.4
+1083|Würstel di vitello e maiale (Lyoner)|Salumi|244|11.5|0.5|21.8|0
+64|Latte scremato, UHT|Latte e yogurt|33|3.3|4.7|0.1|0
+578|Latte scremato in polvere|Latte e yogurt|348|34.3|50.5|1|0
+432|Mais dolce, crudo|Verdure|85|3.2|12.6|1.8|3
+1032|Mais dolce, al vapore|Verdure|92|3.5|13.6|1.9|3.2
+425|Farina di mais (polenta), secca|Cereali e derivati|350|8.8|73.8|1.1|5
+1619|Polenta, cotta|Cereali e derivati|79|2|16.7|0.2|1.1
+412|Olio di mais|Oli e grassi|900|0|0|100|0
+14298|Gallette di mais, naturali|Cereali e derivati|387|7.4|83.5|1.9|3
+397|Mandarini, crudi|Frutta|45|0.8|9.2|0.2|1.7
+273|Mandorle|Frutta secca e semi|624|25.6|7.8|52.1|10.6
+14113|Bevanda di mandorla, naturale|Latte e yogurt|33|1.1|1.3|2.6|0.3
+13884|Mango essiccato|Frutta|293|2.9|61.1|2.2|8.4
+396|Mango, crudo|Frutta|68|0.6|14.3|0.6|1.6
+450|Bietole da coste, crude|Verdure|16|1|1.6|0.2|1.8
+1016|Bietole da coste, al vapore|Verdure|20|1.3|2|0.3|2.2
+13918|Manioca, cruda|Tuberi|157|1.4|36.3|0.3|1.8
+209|Margarina light (35-40% grassi)|Oli e grassi|357|0.3|1.1|39|0
+485|Mascarpone|Formaggi|435|4.5|4.1|44.5|0
+1136|Farina bianca (media)|Cereali e derivati|345|12|69.7|1.3|3.3
+732|Melassa|Dolci e altro|274|1.2|67.2|0|0
+761|Cozze, crude|Pesce|85|11.7|3.4|2.7|0
+13977|Cozze, lessate|Pesce|108|17.2|5.1|2.1|0
+1194|Latte (media)|Latte e yogurt|59|3.2|4.8|2.9|0
+195|Cioccolato al latte|Dolci e altro|537|6.5|56.9|31.1|1.9
+612|Cioccolato al latte con nocciole|Dolci e altro|568|8.7|46.2|38.1|3
+403|Mirabelle (susine gialle), crude|Frutta|76|0.6|18|0.2|2.2
+602|Siero di latte dolce|Latte e yogurt|24|0.8|4.7|0.2|0
+455|Funghi porcini, crudi|Verdure|39|5.4|0.5|0.4|6
+1040|Funghi porcini, stufati|Verdure|46|6.1|0.6|0.5|7.3
+819|Mortadella|Salumi|306|15.7|0.8|26.6|0
+82|Mozzarella|Formaggi|256|19.5|0.7|19.5|0
+14044|Pasta frolla al burro, cotta|Cereali e derivati|530|9.8|57.3|28.6|2
+404|Pesche noci, crude|Frutta|55|1|11.3|0.3|1.3
+372|Valeriana (songino), cruda|Verdure|18|2|0.8|0.2|2.3
+818|Patatine al forno, surgelate|Tuberi|154|2.4|23.4|5.1|2.5
+493|Olive nere|Frutta secca e semi|176|1.4|0.8|17.2|6.2
+591|Olio d'oliva|Oli e grassi|900|0|0|100|0
+405|Arance, crude|Frutta|45|0.8|8|0.2|2.7
+750|Pangrattato|Cereali e derivati|373|12.7|73.5|2.1|4.5
+13440|Papaya, cruda|Frutta|44|0.5|9.5|0.1|1.8
+279|Noci del Brasile|Frutta secca e semi|698|17|4.2|66.5|7.5
+986|Frutto della passione, crudo|Frutta|102|2.1|10.9|3|6.8
+13439|Pastinaca, cruda|Verdure|62|1.3|12.1|0.4|2.1
+359|Peperoni verdi, crudi|Verdure|22|0.9|3|0.3|1.8
+360|Peperoni rossi, crudi|Verdure|32|0.9|5.9|0.1|1.7
+1018|Peperoni rossi, stufati|Verdure|39|1.1|7.2|0.1|2.1
+14074|Biscotti tipo Petit Beurre|Dolci e altro|431|8.7|70.2|12.4|2.3
+14067|Biscotti tipo Petit Beurre integrali|Dolci e altro|426|9.6|65.3|12.7|6
+685|Cavallo, filetto, crudo|Carne|112|21.4|0|2.9|0
+13328|Cavallo, filetto, cotto|Carne|139|27.8|0|3.1|0
+624|Pesche sciroppate, sgocciolate|Frutta|82|0.7|18.6|0.1|1.6
+401|Pesche gialle, crude|Frutta|43|0.8|8.9|0.1|1.9
+474|Prugne/susine, crude|Frutta|48|0.6|10.2|0.2|1.6
+475|Prugne secche|Frutta|227|1.6|55.4|0.4|5.1
+1128|Funghi (media), crudi|Verdure|26|3.6|1|0.3|2.3
+1129|Funghi (media), stufati|Verdure|30|4.1|1.2|0.3|2.8
+283|Pinoli|Frutta secca e semi|688|16.5|13|61.9|6.3
+274|Pistacchi|Frutta secca e semi|621|25.5|12.3|50.3|8.8
+14158|Impasto per pizza (con olio d'oliva), cotto|Cereali e derivati|266|8.2|47.9|4.1|2.3
+907|Impasto per pizza (con olio d'oliva), crudo|Cereali e derivati|229|7|41.2|3.6|2
+1101|Fettina di carne (media), cruda|Carne|110|22.6|0.2|2.1|0
+13319|Fettina di carne (media), cotta in padella|Carne|141|29.7|0.2|2.4|0
+10450|Patatine fritte al forno, senza sale|Tuberi|213|3.8|32.6|6.6|4.2
+10449|Patatine fritte in olio di girasole|Tuberi|286|3.2|32.4|15.4|2.5
+22|Pollo, petto senza pelle, crudo|Carne|107|24.6|0|1|0
+20|Pollo, petto con pelle, crudo|Carne|152|23.3|0|6.5|0
+13276|Pollo, petto a fette o straccetti, cotto in padella|Carne|128|30.1|0|0.8|0
+711|Pollo intero con pelle, crudo|Carne|168|18.8|0|10.3|0
+13309|Pollo intero con pelle, arrosto|Carne|193|25.1|0|10.3|0
+24|Pollo, coscia con pelle, cruda|Carne|163|17.9|0|10.2|0
+26|Pollo, coscia senza pelle, cruda|Carne|135|19.7|0|6.2|0
+13310|Pollo, coscia con pelle, arrosto|Carne|187|23.9|0|10.2|0
+987|Mirtilli rossi, crudi|Frutta|36|0.3|6.2|0.5|2.9
+14137|Riso soffiato|Cereali e derivati|385|6.3|86|1.5|1.3
+71|Quark magro, bianco|Formaggi|61|10.6|4.2|0.2|0
+571|Quark semigrasso, bianco|Formaggi|99|9.4|4.1|5|0
+70|Quark intero (alla panna), bianco|Formaggi|183|6.9|3.7|15.6|0
+13501|Quark alla frutta, zuccherato|Formaggi|112|8.4|14.1|2.4|0.1
+13394|Quinoa, cruda|Cereali e derivati|362|13.3|58.2|6.6|8.3
+13396|Quinoa, cotta|Cereali e derivati|117|4.4|19.1|2|2.7
+476|Mela cotogna, cruda|Frutta|47|0.4|7.3|0.5|5.9
+532|Formaggio da raclette|Formaggi|355|25.9|0|27.9|0
+456|Ravanelli, crudi|Verdure|14|0.9|1.5|0.1|1.4
+1195|Panna (media)|Oli e grassi|279|2.2|3.3|28.6|0
+451|Barbabietola rossa, cruda|Verdure|48|1.7|8.4|0.3|2.3
+1019|Barbabietola rossa, al vapore|Verdure|56|2|10|0.4|2.7
+600|Olio di colza|Oli e grassi|900|0|0|100|0
+533|Reblochon|Formaggi|307|19.9|0|25.2|0
+1196|Formaggio grattugiato (media)|Formaggi|400|28.4|0|31.8|0
+419|Riso parboiled, crudo|Cereali e derivati|356|7.5|78.6|1|1.3
+1065|Riso parboiled, lessato|Cereali e derivati|121|2.5|26.7|0.3|0.4
+427|Riso bianco, crudo|Cereali e derivati|352|7.4|78|0.9|1
+1066|Riso bianco, lessato|Cereali e derivati|117|2.5|25.8|0.3|0.3
+428|Riso integrale, crudo|Cereali e derivati|350|7.4|71.4|2.8|5
+1067|Riso integrale, lessato|Cereali e derivati|133|2.8|27|1.1|1.9
+13450|Bevanda di riso, naturale|Latte e yogurt|54|0.2|10.3|1.3|0.1
+361|Ravanello lungo (rafano), crudo|Verdure|24|1|3.9|0.1|1.5
+362|Rabarbaro, crudo|Frutta|22|0.8|1.5|0.2|2.5
+719|Manzo, petto, crudo|Carne|188|18.9|0|12.5|0
+1072|Manzo, petto, lessato|Carne|254|28.3|0|15.6|0
+30|Manzo, entrecôte, cruda|Carne|133|23.2|0|4.5|0
+13258|Manzo, entrecôte, cotta (media cottura)|Carne|162|30.2|0|4.6|0
+639|Manzo, filetto, crudo|Carne|123|21.9|0|4|0
+13262|Manzo, filetto, cotto (media cottura)|Carne|147|27.7|0|4|0
+6|Manzo, macinato magro, crudo|Carne|154|21.6|0|7.5|0
+14237|Manzo, macinato, crudo|Carne|208|19.2|0|14.6|0
+13297|Manzo, macinato, cotto|Carne|211|32.6|0|8.9|0
+37|Manzo, straccetti, crudi|Carne|102|22.2|0|1.5|0
+32|Manzo, roastbeef (controfiletto), crudo|Carne|165|21.1|0|9|0
+657|Fegato di manzo, crudo|Carne|142|20.5|5.3|4.3|0
+34|Manzo, girello/noce, crudo|Carne|106|22.4|0|1.8|0
+638|Manzo, spalla, crudo|Carne|117|21.6|0|3.5|0
+1075|Manzo, spalla, arrosto (media cottura)|Carne|146|28.5|0|3.6|0
+36|Manzo, bollito magro, crudo|Carne|132|20.7|0|5.5|0
+13292|Manzo, bollito magro, cotto|Carne|186|31.1|0|6.9|0
+38|Manzo, spezzatino, crudo|Carne|97|21.2|0|1.3|0
+1103|Manzo (media), crudo|Carne|137|21.4|0|5.7|0
+14280|Tartare di manzo, preparata|Carne|126|16.1|3.2|5.2|0.6
+1584|Risotto senza formaggio, preparato|Cereali e derivati|125|2.4|24.9|1.6|0.5
+14255|Risotto con formaggio, preparato|Cereali e derivati|144|4.2|23.2|3.7|0.5
+830|Pane di segale con lievito madre|Cereali e derivati|210|6.5|39|0.9|10.2
+748|Farina di segale, semibianca|Cereali e derivati|334|6.9|71|1|6.5
+749|Farina di segale integrale|Cereali e derivati|321|10.8|56.6|1.5|19
+707|Lardo/pancetta cruda stagionata|Salumi|400|22.1|0.6|34.3|0
+693|Prosciutto crudo|Salumi|229|31|0.3|11.5|0
+1114|Salumi stagionati crudi (media)|Salumi|443|22.2|0.2|39.2|0
+429|Orzo perlato, crudo|Cereali e derivati|337|9.1|64|2|13.4
+14200|Orzo perlato, lessato|Cereali e derivati|134|3.6|25.5|0.8|5.3
+484|Roquefort|Formaggi|382|19.2|0|33.9|0
+363|Cavolini di Bruxelles, crudi|Verdure|41|4|3.3|0.4|4
+1021|Cavolini di Bruxelles, al vapore|Verdure|37|3.6|3|0.4|3.6
+477|Uvetta|Frutta|321|3|73.2|0.9|4.2
+364|Cavolo rosso, crudo|Verdure|29|1.1|4.3|0.2|2.6
+1022|Cavolo rosso, stufato|Verdure|25|1|3.7|0.2|2.3
+468|Rucola, cruda|Verdure|22|3.6|0.1|0.4|1.7
+1091|Salame|Salumi|367|24.1|0|30.1|0
+1170|Semi e frutta secca (media), non salati|Frutta secca e semi|618|20.8|9.4|52.9|10.1
+414|Acciughe sott'olio, sgocciolate|Pesce|182|26.4|0.2|8.5|0
+413|Sardine sott'olio, sgocciolate|Pesce|204|24.4|0.5|11.6|0
+13978|Sardine al pomodoro, in scatola|Pesce|177|18.5|0.9|10.8|1.1
+757|Sardine, crude|Pesce|134|19.8|0|6.1|0
+647|Crauti|Verdure|19|1.3|1.7|0.3|2.2
+574|Panna acida|Oli e grassi|336|2.4|2.8|35|0
+552|Sbrinz (formaggio stagionato a pasta dura)|Formaggi|411|28|0|33.2|0
+767|Scampi, crudi|Pesce|93|19.6|0.8|1.3|0
+13384|Latte di pecora|Latte e yogurt|105|5.5|4.7|7.1|0
+559|Formaggio fuso a fette|Formaggi|316|22.8|0|25|0
+561|Formaggio fuso spalmabile|Formaggi|247|14.1|0|21.2|0
+558|Formaggio fuso a fette, light|Formaggi|155|19.4|0|8.6|0
+196|Cioccolato fondente|Dolci e altro|537|5.7|53.4|31.8|7
+197|Cioccolato bianco|Dolci e altro|567|6.7|55.8|35.2|0.2
+960|Cioccolato in polvere (zuccherato)|Dolci e altro|398|5.3|71.3|7.8|10.5
+415|Platessa, cruda|Pesce|85|17.1|0|1.9|0
+452|Scorzonera, cruda|Verdure|54|1.4|2.1|0.3|18.5
+677|Maiale, filetto, crudo|Carne|121|22.2|0|3.6|0
+13269|Maiale, filetto, cotto|Carne|153|29.3|0|4|0
+7|Maiale, macinato, crudo|Carne|159|20.5|0|8.5|0
+40|Maiale, straccetti, crudi|Carne|134|21.3|0|5.4|0
+41|Maiale, coppa (collo), bistecca cruda|Carne|203|18.9|0|14.1|0
+8|Maiale, costoletta, cruda|Carne|179|21.4|0|10.4|0
+13283|Maiale, costoletta, cotta|Carne|240|31.3|0|12.8|0
+689|Fegato di maiale, crudo|Carne|131|20.7|0.9|4.9|0
+42|Maiale, lombo, crudo|Carne|138|22.9|0|5.1|0
+676|Maiale, spalla, crudo|Carne|181|24.6|0|9.2|0
+9|Maiale, spezzatino, crudo|Carne|135|20.9|0|5.7|0
+1102|Maiale (media), crudo|Carne|160|21.4|0|8.3|0
+594|Strutto|Oli e grassi|900|0|0|100|0
+1085|Salsiccia di maiale (bratwurst)|Salumi|236|16.2|0.5|18.8|0
+760|Nasello, crudo|Pesce|74|17|0|0.6|0
+754|Merluzzo carbonaro, crudo|Pesce|84|19.3|0|0.8|0
+755|Sogliola, cruda|Pesce|80|18.7|0|0.6|0
+14118|Seitan|Legumi|193|28|3|7.2|2.3
+14107|Olio di sesamo|Oli e grassi|900|0|0|100|0
+280|Semi di sesamo|Frutta secca e semi|619|23.1|4|53.8|13.3
+14147|Soia testurizzata (granulare), secca|Legumi|322|49.9|9|4.4|23.5
+442|Soia gialla, secca|Legumi|396|38.2|8.7|18.3|22
+1061|Soia gialla, lessata|Legumi|157|15|3.3|7.3|8.8
+72|Bevanda di soia, naturale|Latte e yogurt|40|3.6|1.5|2.1|0.6
+14129|Bevanda di soia con calcio e vitamine|Latte e yogurt|40|3.6|1.5|2.1|0.6
+996|Farina di soia sgrassata|Cereali e derivati|296|51.5|7.5|1.2|24.5
+603|Olio di soia|Oli e grassi|900|0|0|100|0
+466|Germogli di soia, crudi|Verdure|55|5.5|4.7|1|2.4
+281|Semi di girasole|Frutta secca e semi|621|25.1|3.6|54.5|8
+598|Olio di girasole|Oli e grassi|900|0|0|100|0
+1068|Olio di girasole alto oleico|Oli e grassi|900|0|0|100|0
+443|Asparagi, crudi|Verdure|26|2.2|2.8|0.3|1.8
+1024|Asparagi, al vapore|Verdure|25|2|2.7|0.3|1.7
+14162|Asparagi verdi, crudi|Verdure|26|1.9|3.1|0.3|1.8
+14161|Asparagi bianchi, crudi|Verdure|26|2.4|2.5|0.3|1.8
+365|Spinaci, crudi|Verdure|25|2.6|1.3|0.6|1.9
+1025|Spinaci, al vapore|Verdure|31|3.3|1.6|0.8|2.3
+14240|Spinaci alla panna, cotti|Verdure|65|2.9|4|3.8|1.8
+400|Uva spina, cruda|Frutta|39|0.8|7.1|0.2|3
+366|Sedano, crudo|Verdure|18|0.6|2.4|0.2|2.2
+1026|Sedano, al vapore|Verdure|19|0.6|2.4|0.2|2.2
+770|Surimi|Pesce|125|8.3|11.8|4.9|0
+13406|Patate dolci, crude|Tuberi|81|1.6|17.1|0.1|3
+13407|Patate dolci, al vapore|Tuberi|81|1.6|17.1|0.1|3
+14262|Patate dolci, al forno|Tuberi|100|1.9|21.1|0.1|3.7
+800|Pasta di semola, cruda|Cereali e derivati|353|12.6|70.5|1.2|5.1
+1063|Pasta di semola, cotta|Cereali e derivati|158|5.9|31.2|0.6|2.4
+801|Pasta integrale, cruda|Cereali e derivati|338|12.6|60.6|2.5|11.5
+1064|Pasta integrale, cotta|Cereali e derivati|152|5.9|26.8|1.2|5.4
+799|Pasta all'uovo, secca|Cereali e derivati|365|13.3|69.9|2.8|3.4
+1062|Pasta all'uovo, cotta|Cereali e derivati|132|5|25|1.1|1.3
+13462|Pasta fresca ripiena di carne, cotta|Cereali e derivati|174|6.9|25.1|4.7|2.2
+13498|Pasta fresca ripiena ricotta e spinaci, cotta|Cereali e derivati|175|7.4|24.5|4.8|2.3
+13489|Pasta fresca ripiena ricotta e spinaci, cruda|Cereali e derivati|212|8.7|30|5.7|2.7
+61|Latte parzialmente scremato, UHT|Latte e yogurt|57|3.3|4.6|2.8|0
+14251|Tempeh, naturale|Legumi|157|17.6|7.9|4.7|6.2
+418|Tonno sott'olio, sgocciolato|Pesce|199|27.3|0.9|9.6|0
+417|Tonno al naturale, sgocciolato|Pesce|109|24.9|0|1|0
+827|Pane in cassetta (pancarrè)|Cereali e derivati|316|8.9|45.7|10.4|2.2
+825|Pane in cassetta integrale|Cereali e derivati|271|9.3|43.7|4.9|7.4
+13437|Tofu compatto, naturale|Legumi|148|14.7|2.9|8.5|0
+14090|Tofu affumicato|Legumi|164|16.4|2.9|9.5|0
+13438|Tofu morbido (silken)|Legumi|53|5|1.5|2.9|0.6
+348|Pomodori, crudi|Verdure|21|0.9|3.3|0.3|1.2
+637|Pomodori pelati in scatola|Verdure|22|1.1|3.8|0.1|0.8
+13463|Pomodori secchi|Verdure|282|14.1|43.5|3|12.3
+13490|Pomodori secchi sott'olio, sgocciolati|Verdure|187|4.3|13.4|11.7|5.6
+636|Concentrato di pomodoro|Verdure|77|4.5|12.9|0.2|2.8
+13441|Topinambur, crudo|Verdure|54|2.4|4|0.4|12.1
+478|Uva bianca, cruda|Frutta|69|0.7|15.2|0.3|1.5
+592|Olio di vinaccioli|Oli e grassi|900|0|0|100|0
+768|Destrosio (zucchero d'uva)|Dolci e altro|399|0|99.8|0|0
+709|Carne secca (tipo bresaola)|Salumi|190|39.3|0.4|3.5|0
+14291|Fesa di tacchino cotta, a fette|Salumi|100|20.9|0|1.7|0.4
+713|Tacchino, petto a fette o straccetti, crudo|Carne|109|24|0|1.5|0
+13275|Tacchino, petto a fette o straccetti, cotto in padella|Carne|141|31.8|0|1.5|0
+1679|Vitello tonnato|Carne|197|21.3|0.7|12.1|0.1
+802|Gallette di riso integrale|Cereali e derivati|390|7.7|81.5|2.8|4.2
+14278|Gallette di riso integrale con miele o frutta|Cereali e derivati|379|6.6|81|2.4|3.4
+63|Latte intero, UHT|Latte e yogurt|68|3.2|4.6|4.1|0
+62|Latte intero, pastorizzato|Latte e yogurt|68|3.2|4.7|4|0
+585|Latte intero in polvere|Latte e yogurt|480|24.7|35.1|26.2|0
+65|Panna intera, pastorizzata|Oli e grassi|334|2|3.1|34.8|0
+49|Burro|Oli e grassi|746|0.7|0.7|82.3|0
+402|Anguria, cruda|Frutta|39|0.7|8.3|0.2|0.5
+1197|Formaggio a pasta molle (media)|Formaggi|327|19.4|0|27.7|0
+823|Pane bianco|Cereali e derivati|242|8.5|48.9|0.8|2.5
+453|Cavolo cappuccio bianco, crudo|Verdure|36|1.4|4.6|0.6|3.5
+1028|Cavolo cappuccio bianco, al vapore|Verdure|35|1.3|4.4|0.6|3.3
+734|Grano tenero, chicco intero|Cereali e derivati|327|11.4|59.6|1.8|13.3
+939|Fiocchi di frumento integrali|Cereali e derivati|335|13.5|59.6|1.8|13.3
+430|Germe di grano|Cereali e derivati|375|29.2|35.1|9.5|16.3
+593|Olio di germe di grano|Oli e grassi|900|0|0|100|0
+431|Crusca di frumento|Cereali e derivati|271|15.2|17.7|5.5|45.1
+204|Farina di frumento tipo 0 (550)|Cereali e derivati|344|12|69.5|1.3|3.2
+206|Farina di frumento integrale|Cereali e derivati|338|13.5|61|2|11
+205|Farina di frumento tipo 00 (400)|Cereali e derivati|346|11.5|71|1.1|3.2
+897|Amido di frumento|Cereali e derivati|348|0.4|85.8|0.1|1.2
+821|Pane integrale di frumento|Cereali e derivati|213|8.6|38.3|1.3|7
+1082|Würstel (wienerli)|Salumi|242|13.9|0.6|20.4|0
+1125|Selvaggina (media), cruda|Carne|114|21.1|0|3.2|0
+489|Cinghiale (media), crudo|Carne|108|19.5|0|3.3|0
+14149|Salsiccia vegana di tofu o soia|Legumi|229|13.4|5.7|16.3|0
+454|Verza, cruda|Verdure|27|2|3|0.1|3.1
+1030|Verza, al vapore|Verdure|26|1.9|2.9|0.1|2.9
+1267|Ortaggi a radice e tubero (media), crudi|Verdure|42|0.9|7.2|0.4|3
+759|Zampone|Carne|361|19.1|0|31.6|0
+687|Capra (media), cruda|Carne|149|19.5|0|7.9|0
+13926|Formaggio fresco di capra spalmabile|Formaggi|162|10.6|2.4|12.2|0
+528|Latte di capra|Latte e yogurt|57|2.8|4.2|3.2|0
+506|Ricotta (Ziger)|Formaggi|122|10.9|3.3|7.2|0
+398|Limone, crudo|Frutta|24|0.8|2.9|0.6|2
+1126|Agrumi (media), crudi|Frutta|40|0.8|7.5|0.3|2.2
+367|Zucchine, crude|Verdure|17|1.2|1.8|0.3|1.1
+1654|Zucchine, al vapore|Verdure|18|1.3|1.9|0.3|1.1
+1031|Zucchine, stufate|Verdure|20|1.5|2.2|0.3|1.3
+471|Zucchero di canna|Dolci e altro|390|0|97.6|0|0
+470|Zucchero bianco|Dolci e altro|400|0|100|0|0
+465|Insalata pan di zucchero, cruda|Verdure|16|1.2|1.5|0.2|1.6
+632|Mais dolce in scatola|Verdure|105|3|18.2|1.7|2.3
+399|Melone giallo, crudo|Frutta|62|1.1|14.8|0.1|1.3
+479|Prugne (zwetschgen), crude|Frutta|43|0.6|8.8|0.1|2.3
+930|Fette biscottate|Cereali e derivati|421|11.6|74.6|7.8|2.9
+929|Fette biscottate integrali|Cereali e derivati|412|17.5|61.2|9.1|7.8
+368|Cipolle, crude|Verdure|39|1.1|6.3|0.6|1.9
+1035|Cipolle, stufate|Verdure|43|1.2|7|0.7|2.2
+`;
+function chFoods(){return CH_FOODS.trim().split('\n').map(l=>{const a=l.split('|');return{id:'ch'+a[0],n:a[1],cat:a[2],kcal:+a[3],p:+a[4],c:+a[5],f:+a[6],fib:+a[7],src:'CH'}})}
+// ---------- Stato e salvataggio ----------
+const KEY='nutrirapido_v1';
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const DEFAULT_MEALS=['Colazione','Spuntino','Pranzo','Merenda','Cena'];
+const WEEK=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+function baseFoods(){return BASE_FOODS.trim().split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],cat:a[1],kcal:+a[2],p:+a[3],c:+a[4],f:+a[5],fib:+a[6]}})}
+let S=load();
+(function mergeCH(){S.chDeleted=S.chDeleted||[];const have=new Set(S.foods.map(f=>f.id));chFoods().forEach(f=>{if(!have.has(f.id)&&!S.chDeleted.includes(f.id))S.foods.push(f)})})();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.foods)return s}catch(e){}
+  return{foods:baseFoods(),patients:[],plans:[],templates:[],usage:{},lastG:{},settings:{studio:'',contatti:'',footer:'Bere almeno 1,5–2 litri di acqua al giorno. I grammi si intendono a crudo e al netto degli scarti, salvo diversa indicazione.'},ui:{view:'pazienti',patientId:null,planId:null,day:0}};
+}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Errore nel salvataggio: '+e.message)}},150)}
+const foodMap=()=>{const m={};S.foods.forEach(f=>m[f.id]=f);return m};
+let FM=foodMap();
+function refreshFM(){FM=foodMap()}
+
+// ---------- Utilità ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const r0=x=>Math.round(x);const r1=x=>Math.round(x*10)/10;
+const fmt=x=>r0(x).toLocaleString('it-IT');
+const clone=o=>JSON.parse(JSON.stringify(o));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function nut(items){const t={kcal:0,p:0,c:0,f:0,fib:0};(items||[]).forEach(it=>{const f=FM[it.fid];if(!f)return;const k=(+it.g||0)/100;t.kcal+=f.kcal*k;t.p+=f.p*k;t.c+=f.c*k;t.f+=f.f*k;t.fib+=(f.fib||0)*k});return t}
+function dayNut(d){return nut(d.meals.flatMap(m=>m.items))}
+function targetG(t){return{kcal:+t.kcal||0,p:(t.kcal*t.pp/100)/4,c:(t.kcal*t.cp/100)/4,f:(t.kcal*t.fp/100)/9}}
+function status(v,t){if(!t)return'';const d=Math.abs(v-t)/t;return d<=.05?'st-ok':d<=.10?'st-warn':'st-bad'}
+function age(dn){if(!dn)return null;const b=new Date(dn),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
+function suggestKcal(p){const a=age(p.nascita);if(!p.peso||!p.altezza||a==null)return null;const bmr=10*p.peso+6.25*p.altezza-5*a+(p.sesso==='M'?5:-161);return{bmr:r0(bmr),tdee:r0(bmr*(+p.laf||1.4))}}
+function search(q,limit=12){const toks=norm(q).split(/\s+/).filter(Boolean);if(!toks.length)return[];const res=[];for(const f of S.foods){const n=norm(f.n);if(toks.every(t=>n.includes(t))){let sc=(S.usage[f.id]||0)*2;if(n.startsWith(toks[0]))sc+=20;if(n.split(/[\s(']/).some(w=>w.startsWith(toks[0])))sc+=8;sc-=n.length/20;res.push([sc,f])}}return res.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(x=>x[1])}
+function curPatient(){return S.patients.find(p=>p.id===S.ui.patientId)}
+function curPlan(){return S.plans.find(p=>p.id===S.ui.planId)}
+function patName(p){return p?((p.cognome||'')+' '+(p.nome||'')).trim()||'(senza nome)':''}
+function modal(html,onMount){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML='<div class="modal">'+html+'</div>';bg.addEventListener('mousedown',e=>{if(e.target===bg)bg.remove()});document.body.appendChild(bg);const close=()=>bg.remove();bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);const esch=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esch)}};document.addEventListener('keydown',esch);onMount&&onMount(bg.querySelector('.modal'),close);return close}
+function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+// ---------- Navigazione ----------
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(v){S.ui.view=v;save();render()}};
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ui.view));({pazienti:vPazienti,piano:vPiano,modelli:vModelli,alimenti:vAlimenti,impostazioni:vImpostazioni})[S.ui.view]()}
+
+// ================= PAZIENTI =================
+let patQ='';
+function vPazienti(){
+  const list=S.patients.filter(p=>norm(patName(p)).includes(norm(patQ))).sort((a,b)=>patName(a).localeCompare(patName(b)));
+  const p=curPatient();
+  $('#app').innerHTML=`<div class="grid2">
+   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Pazienti</h2><button class="pri" id="newP">+ Nuovo</button></div>
+    <input id="pq" placeholder="Cerca paziente…" value="${esc(patQ)}" style="width:100%;margin-bottom:8px">
+    <div class="list">${list.map(x=>`<div class="it ${x.id===S.ui.patientId?'on':''}" data-id="${x.id}"><span>${esc(patName(x))}</span><span class="mute small">${S.plans.filter(pl=>pl.patientId===x.id).length} piani</span></div>`).join('')||'<div class="empty">Nessun paziente.<br>Clicca “+ Nuovo”.</div>'}</div>
+   </div>
+   <div>${p?patientForm(p):'<div class="card empty">Seleziona o crea un paziente.</div>'}</div></div>`;
+  $('#pq').oninput=e=>{patQ=e.target.value;const pos=e.target.selectionStart;vPazienti();const i=$('#pq');i.focus();i.setSelectionRange(pos,pos)};
+  $('#newP').onclick=()=>{const np={id:uid(),nome:'',cognome:'',sesso:'F',nascita:'',peso:'',altezza:'',laf:'1.4',tel:'',email:'',cf:'',note:'',creato:new Date().toISOString()};S.patients.push(np);S.ui.patientId=np.id;save();vPazienti();$('#f_cognome').focus()};
+  document.querySelectorAll('.list .it').forEach(el=>el.onclick=()=>{S.ui.patientId=el.dataset.id;save();vPazienti()});
+  if(p)bindPatientForm(p);
+}
+function patientForm(p){
+  const sg=suggestKcal(p);const plans=S.plans.filter(x=>x.patientId===p.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  const fld=(k,l,t='text',extra='')=>`<div><label>${l}</label><input id="f_${k}" data-k="${k}" type="${t}" value="${esc(p[k])}" ${extra} style="width:100%"></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(patName(p))}</h2><button class="dang sm" id="delP">Elimina paziente</button></div>
+  <div class="fgrid" style="margin-top:10px">
+   ${fld('cognome','Cognome')}${fld('nome','Nome')}
+   <div><label>Sesso</label><select data-k="sesso" style="width:100%"><option value="F" ${p.sesso==='F'?'selected':''}>Femmina</option><option value="M" ${p.sesso==='M'?'selected':''}>Maschio</option></select></div>
+   ${fld('nascita','Data di nascita','date')}${fld('peso','Peso (kg)','number','step="0.1"')}${fld('altezza','Altezza (cm)','number')}
+   <div><label>Attività fisica (LAF)</label><select data-k="laf" style="width:100%">${[['1.2','Sedentaria (1,2)'],['1.4','Leggera (1,4)'],['1.55','Moderata (1,55)'],['1.7','Attiva (1,7)'],['1.9','Molto attiva (1,9)']].map(o=>`<option value="${o[0]}" ${p.laf==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+   ${fld('tel','Telefono')}${fld('email','Email','email')}${fld('cf','Codice fiscale')}
+  </div>
+  <div style="margin-top:10px"><label>Note / anamnesi</label><textarea data-k="note" rows="3" style="width:100%">${esc(p.note)}</textarea></div>
+  <p class="small mute" id="sugg">${sg?`Età ${age(p.nascita)} anni · BMI ${r1(p.peso/((p.altezza/100)**2))} · Metabolismo basale stimato (Mifflin-St Jeor) <b>${fmt(sg.bmr)} kcal</b> · Fabbisogno stimato <b>${fmt(sg.tdee)} kcal</b>`:'Inserisci sesso, data di nascita, peso e altezza per la stima del fabbisogno.'}</p>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Piani dieta</h2><button class="pri" id="newPlan">+ Nuovo piano</button></div>
+  ${plans.length?`<table><tr><th>Nome</th><th>Data</th><th class="n">kcal obiettivo</th><th class="n">media kcal/giorno</th><th></th></tr>${plans.map(pl=>{const avg=pl.days.reduce((s,d)=>s+dayNut(d).kcal,0)/Math.max(1,pl.days.length);return`<tr><td><a href="#" data-open="${pl.id}">${esc(pl.nome)}</a></td><td>${esc(pl.data||'')}</td><td class="n">${fmt(pl.target.kcal)}</td><td class="n">${fmt(avg)}</td><td class="n"><button class="sm" data-open="${pl.id}">Apri</button> <button class="sm" data-dup="${pl.id}">Duplica</button> <button class="sm dang" data-del="${pl.id}">Elimina</button></td></tr>`}).join('')}</table>`:'<div class="mute">Nessun piano. Crea il primo piano: potrai partire vuoto, da un altro piano o da un modello.</div>'}
+  </div>`;
+}
+function bindPatientForm(p){
+  document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{p[el.dataset.k]=el.value;save();const sg=suggestKcal(p);$('#sugg').innerHTML=sg?`Età ${age(p.nascita)} anni · BMI ${r1(p.peso/((p.altezza/100)**2))} · Metabolismo basale stimato (Mifflin-St Jeor) <b>${fmt(sg.bmr)} kcal</b> · Fabbisogno stimato <b>${fmt(sg.tdee)} kcal</b>`:'Inserisci sesso, data di nascita, peso e altezza per la stima del fabbisogno.';if(el.dataset.k==='nome'||el.dataset.k==='cognome'){const it=document.querySelector(`.list .it[data-id="${p.id}"] span`);if(it)it.textContent=patName(p)}}));
+  $('#delP').onclick=()=>{if(confirm('Eliminare il paziente e tutti i suoi piani?')){S.plans=S.plans.filter(x=>x.patientId!==p.id);S.patients=S.patients.filter(x=>x!==p);S.ui.patientId=null;save();vPazienti()}};
+  $('#newPlan').onclick=()=>newPlanDialog(p);
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.preventDefault();openPlan(b.dataset.open)});
+  document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>duplicatePlanDialog(S.plans.find(x=>x.id===b.dataset.dup)));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo piano?')){S.plans=S.plans.filter(x=>x.id!==b.dataset.del);save();vPazienti()}});
+}
+function openPlan(id){const pl=S.plans.find(x=>x.id===id);S.ui.planId=id;S.ui.patientId=pl.patientId;S.ui.day=0;S.ui.view='piano';save();render()}
+function emptyPlan(p,nd=7){const sg=suggestKcal(p);return{id:uid(),patientId:p.id,nome:'Piano '+new Date().toLocaleDateString('it-IT'),data:new Date().toISOString().slice(0,10),target:{kcal:sg?sg.tdee:1800,pp:20,cp:50,fp:30},mealNames:[...DEFAULT_MEALS],days:Array.from({length:nd},(_,i)=>({name:WEEK[i]||('Giorno '+(i+1)),meals:DEFAULT_MEALS.map(()=>({items:[],note:''}))})),note:''}}
+function newPlanDialog(p){
+  const others=S.plans;const dayT=S.templates.filter(t=>t.tipo==='giorno');
+  modal(`<h2>Nuovo piano per ${esc(patName(p))}<button class="ic" data-close>✕</button></h2>
+   <div class="fgrid"><div><label>Numero di giorni</label><select id="nd">${[1,2,3,4,5,6,7].map(n=>`<option ${n===7?'selected':''}>${n}</option>`).join('')}</select></div></div>
+   <p><b>Come vuoi partire?</b></p>
+   <div class="list">
+    <div class="it" data-m="vuoto"><span>Piano vuoto</span></div>
+    ${dayT.length?`<div class="mute small" style="margin:8px 0 2px">Da un modello di giornata (copiato su tutti i giorni)</div>`+dayT.map(t=>`<div class="it" data-t="${t.id}"><span>${esc(t.nome)}</span><span class="mute small">${fmt(nut(t.meals.flatMap(m=>m.items)).kcal)} kcal</span></div>`).join(''):''}
+    ${others.length?`<div class="mute small" style="margin:8px 0 2px">Copia da un piano esistente</div>`+others.map(o=>`<div class="it" data-p="${o.id}"><span>${esc(o.nome)} <span class="tag">${esc(patName(S.patients.find(x=>x.id===o.patientId)))}</span></span><span class="mute small">${fmt(o.target.kcal)} kcal</span></div>`).join(''):''}
+   </div>`,(m,close)=>{
+    m.querySelectorAll('.it').forEach(el=>el.onclick=()=>{const nd=+m.querySelector('#nd').value;let pl=emptyPlan(p,nd);
+      if(el.dataset.t){const t=S.templates.find(x=>x.id===el.dataset.t);pl.mealNames=[...t.mealNames];pl.days.forEach(d=>d.meals=clone(t.meals))}
+      if(el.dataset.p){const src=S.plans.find(x=>x.id===el.dataset.p);pl=clone(src);pl.id=uid();pl.patientId=p.id;pl.nome=src.nome+' (copia)';pl.data=new Date().toISOString().slice(0,10)}
+      S.plans.push(pl);save();close();openPlan(pl.id)});
+   });
+}
+function duplicatePlanDialog(src){
+  modal(`<h2>Duplica piano<button class="ic" data-close>✕</button></h2><label>Per quale paziente?</label><select id="dp" style="width:100%">${S.patients.map(x=>`<option value="${x.id}" ${x.id===src.patientId?'selected':''}>${esc(patName(x))}</option>`).join('')}</select><div class="row" style="margin-top:14px;justify-content:flex-end"><button data-close>Annulla</button><button class="pri" id="go">Duplica e apri</button></div>`,(m,close)=>{
+    m.querySelector('#go').onclick=()=>{const pl=clone(src);pl.id=uid();pl.patientId=m.querySelector('#dp').value;pl.nome=src.nome+' (copia)';pl.data=new Date().toISOString().slice(0,10);S.plans.push(pl);save();close();openPlan(pl.id)}});
+}
+
+// ================= PIANO DIETA =================
+function vPiano(){
+  const pl=curPlan();
+  if(!pl){$('#app').innerHTML='<div class="card empty">Nessun piano aperto. Vai su <b>Pazienti</b>, scegli un paziente e apri o crea un piano.</div>';return}
+  const p=S.patients.find(x=>x.id===pl.patientId);
+  if(S.ui.day>=pl.days.length)S.ui.day=0;
+  const day=pl.days[S.ui.day];const T=targetG(pl.target);
+  $('#app').innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+   <div class="row"><button class="sm" id="back">← ${esc(patName(p))}</button><input id="plname" value="${esc(pl.nome)}" style="font-weight:600;min-width:260px"></div>
+   <div class="row"><button id="settings">⚙ Obiettivi e pasti</button><button id="saveDayT">Salva giorno come modello</button><button class="pri" id="pdf">📄 Stampa / PDF</button></div>
+  </div>
+  <div class="days" id="days">${pl.days.map((d,i)=>{const n=dayNut(d);return`<button class="${i===S.ui.day?'on':''}" data-d="${i}">${esc(d.name)}<small><span data-dk="${i}">${fmt(n.kcal)}</span> kcal</small></button>`}).join('')}<button id="addDay" title="Aggiungi giorno">+ giorno</button></div>
+  <div class="totbar">
+   <div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="row"><b>${esc(day.name)}</b><button class="sm" id="renDay">Rinomina</button><button class="sm" id="copyDay">⧉ Copia giorno su…</button><button class="sm" id="loadDayT">Carica modello giornata</button><button class="sm" id="rebal" title="Propone nuove grammature per avvicinarsi a kcal e macro obiettivo">⚖ Ribilancia</button><button class="sm dang" id="clrDay">Svuota</button>${pl.days.length>1?'<button class="sm dang" id="delDay">Elimina giorno</button>':''}</div>
+   <div class="small mute">Obiettivo: ${fmt(T.kcal)} kcal · P ${pl.target.pp}% · C ${pl.target.cp}% · G ${pl.target.fp}%</div></div>
+   <div class="meters" id="meters"></div><div id="sugg"></div>
+  </div>
+  <div class="meals" id="meals">${pl.mealNames.map((mn,mi)=>mealCard(pl,day,mn,mi)).join('')}</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Riepilogo settimana</h3><table class="week" id="week"></table></div>
+  <div class="card" style="margin-top:14px"><label>Note generali del piano (compaiono nel PDF)</label><textarea id="plnote" rows="3" style="width:100%">${esc(pl.note||'')}</textarea></div>`;
+  updateNumbers();bindPiano(pl,day);
+}
+function mealCard(pl,day,mn,mi){
+  const m=day.meals[mi];
+  return `<div class="card meal" data-mi="${mi}">
+  <div class="hd"><h3>${esc(mn)} <span class="small mute" data-mk="${mi}"></span></h3>
+   <div class="acts"><button class="ic" data-act="alts" title="Proponi alimenti alternativi con stesse kcal e macro" style="color:var(--acc);font-weight:600">🔀 alternative</button><button class="ic" data-act="copyMeal" title="Copia questo pasto su altri giorni">⧉ copia</button><button class="ic" data-act="insT" title="Inserisci un modello di pasto">＋ modello</button><button class="ic" data-act="saveT" title="Salva come modello di pasto">★ salva</button><button class="ic" data-act="clrMeal" title="Svuota pasto">✕</button></div></div>
+  <table><thead><tr><th>Alimento</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th><th></th></tr></thead>
+  <tbody>${m.items.map((it,ii)=>{const f=FM[it.fid];return`<tr data-ii="${ii}"><td>${f?esc(f.n):'<i class="mute">alimento eliminato</i>'}${altText(it)?`<div class="alts">oppure: ${esc(altText(it))}</div>`:''}</td><td class="n"><input class="g" type="number" min="0" step="5" value="${it.g}" data-ii="${ii}"></td><td class="n" data-c="kcal"></td><td class="n pc" data-c="p"></td><td class="n cc" data-c="c"></td><td class="n fc" data-c="f"></td><td class="n" style="white-space:nowrap"><button class="ic" data-sub="${ii}" title="Sostituisci con equivalente">⇄</button><button class="ic" data-up="${ii}" title="Sposta su">↑</button><button class="ic" data-rm="${ii}" title="Rimuovi">✕</button></td></tr>`}).join('')}</tbody>
+  <tfoot><tr><td>Totale pasto</td><td></td><td class="n" data-t="kcal"></td><td class="n pc" data-t="p"></td><td class="n cc" data-t="c"></td><td class="n fc" data-t="f"></td><td></td></tr></tfoot></table>
+  <div class="adder"><input class="q" placeholder="Aggiungi alimento… (scrivi, ↑↓, Invio)" autocomplete="off"><input class="qg" type="number" placeholder="g" min="0" step="5"><div class="dd" hidden></div></div>
+  <textarea class="note" placeholder="Note / alternative per il paziente (es. 'a scelta: …')" data-note="${mi}">${esc(m.note||'')}</textarea>
+  </div>`;
+}
+function updateNumbers(){
+  const pl=curPlan();if(!pl)return;const day=pl.days[S.ui.day];const T=targetG(pl.target);
+  document.querySelectorAll('.meal').forEach(card=>{const mi=+card.dataset.mi;const m=day.meals[mi];
+    card.querySelectorAll('tbody tr').forEach(tr=>{const it=m.items[+tr.dataset.ii];const n=nut([it]);tr.querySelector('[data-c=kcal]').textContent=fmt(n.kcal);tr.querySelector('[data-c=p]').textContent=r1(n.p);tr.querySelector('[data-c=c]').textContent=r1(n.c);tr.querySelector('[data-c=f]').textContent=r1(n.f)});
+    const t=nut(m.items);card.querySelector('[data-t=kcal]').textContent=fmt(t.kcal);card.querySelector('[data-t=p]').textContent=r1(t.p);card.querySelector('[data-t=c]').textContent=r1(t.c);card.querySelector('[data-t=f]').textContent=r1(t.f);
+    card.querySelector(`[data-mk="${mi}"]`).textContent=T.kcal&&t.kcal?`· ${r0(t.kcal/T.kcal*100)}% del giorno`:''});
+  const n=dayNut(day);
+  const met=(lab,v,t,u,cls)=>{const st=status(v,t);const pc=t?Math.min(100,v/t*100):0;return`<div class="meter"><div class="lab"><span class="${cls||''}">${lab}</span><span><b class="${st}">${u==='kcal'?fmt(v):r1(v)}</b> / ${u==='kcal'?fmt(t):r0(t)} ${u}</span></div><div class="bar"><i class="${st}" style="width:${pc}%"></i></div><div class="small mute">${t?(v-t>=0?'+':'')+(u==='kcal'?fmt(v-t):r1(v-t))+' '+u:''}${u==='g'&&n.kcal?` · ${r0(v*(lab.startsWith('Grassi')?9:4)/n.kcal*100)}% kcal`:''}${u==='g'&&pl&&S.patients.find(x=>x.id===pl.patientId)?.peso&&lab.startsWith('Prot')?` · ${r1(v/S.patients.find(x=>x.id===pl.patientId).peso)} g/kg`:''}</div></div>`};
+  $('#meters').innerHTML=met('Energia',n.kcal,T.kcal,'kcal')+met('Proteine',n.p,T.p,'g','pc')+met('Carboidrati',n.c,T.c,'g','cc')+met('Grassi',n.f,T.f,'g','fc')+`<div class="small mute" style="grid-column:1/-1">Fibra ${r1(n.fib)} g</div>`;
+  document.querySelectorAll('[data-dk]').forEach(el=>el.textContent=fmt(dayNut(pl.days[+el.dataset.dk]).kcal));
+  const w=$('#week');if(w){const rows=pl.days.map((d,i)=>{const x=dayNut(d);return`<tr data-wd="${i}" class="${i===S.ui.day?'on':''}"><td>${esc(d.name)}</td><td class="n ${status(x.kcal,T.kcal)}">${fmt(x.kcal)}</td><td class="n ${status(x.p,T.p)}">${r0(x.p)}</td><td class="n ${status(x.c,T.c)}">${r0(x.c)}</td><td class="n ${status(x.f,T.f)}">${r0(x.f)}</td><td class="n">${r0(x.fib)}</td></tr>`});const avg=pl.days.reduce((a,d)=>{const x=dayNut(d);a.kcal+=x.kcal;a.p+=x.p;a.c+=x.c;a.f+=x.f;a.fib+=x.fib;return a},{kcal:0,p:0,c:0,f:0,fib:0});const k=pl.days.length;
+    w.innerHTML=`<tr><th>Giorno</th><th class="n">kcal</th><th class="n pc">Prot. g</th><th class="n cc">Carb. g</th><th class="n fc">Grassi g</th><th class="n">Fibra g</th></tr>${rows.join('')}<tr><td><b>Media</b></td><td class="n"><b>${fmt(avg.kcal/k)}</b></td><td class="n"><b>${r0(avg.p/k)}</b></td><td class="n"><b>${r0(avg.c/k)}</b></td><td class="n"><b>${r0(avg.f/k)}</b></td><td class="n"><b>${r0(avg.fib/k)}</b></td></tr>`;
+    w.querySelectorAll('[data-wd]').forEach(tr=>tr.onclick=()=>{S.ui.day=+tr.dataset.wd;save();vPiano()})}
+}
+function bindPiano(pl,day){
+  $('#back').onclick=()=>{S.ui.view='pazienti';save();render()};
+  $('#plname').oninput=e=>{pl.nome=e.target.value;save()};
+  $('#plnote').oninput=e=>{pl.note=e.target.value;save()};
+  $('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.ui.day=+b.dataset.d;save();vPiano()}};
+  $('#addDay').onclick=()=>{pl.days.push({name:WEEK[pl.days.length]||('Giorno '+(pl.days.length+1)),meals:pl.mealNames.map(()=>({items:[],note:''}))});S.ui.day=pl.days.length-1;save();vPiano()};
+  $('#renDay').onclick=()=>{const n=prompt('Nome del giorno',day.name);if(n){day.name=n;save();vPiano()}};
+  $('#delDay')&&($('#delDay').onclick=()=>{if(confirm('Eliminare '+day.name+'?')){pl.days.splice(S.ui.day,1);S.ui.day=Math.max(0,S.ui.day-1);save();vPiano()}});
+  $('#clrDay').onclick=()=>{if(confirm('Svuotare tutti i pasti di '+day.name+'?')){day.meals.forEach(m=>{m.items=[];m.note=''});save();vPiano()}};
+  $('#copyDay').onclick=()=>pickDays(pl,`Copia “${day.name}” su…`,false,(targets)=>{targets.forEach(i=>{pl.days[i].meals=clone(day.meals)});save();vPiano();toast('Giorno copiato su '+targets.length+' giorn'+(targets.length===1?'o':'i'))});
+  $('#saveDayT').onclick=()=>{const n=prompt('Nome del modello di giornata (es. "1600 kcal mediterranea")',pl.target.kcal+' kcal');if(n){S.templates.push({id:uid(),tipo:'giorno',nome:n,mealNames:[...pl.mealNames],meals:clone(day.meals)});save();toast('Modello salvato')}};
+  $('#loadDayT').onclick=()=>{const ts=S.templates.filter(t=>t.tipo==='giorno');if(!ts.length)return alert('Nessun modello di giornata salvato. Usa "Salva giorno come modello".');
+    modal(`<h2>Carica modello giornata su ${esc(day.name)}<button class="ic" data-close>✕</button></h2><p class="small mute">Sostituisce i pasti del giorno corrente.</p><div class="list">${ts.map(t=>`<div class="it" data-t="${t.id}"><span>${esc(t.nome)}</span><span class="mute small">${fmt(nut(t.meals.flatMap(m=>m.items)).kcal)} kcal</span></div>`).join('')}</div>`,(m,close)=>m.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{const t=S.templates.find(x=>x.id===el.dataset.t);day.meals=pl.mealNames.map(mn=>{const j=t.mealNames.indexOf(mn);return j>=0?clone(t.meals[j]):{items:[],note:''}});save();close();vPiano()}))};
+  $('#settings').onclick=()=>planSettings(pl);
+  $('#rebal').onclick=()=>suggestRebalance(pl,day,null,true);
+  $('#pdf').onclick=()=>printDialog(pl);
+  document.querySelectorAll('.meal').forEach(card=>{
+    const mi=+card.dataset.mi;const m=day.meals[mi];
+    card.querySelectorAll('input.g').forEach(inp=>{inp.addEventListener('change',()=>suggestRebalance(pl,day,m.items[+inp.dataset.ii]));inp.addEventListener('input',()=>{const it0=m.items[+inp.dataset.ii];const ng=+inp.value||0;if(it0.alts&&it0.g>0&&ng>0)it0.alts.forEach(a=>a.g=rg(a.g*ng/it0.g));it0.g=ng;S.lastG[m.items[+inp.dataset.ii].fid]=+inp.value||0;save();updateNumbers()});
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();card.querySelector('input.q').focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){const all=[...document.querySelectorAll('input.g')];const k=all.indexOf(inp)+(e.key==='ArrowDown'?1:-1);if(all[k]){e.preventDefault();all[k].focus();all[k].select()}}});
+      inp.addEventListener('focus',()=>inp.select())});
+    card.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{m.items.splice(+b.dataset.rm,1);save();vPianoKeep(mi)});
+    card.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[m.items[i-1],m.items[i]]=[m.items[i],m.items[i-1]];save();vPianoKeep(mi)}});
+    card.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>subDialog(pl,mi,+b.dataset.sub));
+    card.querySelector('[data-note]').oninput=e=>{m.note=e.target.value;save()};
+    card.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+      if(a==='clrMeal'){if(m.items.length&&confirm('Svuotare '+pl.mealNames[mi]+'?')){m.items=[];save();vPianoKeep(mi)}}
+      if(a==='saveT'){if(!m.items.length)return alert('Il pasto è vuoto.');const n=prompt('Nome del modello di pasto',pl.mealNames[mi]+' – ');if(n){S.templates.push({id:uid(),tipo:'pasto',nome:n,items:clone(m.items),note:m.note||''});save();toast('Modello salvato')}}
+      if(a==='insT')insertTemplate(pl,mi);
+      if(a==='alts')altsDialog(pl,mi);
+      if(a==='copyMeal')pickDays(pl,`Copia “${pl.mealNames[mi]}” di ${day.name} su…`,true,(targets,mode)=>{targets.forEach(i=>{const tm=pl.days[i].meals[mi];if(mode==='add')tm.items.push(...clone(m.items));else{tm.items=clone(m.items);tm.note=m.note}});save();vPianoKeep(mi);toast('Pasto copiato')});
+    });
+    bindAdder(card,m,mi);
+  });
+}
+function vPianoKeep(mi){const y=window.scrollY;vPiano();window.scrollTo(0,y);const c=document.querySelector(`.meal[data-mi="${mi}"] input.q`);c&&c.focus({preventScroll:true})}
+function bindAdder(card,m,mi){
+  const q=card.querySelector('input.q'),qg=card.querySelector('input.qg'),dd=card.querySelector('.dd');let res=[],sel=0,chosen=null;
+  const show=()=>{res=search(q.value);sel=0;if(!q.value.trim()){dd.hidden=true;return}dd.hidden=false;draw()};
+  const draw=()=>{dd.innerHTML=res.map((f,i)=>`<div class="${i===sel?'on':''}" data-i="${i}">${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}<span>${f.kcal} kcal · <span class="pc">P${f.p}</span> <span class="cc">C${f.c}</span> <span class="fc">G${f.f}</span></span></div>`).join('')+`<div class="${sel===res.length?'on':''}" data-i="${res.length}" style="color:var(--acc)">🔎 Cerca “${esc(q.value)}” su internet (Open Food Facts)<span>nuovo alimento</span></div>`;const on=dd.querySelector('.on');on&&on.scrollIntoView({block:'nearest'})};
+  const pick=f=>{if(!f){dd.hidden=true;const qq=q.value;onlineDialog(qq,nf=>{chosen=nf;q.value=nf.n;qg.value=S.lastG[nf.id]||defaultG(nf);qg.focus();qg.select()});return}chosen=f;q.value=f.n;dd.hidden=true;qg.value=S.lastG[f.id]||defaultG(f);qg.focus();qg.select()};
+  const add=()=>{if(!chosen)return;const g=+qg.value||0;m.items.push({fid:chosen.id,g});S.usage[chosen.id]=(S.usage[chosen.id]||0)+1;S.lastG[chosen.id]=g;save();vPianoKeep(mi)};
+  q.addEventListener('input',()=>{chosen=null;show()});
+  q.addEventListener('keydown',e=>{if(dd.hidden&&e.key!=='Enter')return;if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'){e.preventDefault();if(!dd.hidden)pick(res[sel]);else if(chosen)qg.focus()}else if(e.key==='Escape'){dd.hidden=true}});
+  q.addEventListener('blur',()=>setTimeout(()=>dd.hidden=true,150));
+  dd.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pick(res[+d.dataset.i])}});
+  qg.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}if(e.key==='Escape'){q.focus()}});
+}
+function defaultG(f){const c=f.cat;if(c==='Oli e grassi')return 10;if(c==='Frutta secca e semi')return 20;if(c==='Formaggi')return 50;if(c==='Salumi')return 50;if(c==='Verdure')return 200;if(c==='Frutta')return 150;if(c==='Cereali e derivati')return 80;if(c==='Latte e yogurt')return 125;if(c==='Uova')return 60;return 100}
+function pickDays(pl,title,withMode,cb){
+  modal(`<h2>${esc(title)}<button class="ic" data-close>✕</button></h2>
+   <div class="chips">${pl.days.map((d,i)=>i===S.ui.day?'':`<label><input type="checkbox" value="${i}"> ${esc(d.name)}</label>`).join('')}</div>
+   <div class="row" style="margin-top:8px"><button class="sm" id="all">Seleziona tutti</button></div>
+   ${withMode?`<div class="row" style="margin-top:12px"><label style="display:flex;gap:5px;color:inherit"><input type="radio" name="md" value="replace" checked> Sostituisci il pasto</label><label style="display:flex;gap:5px;color:inherit"><input type="radio" name="md" value="add"> Aggiungi agli alimenti già presenti</label></div>`:'<p class="small mute">I pasti dei giorni selezionati verranno sostituiti.</p>'}
+   <div class="row" style="justify-content:flex-end;margin-top:14px"><button data-close>Annulla</button><button class="pri" id="go">Copia</button></div>`,(m,close)=>{
+    m.querySelector('#all').onclick=()=>m.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=true);
+    m.querySelector('#go').onclick=()=>{const t=[...m.querySelectorAll('input[type=checkbox]:checked')].map(c=>+c.value);if(!t.length)return;const md=withMode?m.querySelector('input[name=md]:checked').value:'replace';close();cb(t,md)}});
+}
+function insertTemplate(pl,mi){
+  const ts=S.templates.filter(t=>t.tipo==='pasto');if(!ts.length)return alert('Nessun modello di pasto. Usa “★ salva” su un pasto per crearne uno.');
+  modal(`<h2>Inserisci modello in ${esc(pl.mealNames[mi])}<button class="ic" data-close>✕</button></h2><input id="tq" placeholder="Cerca…" style="width:100%;margin-bottom:8px"><div class="list" id="tl"></div>`,(m,close)=>{
+    const draw=()=>{const q=norm(m.querySelector('#tq').value);m.querySelector('#tl').innerHTML=ts.filter(t=>norm(t.nome).includes(q)).map(t=>{const n=nut(t.items);return`<div class="it" data-t="${t.id}"><span>${esc(t.nome)}<br><span class="small mute">${t.items.map(i=>FM[i.fid]?esc(FM[i.fid].n)+' '+i.g+'g':'').join(', ')}</span></span><span class="small mute" style="white-space:nowrap">${fmt(n.kcal)} kcal</span></div>`}).join('');
+      m.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{const t=S.templates.find(x=>x.id===el.dataset.t);pl.days[S.ui.day].meals[mi].items.push(...clone(t.items));if(t.note&&!pl.days[S.ui.day].meals[mi].note)pl.days[S.ui.day].meals[mi].note=t.note;save();close();vPianoKeep(mi)})};
+    m.querySelector('#tq').oninput=draw;draw();m.querySelector('#tq').focus()});
+}
+// ---------- Alternative equivalenti ----------
+const EQ={'Carne':['Carne','Pesce','Uova','Salumi','Legumi','Formaggi'],'Pesce':['Pesce','Carne','Uova','Salumi','Legumi','Formaggi'],'Uova':['Uova','Carne','Pesce','Salumi','Formaggi','Legumi'],'Salumi':['Salumi','Carne','Pesce','Uova','Formaggi'],'Formaggi':['Formaggi'],'Legumi':['Legumi','Carne','Pesce','Uova'],'Cereali e derivati':['Cereali e derivati','Tuberi','Legumi'],'Tuberi':['Tuberi','Cereali e derivati'],'Latte e yogurt':['Latte e yogurt'],'Frutta':['Frutta'],'Verdure':['Verdure'],'Oli e grassi':['Oli e grassi','Frutta secca e semi'],'Frutta secca e semi':['Frutta secca e semi','Oli e grassi'],'Dolci e altro':['Dolci e altro','Cereali e derivati']};
+const rg=g=>g>=30?Math.round(g/5)*5:Math.max(1,Math.round(g));
+function altText(it){return(it.alts||[]).filter(a=>FM[a.fid]).map(a=>FM[a.fid].n+' '+a.g+' g').join(' · ')}
+function equivalents(it,limit=10){const f0=FM[it.fid];if(!f0||!it.g)return[];const n0=nut([it]);const mm=mainMacro(f0);const cats=EQ[f0.cat]||[f0.cat];
+  return S.foods.filter(f=>f.id!==f0.id&&cats.includes(f.cat)&&f[mm]>0).map(f=>{const g=rg(n0[mm]/f[mm]*100);const n=nut([{fid:f.id,g}]);const dk=n0.kcal?(n.kcal-n0.kcal)/n0.kcal:0;const dev=Math.abs(n.kcal-n0.kcal)+4*Math.abs(n.p-n0.p)+4*Math.abs(n.c-n0.c)+9*Math.abs(n.f-n0.f);return{f,g,n,dk,score:dev/(n0.kcal||1)*(1-Math.min(.3,(S.usage[f.id]||0)*.03))}})
+   .filter(x=>Math.abs(x.dk)<=.15&&x.g>0&&x.g<=Math.max(400,it.g*4)).sort((a,b)=>a.score-b.score).slice(0,limit)}
+function altsDialog(pl,mi){
+  const m=pl.days[S.ui.day].meals[mi];if(!m.items.length)return alert('Il pasto è vuoto.');
+  const sel=m.items.map(it=>new Set((it.alts||[]).map(a=>a.fid)));const lists=m.items.map(it=>equivalents(it,10));
+  const sign=x=>(x>=0?'+':'')+x;
+  modal(`<h2>Alternative per ${esc(pl.mealNames[mi])}<button class="ic" data-close>✕</button></h2>
+   <p class="small mute">Per ogni alimento propongo sostituti con lo stesso nutriente principale (proteine per carne/pesce, carboidrati per pasta/pane…) e calorie entro ±15%. Spunta quelli da dare al paziente: compariranno sotto l'alimento e nel PDF come “oppure: …”.</p>
+   <div class="row" style="margin-bottom:8px"><button class="sm" id="auto3">Scegli in automatico le 3 migliori</button><button class="sm" id="none">Togli tutte</button></div>
+   ${m.items.map((it,ii)=>{const f=FM[it.fid];if(!f)return'';const n0=nut([it]);return`<div style="margin-bottom:12px"><b>${esc(f.n)} ${it.g} g</b> <span class="small mute">${fmt(n0.kcal)} kcal · P ${r1(n0.p)} · C ${r1(n0.c)} · G ${r1(n0.f)}</span>
+     ${lists[ii].length?`<table><tr><th style="width:24px"></th><th>Alternativa</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr>${lists[ii].map((x,k)=>`<tr><td><input type="checkbox" data-ii="${ii}" data-k="${k}" ${sel[ii].has(x.f.id)?'checked':''}></td><td>${esc(x.f.n)}</td><td class="n"><b>${x.g}</b></td><td class="n">${fmt(x.n.kcal)} <span class="small ${Math.abs(x.dk)<=.05?'st-ok':'st-warn'}">${sign(r0(x.dk*100))}%</span></td><td class="n pc">${r1(x.n.p)}</td><td class="n cc">${r1(x.n.c)}</td><td class="n fc">${r1(x.n.f)}</td></tr>`).join('')}</table>`:'<div class="small mute">Nessuna alternativa abbastanza simile nel database.</div>'}</div>`}).join('')}
+   <div class="row" style="justify-content:flex-end"><button data-close>Annulla</button><button class="pri" id="ok">Salva alternative</button></div>`,(md,close)=>{
+    const boxes=()=>[...md.querySelectorAll('input[type=checkbox]')];
+    md.querySelector('#auto3').onclick=()=>boxes().forEach(b=>b.checked=+b.dataset.k<3&&!['Verdure','Oli e grassi'].includes(FM[m.items[+b.dataset.ii].fid]?.cat));
+    md.querySelector('#none').onclick=()=>boxes().forEach(b=>b.checked=false);
+    md.querySelector('#ok').onclick=()=>{m.items.forEach(it=>it.alts=[]);boxes().filter(b=>b.checked).forEach(b=>{const ii=+b.dataset.ii,x=lists[ii][+b.dataset.k];m.items[ii].alts.push({fid:x.f.id,g:x.g})});save();close();vPianoKeep(mi);toast('Alternative salvate')}});
+}
+// ---------- Ribilanciamento automatico delle grammature ----------
+function suggestRebalance(pl,day,fixed,manual){
+  const box=$('#sugg');if(!box)return;const T=targetG(pl.target);if(!T.kcal){box.innerHTML='';return}
+  const items=day.meals.flatMap((m,mi)=>m.items.map(it=>({it,mi}))).filter(x=>FM[x.it.fid]);
+  const n=dayNut(day);const dk=(n.kcal-T.kcal)/T.kcal;
+  if(!manual&&Math.abs(dk)<=.03&&['p','c','f'].every(k=>!T[k]||Math.abs(n[k]-T[k])/T[k]<=.10)){box.innerHTML='';return}
+  const free=items.filter(x=>x.it!==fixed&&x.it.g>0&&nut([x.it]).kcal>=25&&FM[x.it.fid].cat!=='Verdure');
+  if(!free.length){box.innerHTML='';return}
+  const K=['kcal','p','c','f'],W={kcal:4,p:1,c:1,f:1},lam=.03;
+  const A=free.map(x=>nut([x.it]));const tot={...n};const s=free.map(()=>1);
+  for(let iter=0;iter<60;iter++)free.forEach((x,i)=>{let num=lam,den=lam;K.forEach(k=>{if(!T[k])return;const r=T[k]-(tot[k]-s[i]*A[i][k]);num+=W[k]*A[i][k]*r/T[k]**2;den+=W[k]*A[i][k]**2/T[k]**2});let ns=Math.min(1.6,Math.max(.4,num/den));K.forEach(k=>tot[k]+=(ns-s[i])*A[i][k]);s[i]=ns});
+  const ch=free.map((x,i)=>({x,ng:rg(x.it.g*s[i])})).filter(c=>Math.abs(c.ng-c.x.it.g)>=Math.max(3,c.x.it.g*.08));
+  if(!ch.length){box.innerHTML=manual?'<div class="sugg">Le grammature sono già il più vicino possibile all\'obiettivo.</div>':'';return}
+  const after=dayNut({meals:day.meals.map(m=>({items:m.items.map(it=>{const c=ch.find(c=>c.x.it===it);return c?{...it,g:c.ng}:it})}))});
+  box.innerHTML=`<div class="sugg"><b>💡 Consiglio:</b> il giorno è a ${fmt(n.kcal)} kcal (${dk>=0?'+':''}${fmt(n.kcal-T.kcal)} rispetto all'obiettivo) · P ${r0(n.p)}/${r0(T.p)} g · C ${r0(n.c)}/${r0(T.c)} g · G ${r0(n.f)}/${r0(T.f)} g. Per riavvicinarti propongo:
+   <ul>${ch.map(c=>`<li>${esc(pl.mealNames[c.x.mi])}: ${esc(FM[c.x.it.fid].n)} <b>${c.x.it.g} → ${c.ng} g</b></li>`).join('')}</ul>
+   <span class="small">Dopo: <b>${fmt(after.kcal)} kcal</b> · P ${r0(after.p)}/${r0(T.p)} g · C ${r0(after.c)}/${r0(T.c)} g · G ${r0(after.f)}/${r0(T.f)} g</span>
+   <div class="row" style="margin-top:6px"><button class="sm pri" id="sgOk">Applica</button><button class="sm" id="sgNo">Ignora</button></div></div>`;
+  $('#sgOk').onclick=()=>{ch.forEach(c=>{const it=c.x.it;if(it.alts&&it.g)it.alts.forEach(a=>a.g=rg(a.g*c.ng/it.g));it.g=c.ng});save();const y=window.scrollY;vPiano();window.scrollTo(0,y);toast('Grammature aggiornate')};
+  $('#sgNo').onclick=()=>box.innerHTML='';
+}
+function mainMacro(f){if(['Carne','Pesce','Uova','Salumi'].includes(f.cat))return'p';if(['Cereali e derivati','Tuberi','Frutta'].includes(f.cat))return'c';if(['Oli e grassi','Frutta secca e semi'].includes(f.cat))return'f';return'kcal'}
+function subDialog(pl,mi,ii){
+  const day=pl.days[S.ui.day];const it=day.meals[mi].items[ii];const f0=FM[it.fid];if(!f0)return;const n0=nut([it]);
+  let basis=mainMacro(f0),scope='cat',q='';
+  modal(`<h2>Sostituisci: ${esc(f0.n)} ${it.g} g<button class="ic" data-close>✕</button></h2>
+   <p class="small mute">Attuale: ${fmt(n0.kcal)} kcal · P ${r1(n0.p)} · C ${r1(n0.c)} · G ${r1(n0.f)}. I grammi proposti danno lo stesso valore del parametro scelto.</p>
+   <div class="row"><div><label>Equivalenza per</label><select id="bs"><option value="kcal">Calorie</option><option value="p">Proteine</option><option value="c">Carboidrati</option><option value="f">Grassi</option></select></div>
+   <div><label>Cerca in</label><select id="sc"><option value="cat">Stessa categoria (${esc(f0.cat)})</option><option value="all">Tutti gli alimenti</option></select></div>
+   <div style="flex:1"><label>Filtra</label><input id="sq" placeholder="es. riso" style="width:100%"></div></div>
+   <label style="display:flex;gap:6px;margin-top:10px;color:inherit"><input type="checkbox" id="every"> Sostituisci “${esc(f0.n)}” in questo pasto in <b>tutti i giorni</b> del piano</label>
+   <table class="sub" style="margin-top:10px"><thead><tr><th>Alimento</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr></thead><tbody id="sl"></tbody></table>`,(m,close)=>{
+    m.querySelector('#bs').value=basis;
+    const draw=()=>{const tq=norm(q).split(/\s+/).filter(Boolean);const v0=n0[basis];
+      const cands=S.foods.filter(f=>f.id!==f0.id&&(scope==='all'||f.cat===f0.cat)&&f[basis]>0&&tq.every(t=>norm(f.n).includes(t))).map(f=>{const g=Math.round(v0/f[basis]*100/5)*5;const n=nut([{fid:f.id,g}]);const dev=Math.abs(n.kcal-n0.kcal)+Math.abs(n.p-n0.p)*4+Math.abs(n.c-n0.c)*4+Math.abs(n.f-n0.f)*9;return{f,g,n,dev}}).filter(x=>x.g>0&&x.g<2000).sort((a,b)=>a.dev-b.dev).slice(0,40);
+      m.querySelector('#sl').innerHTML=cands.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.f.n)} ${scope==='all'?`<span class="tag">${esc(x.f.cat)}</span>`:''}</td><td class="n"><b>${x.g}</b></td><td class="n">${fmt(x.n.kcal)}</td><td class="n pc">${r1(x.n.p)}</td><td class="n cc">${r1(x.n.c)}</td><td class="n fc">${r1(x.n.f)}</td></tr>`).join('')||'<tr><td colspan="6" class="mute">Nessun alimento trovato.</td></tr>';
+      m.querySelectorAll('#sl tr[data-i]').forEach(tr=>tr.onclick=()=>{const x=cands[+tr.dataset.i];
+        if(m.querySelector('#every').checked){let k=0;pl.days.forEach(d=>d.meals[mi].items.forEach(o=>{if(o.fid===f0.id){const ratio=o.g/it.g;o.fid=x.f.id;o.g=Math.round(x.g*ratio);k++}}));toast('Sostituito in '+k+' punti')}
+        else{it.fid=x.f.id;it.g=x.g;it.alts=[]}
+        S.usage[x.f.id]=(S.usage[x.f.id]||0)+1;save();close();vPianoKeep(mi);suggestRebalance(pl,pl.days[S.ui.day],it)})};
+    m.querySelector('#bs').onchange=e=>{basis=e.target.value;draw()};m.querySelector('#sc').onchange=e=>{scope=e.target.value;draw()};m.querySelector('#sq').oninput=e=>{q=e.target.value;draw()};draw();m.querySelector('#sq').focus()});
+}
+function planSettings(pl){
+  const p=S.patients.find(x=>x.id===pl.patientId);const sg=suggestKcal(p);
+  modal(`<h2>Obiettivi e pasti<button class="ic" data-close>✕</button></h2>
+   <div class="fgrid"><div><label>Energia (kcal/giorno)</label><input id="tk" type="number" value="${pl.target.kcal}"></div><div><label>Proteine %</label><input id="tp" type="number" value="${pl.target.pp}"></div><div><label>Carboidrati %</label><input id="tc" type="number" value="${pl.target.cp}"></div><div><label>Grassi %</label><input id="tf" type="number" value="${pl.target.fp}"></div><div><label>Data</label><input id="td" type="date" value="${esc(pl.data||'')}"></div></div>
+   <p class="small mute" id="tinfo"></p>
+   ${sg?`<p class="small">Fabbisogno stimato del paziente: <b>${fmt(sg.tdee)} kcal</b> <button class="sm" id="useS">Usa</button></p>`:''}
+   <h3 style="margin-top:14px">Pasti</h3><p class="small mute">Rinomina, aggiungi o rimuovi pasti (vale per tutti i giorni del piano).</p>
+   <div id="mn"></div><button class="sm" id="addM" style="margin-top:6px">+ Aggiungi pasto</button>
+   <div class="row" style="justify-content:flex-end;margin-top:16px"><button data-close>Annulla</button><button class="pri" id="ok">Salva</button></div>`,(m,close)=>{
+    let names=[...pl.mealNames];let map=names.map((_,i)=>i);
+    const info=()=>{const k=+m.querySelector('#tk').value,a=+m.querySelector('#tp').value,b=+m.querySelector('#tc').value,c=+m.querySelector('#tf').value;const tg=targetG({kcal:k,pp:a,cp:b,fp:c});m.querySelector('#tinfo').innerHTML=`= Proteine ${r0(tg.p)} g${p.peso?` (${r1(tg.p/p.peso)} g/kg)`:''} · Carboidrati ${r0(tg.c)} g · Grassi ${r0(tg.f)} g · Somma % <b class="${a+b+c===100?'st-ok':'st-bad'}">${a+b+c}%</b>`};
+    m.querySelectorAll('#tk,#tp,#tc,#tf').forEach(i=>i.oninput=info);info();
+    m.querySelector('#useS')&&(m.querySelector('#useS').onclick=()=>{m.querySelector('#tk').value=sg.tdee;info()});
+    const drawM=()=>{m.querySelector('#mn').innerHTML=names.map((n,i)=>`<div class="row" style="margin-bottom:4px"><input data-mi="${i}" value="${esc(n)}"><button class="ic" data-u="${i}">↑</button><button class="ic dang" data-x="${i}">✕</button></div>`).join('');
+      m.querySelectorAll('#mn input').forEach(i=>i.oninput=()=>names[+i.dataset.mi]=i.value);
+      m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;names.splice(i,1);map.splice(i,1);drawM()});
+      m.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[names[i-1],names[i]]=[names[i],names[i-1]];[map[i-1],map[i]]=[map[i],map[i-1]];drawM()}})};
+    drawM();m.querySelector('#addM').onclick=()=>{names.push('Nuovo pasto');map.push(-1);drawM()};
+    m.querySelector('#ok').onclick=()=>{pl.target={kcal:+m.querySelector('#tk').value,pp:+m.querySelector('#tp').value,cp:+m.querySelector('#tc').value,fp:+m.querySelector('#tf').value};pl.data=m.querySelector('#td').value;
+      if(map.some((x,i)=>x!==i)||map.length!==pl.mealNames.length){const lost=pl.mealNames.filter((_,i)=>!map.includes(i)&&pl.days.some(d=>d.meals[i].items.length));if(lost.length&&!confirm('I pasti rimossi ('+lost.join(', ')+') contengono alimenti che verranno eliminati. Continuare?'))return;pl.days.forEach(d=>d.meals=map.map(j=>j>=0?d.meals[j]:{items:[],note:''}))}
+      pl.mealNames=names;save();close();vPiano()}});
+}
+
+// ---------- Stampa / PDF ----------
+function printDialog(pl){
+  modal(`<h2>Stampa / PDF<button class="ic" data-close>✕</button></h2>
+  <div class="chips" id="pd">${pl.days.map((d,i)=>`<label><input type="checkbox" value="${i}" checked> ${esc(d.name)}</label>`).join('')}</div>
+  <div style="margin-top:10px"><label style="display:flex;gap:6px;color:inherit"><input type="checkbox" id="pk"> Mostra calorie e macronutrienti (di solito no, per il paziente)</label>
+  <label style="display:flex;gap:6px;color:inherit"><input type="checkbox" id="pp"> Un giorno per pagina</label></div>
+  <p class="small mute">Si aprirà la finestra di stampa: scegli <b>“Salva come PDF”</b> come stampante per ottenere il file da inviare al paziente.</p>
+  <div class="row" style="justify-content:flex-end"><button data-close>Annulla</button><button class="pri" id="go">Stampa / Salva PDF</button></div>`,(m,close)=>{
+    m.querySelector('#go').onclick=()=>{const days=[...m.querySelectorAll('#pd input:checked')].map(c=>+c.value);buildPrint(pl,days,m.querySelector('#pk').checked,m.querySelector('#pp').checked);close();setTimeout(()=>window.print(),50)}});
+}
+function buildPrint(pl,days,showN,perPage){
+  const p=S.patients.find(x=>x.id===pl.patientId);const st=S.settings;
+  // raggruppa giorni identici per un PDF più corto
+  let html=`<div class="ph"><div><h1>Piano alimentare</h1><div>${esc(((p.nome||'')+' '+(p.cognome||'')).trim())}</div><div>${pl.data?new Date(pl.data).toLocaleDateString('it-IT'):''}</div></div><div style="text-align:right"><b>${esc(st.studio||'')}</b><br>${esc(st.contatti||'').replace(/\n/g,'<br>')}</div></div>`;
+  days=days.filter(di=>pl.days[di].meals.some(m=>m.items.length||m.note));days.forEach((di,k)=>{const d=pl.days[di];const n=dayNut(d);
+    html+=`<div class="pday ${perPage&&k>0?'pb':''}"><h2>${esc(d.name)}${showN?` <span style="font-weight:normal;font-size:12px">– ${fmt(n.kcal)} kcal · P ${r0(n.p)} g · C ${r0(n.c)} g · G ${r0(n.f)} g</span>`:''}</h2>`;
+    pl.mealNames.forEach((mn,mi)=>{const m=d.meals[mi];if(!m.items.length&&!m.note)return;html+=`<div class="pmeal"><b>${esc(mn)}</b><table>${m.items.map(it=>{const f=FM[it.fid];const x=nut([it]);return f?`<tr><td>${esc(f.n)}${altText(it)?`<div style="font-style:italic;color:#555">oppure: ${esc(altText(it))}</div>`:''}</td><td style="text-align:right;width:70px">${it.g} g</td>${showN?`<td style="text-align:right;width:70px">${fmt(x.kcal)} kcal</td>`:''}</tr>`:''}).join('')}</table>${m.note?`<div style="font-style:italic;margin-top:2px">${esc(m.note).replace(/\n/g,'<br>')}</div>`:''}</div>`});
+    html+='</div>'});
+  if(pl.note)html+=`<div style="margin-top:10px"><b>Indicazioni</b><div>${esc(pl.note).replace(/\n/g,'<br>')}</div></div>`;
+  if(st.footer)html+=`<p style="margin-top:12px;font-size:11px;color:#444">${esc(st.footer)}</p>`;
+  $('#print').innerHTML=html;
+}
+
+// ================= MODELLI =================
+function vModelli(){
+  const ts=S.templates;
+  $('#app').innerHTML=`<div class="card"><h2>Modelli riutilizzabili</h2><p class="small mute">Crea i modelli dal piano: “★ salva” su un pasto oppure “Salva giorno come modello”. Poi inseriscili con un clic in qualsiasi piano.</p>
+  ${ts.length?`<table><tr><th>Nome</th><th>Tipo</th><th>Contenuto</th><th class="n">kcal</th><th></th></tr>${ts.map(t=>{const items=t.tipo==='pasto'?t.items:t.meals.flatMap(m=>m.items);return`<tr><td>${esc(t.nome)}</td><td><span class="tag">${t.tipo}</span></td><td class="small mute">${t.tipo==='pasto'?items.map(i=>FM[i.fid]?esc(FM[i.fid].n)+' '+i.g+'g':'').join(', '):t.mealNames.join(' · ')}</td><td class="n">${fmt(nut(items).kcal)}</td><td class="n"><button class="sm" data-r="${t.id}">Rinomina</button> <button class="sm dang" data-x="${t.id}">Elimina</button></td></tr>`}).join('')}</table>`:'<div class="empty">Nessun modello ancora.</div>'}</div>`;
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare il modello?')){S.templates=S.templates.filter(t=>t.id!==b.dataset.x);save();vModelli()}});
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const t=S.templates.find(x=>x.id===b.dataset.r);const n=prompt('Nuovo nome',t.nome);if(n){t.nome=n;save();vModelli()}});
+}
+
+// ================= ALIMENTI =================
+let foodQ='',foodCat='';
+function vAlimenti(){
+  const cats=[...new Set(S.foods.map(f=>f.cat))].sort();
+  const tq=norm(foodQ).split(/\s+/).filter(Boolean);
+  const list=S.foods.filter(f=>(!foodCat||f.cat===foodCat)&&tq.every(t=>norm(f.n).includes(t))).sort((a,b)=>a.cat.localeCompare(b.cat)||a.n.localeCompare(b.n));
+  $('#app').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Alimenti (${S.foods.length})</h2><div class="row"><button class="pri" id="onF">🔎 Cerca su internet</button><button id="addF">+ Nuovo alimento (a mano)</button><button id="impF">Importa da CSV</button><button id="expF">Esporta CSV</button><input type="file" id="fileF" accept=".csv,.txt" hidden></div></div>
+  <p class="small mute">Valori per 100 g di parte edibile. Gli alimenti con l'etichetta “BDA svizzera” vengono dalla Banca dati svizzera dei valori nutritivi (USAV, versione 7.1, 2026). Gli altri alimenti di base sono indicativi: verificali con le tabelle CREA / BDA-IEO. Clicca su una riga per modificarla.</p>
+  <div class="row" style="margin-bottom:8px"><input id="fq" placeholder="Cerca…" value="${esc(foodQ)}" style="flex:1"><select id="fc"><option value="">Tutte le categorie</option>${cats.map(c=>`<option ${c===foodCat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+  <table class="sub"><tr><th>Alimento</th><th>Categoria</th><th class="n">kcal</th><th class="n pc">Prot.</th><th class="n cc">Carb.</th><th class="n fc">Grassi</th><th class="n">Fibra</th></tr>
+  ${list.map(f=>`<tr data-id="${f.id}"><td>${esc(f.n)}${f.id[0]==='u'?' <span class="tag">personale</span>':f.src==='CH'?' <span class="tag">BDA svizzera</span>':''}</td><td class="small mute">${esc(f.cat)}</td><td class="n">${f.kcal}</td><td class="n">${f.p}</td><td class="n">${f.c}</td><td class="n">${f.f}</td><td class="n">${f.fib??''}</td></tr>`).join('')}</table></div>`;
+  $('#fq').oninput=e=>{foodQ=e.target.value;const pos=e.target.selectionStart;vAlimenti();const i=$('#fq');i.focus();i.setSelectionRange(pos,pos)};
+  $('#fc').onchange=e=>{foodCat=e.target.value;vAlimenti()};
+  $('#addF').onclick=()=>foodDialog(null);$('#onF').onclick=()=>onlineDialog('',()=>vAlimenti());
+  document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>foodDialog(S.foods.find(f=>f.id===tr.dataset.id)));
+  $('#expF').onclick=()=>download('alimenti.csv','nome;categoria;kcal;proteine;carboidrati;grassi;fibra\n'+S.foods.map(f=>[f.n,f.cat,f.kcal,f.p,f.c,f.f,f.fib||0].join(';')).join('\n'),'text/csv');
+  $('#impF').onclick=()=>{alert('Formato CSV atteso (separatore ; oppure ,):\nnome;categoria;kcal;proteine;carboidrati;grassi;fibra\nValori per 100 g. Gli alimenti con lo stesso nome vengono aggiornati.');$('#fileF').click()};
+  $('#fileF').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{const lines=rd.result.split(/\r?\n/).filter(l=>l.trim());const sep=lines[0].includes(';')?';':',';let add=0,upd=0;lines.forEach((l,i)=>{const a=l.split(sep).map(x=>x.trim().replace(/^"|"$/g,''));if(a.length<6)return;const num=x=>parseFloat(String(x).replace(',','.'));if(isNaN(num(a[2])))return;const rec={n:a[0],cat:a[1]||'Altro',kcal:num(a[2]),p:num(a[3])||0,c:num(a[4])||0,f:num(a[5])||0,fib:num(a[6])||0};const ex=S.foods.find(f=>norm(f.n)===norm(rec.n));if(ex){Object.assign(ex,rec);upd++}else{S.foods.push({id:'u'+uid(),...rec});add++}});refreshFM();save();vAlimenti();alert(`Importazione completata: ${add} nuovi, ${upd} aggiornati.`)};rd.readAsText(file,'utf-8')};
+}
+function foodDialog(f,pre,cb){
+  const isNew=!f;f=f||pre||{n:'',cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0};const cats=[...new Set(S.foods.map(x=>x.cat))].sort();
+  modal(`<h2>${isNew?'Nuovo alimento':'Modifica alimento'}<button class="ic" data-close>✕</button></h2>
+  <div class="fgrid"><div style="grid-column:span 2"><label>Nome</label><input id="a_n" value="${esc(f.n)}" style="width:100%"></div><div><label>Categoria</label><input id="a_cat" list="cats" value="${esc(f.cat)}"><datalist id="cats">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></div>
+  <div><label>kcal /100 g</label><input id="a_kcal" type="number" step="any" value="${f.kcal}"></div><div><label>Proteine g</label><input id="a_p" type="number" step="any" value="${f.p}"></div><div><label>Carboidrati g</label><input id="a_c" type="number" step="any" value="${f.c}"></div><div><label>Grassi g</label><input id="a_f" type="number" step="any" value="${f.f}"></div><div><label>Fibra g</label><input id="a_fib" type="number" step="any" value="${f.fib||0}"></div></div>
+  <p class="small mute" id="chk"></p>
+  <div class="row" style="justify-content:space-between;margin-top:12px">${isNew?'<span></span>':'<button class="dang" id="del">Elimina</button>'}<div class="row"><button data-close>Annulla</button><button class="pri" id="ok">Salva</button></div></div>`,(m,close)=>{
+    const v=k=>m.querySelector('#a_'+k).value;const chk=()=>{const est=v('p')*4+v('c')*3.75+v('f')*9;m.querySelector('#chk').textContent=`Controllo: kcal calcolate dai macronutrienti ≈ ${r0(est)} (alcol e arrotondamenti possono spiegare piccole differenze).`};m.querySelectorAll('input').forEach(i=>i.oninput=chk);chk();
+    m.querySelector('#ok').onclick=()=>{if(!v('n').trim())return alert('Inserisci il nome');const rec={n:v('n').trim(),cat:v('cat').trim()||'Altro',kcal:+v('kcal'),p:+v('p'),c:+v('c'),f:+v('f'),fib:+v('fib')};let nf;if(isNew){nf={id:'u'+uid(),...rec};S.foods.push(nf)}else Object.assign(f,rec);refreshFM();save();close();if(cb)cb(nf||f);else vAlimenti()};
+    const d=m.querySelector('#del');d&&(d.onclick=()=>{const used=S.plans.some(pl=>pl.days.some(dd=>dd.meals.some(mm=>mm.items.some(i=>i.fid===f.id))));if(used&&!confirm('Questo alimento è usato in alcuni piani. Eliminarlo comunque?'))return;if(f.src==='CH')(S.chDeleted=S.chDeleted||[]).push(f.id);S.foods=S.foods.filter(x=>x!==f);refreshFM();save();close();vAlimenti()});
+    m.querySelector('#a_n').focus()});
+}
+
+// ---------- Ricerca online (Open Food Facts: banca dati libera di prodotti confezionati) ----------
+function guessCat(t){t=norm(t);const R=[['Latte e yogurt','yogurt|latte|skyr|kefir|bevanda'],['Formaggi','formagg|mozzarell|ricotta|grana|parmigian|stracchino|feta|philadelphia|fiocchi di latte'],['Salumi','prosciutto|bresaola|salame|speck|mortadella|fesa'],['Pesce','tonno|salmone|merluzzo|sgombro|alici|pesce|gamber'],['Legumi','ceci|lenticch|fagiol|piselli|soia|tofu|hummus|legum'],['Frutta secca e semi','mandorl|noci|nocciol|anacard|pistacch|arachid|semi'],['Dolci e altro','biscott|cioccolat|merendin|crema|marmellat|confettur|wafer|torta|barretta|protein'],['Cereali e derivati','pasta|riso|pane|gallett|cracker|fette|cereal|avena|muesli|farro|orzo|grissin|piadin|cous|quinoa|farina|gnocchi'],['Oli e grassi','olio|burro|margarin|pesto'],['Verdure','verdur|minestron|passata|pomodor|spinac|insalat'],['Frutta','frutta|mela|pera|banana|frutti']];for(const [c,rx] of R)if(new RegExp(rx).test(t))return c;return'Altro'}
+function onlineDialog(q0,cb){
+  modal(`<h2>Cerca alimento su internet<button class="ic" data-close>✕</button></h2>
+   <p class="small mute">Cerca nella banca dati gratuita <b>Open Food Facts</b> (prodotti confezionati venduti in Italia, valori presi dalle etichette). Puoi scrivere il nome con la marca (es. “gallette riso Esselunga”) oppure il <b>codice a barre</b>. Prima di salvare puoi controllare e correggere i valori.</p>
+   <div class="row"><input id="oq" style="flex:1" value="${esc(q0)}" placeholder="Nome prodotto, marca o codice a barre"><button class="pri" id="ogo">Cerca</button></div>
+   <div id="ores" style="margin-top:10px"></div>`,(m,close)=>{
+    const box=m.querySelector('#ores');let items=[];
+    const go=async()=>{const q=m.querySelector('#oq').value.trim();if(!q)return;box.innerHTML='<div class="mute">Ricerca in corso…</div>';
+      const F='code,product_name,product_name_it,brands,quantity,nutriments,categories';
+      try{let prods=[];
+        if(/^\d{8,14}$/.test(q)){const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${q}.json?fields=${F}`);const d=await r.json();if(d.product)prods=[d.product]}
+        else{let busy=false;for(let k=0;k<4&&!prods.length;k++){if(k){box.innerHTML=`<div class="mute">Il server di Open Food Facts è occupato, riprovo (${k}/3)…</div>`;await new Promise(r=>setTimeout(r,1500*k))}try{const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=40&fields=${F}`);if(r.ok){const d=await r.json();prods=d.products||[];break}else busy=true}catch(e){busy=true}}
+          try{const ws=q.split(/\s+/);const qs=[q,ws.length>2?ws.slice(0,-1).join(' '):null].filter(Boolean);for(const qq of qs){if(prods.length)break;const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(qq)}&page_size=40&fields=${F}`);const d=await r.json();prods=(d.hits||[]).map(h=>({...h,brands:[].concat(h.brands||[]).map(x=>String(x).replace(/^\w\w:/,'')).join(','),categories:[].concat(h.categories||[]).join(',')}))}}catch(e){}
+          if(!prods.length&&busy){box.innerHTML='<div class="st-bad">Open Food Facts in questo momento è sovraccarico e non risponde alle ricerche per nome. Riprova tra un minuto, oppure scrivi il <b>codice a barre</b> del prodotto (quello funziona quasi sempre).</div>';return}}
+        items=prods.map(p=>{const n=p.nutriments||{};const kcal=n['energy-kcal_100g']??(n['energy_100g']!=null?n['energy_100g']/4.184:null);return{name:(p.product_name_it||p.product_name||'').trim(),brand:(p.brands||'').split(',')[0].trim(),qty:p.quantity||'',cats:p.categories||'',kcal,p:n.proteins_100g,c:n.carbohydrates_100g,f:n.fat_100g,fib:n.fiber_100g}}).filter(x=>x.name&&x.kcal!=null&&x.p!=null&&x.c!=null&&x.f!=null);
+        if(!items.length){box.innerHTML='<div class="mute">Nessun prodotto con valori nutrizionali trovato. Prova con meno parole, con la marca, oppure inseriscilo a mano dall’etichetta.</div>';return}
+        box.innerHTML=`<table class="sub"><tr><th>Prodotto</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr>${items.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.name)} <span class="small mute">${esc(x.brand)} ${esc(x.qty)}</span></td><td class="n">${r0(x.kcal)}</td><td class="n pc">${r1(x.p)}</td><td class="n cc">${r1(x.c)}</td><td class="n fc">${r1(x.f)}</td></tr>`).join('')}</table><p class="small mute">Valori per 100 g. Clicca un prodotto per controllarlo e salvarlo.</p>`;
+        box.querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{const x=items[+tr.dataset.i];close();foodDialog(null,{n:x.name+(x.brand?' ('+x.brand+')':''),cat:guessCat(x.name+' '+x.cats),kcal:r0(x.kcal),p:r1(x.p),c:r1(x.c),f:r1(x.f),fib:r1(x.fib||0)},cb)});
+      }catch(e){box.innerHTML='<div class="st-bad">Impossibile collegarsi a Open Food Facts. Controlla la connessione a internet e riprova.</div>'}};
+    m.querySelector('#ogo').onclick=go;m.querySelector('#oq').onkeydown=e=>{if(e.key==='Enter')go()};m.querySelector('#oq').focus();if(q0)go()});
+}
+
+// ================= IMPOSTAZIONI / BACKUP =================
+function vImpostazioni(){
+  const st=S.settings;const size=(JSON.stringify(S).length/1024).toFixed(0);
+  $('#app').innerHTML=`<div class="card"><h2>Intestazione del PDF</h2><div class="fgrid"><div style="grid-column:span 2"><label>Nome studio / professionista</label><input id="s_studio" value="${esc(st.studio)}" style="width:100%" placeholder="Dott.ssa … – Biologa Nutrizionista"></div></div>
+  <div style="margin-top:8px"><label>Contatti (indirizzo, telefono, email…)</label><textarea id="s_contatti" rows="3" style="width:100%">${esc(st.contatti)}</textarea></div>
+  <div style="margin-top:8px"><label>Nota a piè di pagina (in ogni PDF)</label><textarea id="s_footer" rows="2" style="width:100%">${esc(st.footer)}</textarea></div></div>
+  <div class="card" style="margin-top:14px"><h2>Backup dei dati</h2>
+  <p>I dati (pazienti, piani, modelli, alimenti) sono salvati <b>solo in questo browser, su questo computer</b> (${size} KB). Non vengono inviati a nessun server. Per non perderli, fai un backup ogni tanto (es. una volta a settimana) e conservalo in una cartella sicura.</p>
+  <div class="row"><button class="pri" id="exp">⬇ Scarica backup</button><button id="imp">⬆ Ripristina da backup</button><input type="file" id="fileB" accept=".json" hidden></div>
+  <p class="small mute">Il ripristino sostituisce tutti i dati attuali con quelli del file.</p></div>`;
+  ['studio','contatti','footer'].forEach(k=>$('#s_'+k).oninput=e=>{st[k]=e.target.value;save()});
+  $('#exp').onclick=()=>{download('nutrirapido-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S));toast('Backup scaricato')};
+  $('#imp').onclick=()=>$('#fileB').click();
+  $('#fileB').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.foods||!d.patients)throw new Error('file non valido');if(confirm('Sostituire tutti i dati attuali con il backup?')){S=d;refreshFM();localStorage.setItem(KEY,JSON.stringify(S));toast('Backup ripristinato');render()}}catch(err){alert('Impossibile leggere il backup: '+err.message)}};rd.readAsText(file)};
+}
+
+// ---------- Avvio ----------
+if(!S.patients.length&&!localStorage.getItem(KEY+'_demo')){
+  // paziente di esempio per provare subito
+  const p={id:uid(),nome:'Maria',cognome:'Esempio',sesso:'F',nascita:'1992-05-14',peso:'62',altezza:'165',laf:'1.4',tel:'',email:'',cf:'',note:'Paziente di prova: puoi eliminarla.',creato:new Date().toISOString()};
+  S.patients.push(p);const pl=emptyPlan(p);pl.nome='Piano di esempio';
+  const id=n=>S.foods.find(f=>f.n===n).id;
+  pl.days[0].meals=[{items:[{fid:id('Yogurt greco 0%'),g:150},{fid:id("Fiocchi d'avena"),g:40},{fid:id('Mirtilli'),g:80}],note:''},{items:[{fid:id('Mela'),g:150},{fid:id('Mandorle'),g:15}],note:''},{items:[{fid:id('Pasta di semola (cruda)'),g:80},{fid:id('Passata di pomodoro'),g:100},{fid:id('Parmigiano Reggiano'),g:10},{fid:id('Zucchine'),g:200},{fid:id("Olio extravergine d'oliva"),g:15}],note:''},{items:[{fid:id('Gallette di riso'),g:20},{fid:id('Bresaola'),g:40}],note:''},{items:[{fid:id('Salmone fresco'),g:150},{fid:id('Patate'),g:200},{fid:id('Insalata mista'),g:150},{fid:id("Olio extravergine d'oliva"),g:15},{fid:id('Pane integrale'),g:40}],note:''}];
+  S.plans.push(pl);S.ui.patientId=p.id;localStorage.setItem(KEY+'_demo','1');save();
+}
+render();
+</script>
+</body>
+</html>
