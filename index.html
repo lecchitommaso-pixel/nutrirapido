@@ -845,7 +845,6 @@ const DEFAULT_MEALS=['Colazione','Spuntino','Pranzo','Merenda','Cena'];
 const WEEK=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
 function baseFoods(){return BASE_FOODS.trim().split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],cat:a[1],kcal:+a[2],p:+a[3],c:+a[4],f:+a[5],fib:+a[6]}})}
 let S=load();
-S.plans.forEach(pl=>{if(pl.target&&pl.target.pg==null){const t=targetG(pl.target);pl.target={kcal:t.kcal,pg:r0(t.p),cg:r0(t.c),fg:r0(t.f)}}});
 (function mergeCH(){S.chDeleted=S.chDeleted||[];const have=new Set(S.foods.map(f=>f.id));chFoods().forEach(f=>{if(!have.has(f.id)&&!S.chDeleted.includes(f.id))S.foods.push(f)})})();
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.foods)return s}catch(e){}
@@ -1254,6 +1253,7 @@ function vImpostazioni(){
 }
 
 // ---------- Avvio ----------
+try{S.plans.forEach(pl=>{if(pl.target&&pl.target.pg==null){const t=targetG(pl.target);pl.target={kcal:t.kcal,pg:r0(t.p),cg:r0(t.c),fg:r0(t.f)}}});save()}catch(e){console.error(e)}
 if(!S.patients.length&&!localStorage.getItem(KEY+'_demo')){
   // paziente di esempio per provare subito
   const p={id:uid(),nome:'Maria',cognome:'Esempio',sesso:'F',nascita:'1992-05-14',peso:'62',altezza:'165',laf:'1.4',tel:'',email:'',cf:'',note:'Paziente di prova: puoi eliminarla.',creato:new Date().toISOString()};
