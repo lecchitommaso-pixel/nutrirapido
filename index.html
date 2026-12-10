@@ -845,6 +845,7 @@ const DEFAULT_MEALS=['Colazione','Spuntino','Pranzo','Merenda','Cena'];
 const WEEK=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
 function baseFoods(){return BASE_FOODS.trim().split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],cat:a[1],kcal:+a[2],p:+a[3],c:+a[4],f:+a[5],fib:+a[6]}})}
 let S=load();
+S.plans.forEach(pl=>{if(pl.target&&pl.target.pg==null){const t=targetG(pl.target);pl.target={kcal:t.kcal,pg:r0(t.p),cg:r0(t.c),fg:r0(t.f)}}});
 (function mergeCH(){S.chDeleted=S.chDeleted||[];const have=new Set(S.foods.map(f=>f.id));chFoods().forEach(f=>{if(!have.has(f.id)&&!S.chDeleted.includes(f.id))S.foods.push(f)})})();
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.foods)return s}catch(e){}
@@ -865,7 +866,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function nut(items){const t={kcal:0,p:0,c:0,f:0,fib:0};(items||[]).forEach(it=>{const f=FM[it.fid];if(!f)return;const k=(+it.g||0)/100;t.kcal+=f.kcal*k;t.p+=f.p*k;t.c+=f.c*k;t.f+=f.f*k;t.fib+=(f.fib||0)*k});return t}
 function dayNut(d){return nut(d.meals.flatMap(m=>m.items))}
-function targetG(t){return{kcal:+t.kcal||0,p:(t.kcal*t.pp/100)/4,c:(t.kcal*t.cp/100)/4,f:(t.kcal*t.fp/100)/9}}
+function targetG(t){if(t.pg!=null)return{kcal:+t.kcal||0,p:+t.pg||0,c:+t.cg||0,f:+t.fg||0};return{kcal:+t.kcal||0,p:(t.kcal*t.pp/100)/4,c:(t.kcal*t.cp/100)/4,f:(t.kcal*t.fp/100)/9}}
+function gTarget(kcal,pp,cp,fp){return{kcal,pg:r0(kcal*pp/100/4),cg:r0(kcal*cp/100/4),fg:r0(kcal*fp/100/9)}}
 function status(v,t){if(!t)return'';const d=Math.abs(v-t)/t;return d<=.05?'st-ok':d<=.10?'st-warn':'st-bad'}
 function age(dn){if(!dn)return null;const b=new Date(dn),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
 function suggestKcal(p){const a=age(p.nascita);if(!p.peso||!p.altezza||a==null)return null;const bmr=10*p.peso+6.25*p.altezza-5*a+(p.sesso==='M'?5:-161);return{bmr:r0(bmr),tdee:r0(bmr*(+p.laf||1.4))}}
@@ -923,7 +925,7 @@ function bindPatientForm(p){
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare questo piano?')){S.plans=S.plans.filter(x=>x.id!==b.dataset.del);save();vPazienti()}});
 }
 function openPlan(id){const pl=S.plans.find(x=>x.id===id);S.ui.planId=id;S.ui.patientId=pl.patientId;S.ui.day=0;S.ui.view='piano';save();render()}
-function emptyPlan(p,nd=7){const sg=suggestKcal(p);return{id:uid(),patientId:p.id,nome:'Piano '+new Date().toLocaleDateString('it-IT'),data:new Date().toISOString().slice(0,10),target:{kcal:sg?sg.tdee:1800,pp:20,cp:50,fp:30},mealNames:[...DEFAULT_MEALS],days:Array.from({length:nd},(_,i)=>({name:WEEK[i]||('Giorno '+(i+1)),meals:DEFAULT_MEALS.map(()=>({items:[],note:''}))})),note:''}}
+function emptyPlan(p,nd=7){const sg=suggestKcal(p);return{id:uid(),patientId:p.id,nome:'Piano '+new Date().toLocaleDateString('it-IT'),data:new Date().toISOString().slice(0,10),target:gTarget(sg?sg.tdee:1800,20,50,30),mealNames:[...DEFAULT_MEALS],days:Array.from({length:nd},(_,i)=>({name:WEEK[i]||('Giorno '+(i+1)),meals:DEFAULT_MEALS.map(()=>({items:[],note:''}))})),note:''}}
 function newPlanDialog(p){
   const others=S.plans;const dayT=S.templates.filter(t=>t.tipo==='giorno');
   modal(`<h2>Nuovo piano per ${esc(patName(p))}<button class="ic" data-close>✕</button></h2>
@@ -960,7 +962,7 @@ function vPiano(){
   <div class="days" id="days">${pl.days.map((d,i)=>{const n=dayNut(d);return`<button class="${i===S.ui.day?'on':''}" data-d="${i}">${esc(d.name)}<small><span data-dk="${i}">${fmt(n.kcal)}</span> kcal</small></button>`}).join('')}<button id="addDay" title="Aggiungi giorno">+ giorno</button></div>
   <div class="totbar">
    <div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="row"><b>${esc(day.name)}</b><button class="sm" id="renDay">Rinomina</button><button class="sm" id="copyDay">⧉ Copia giorno su…</button><button class="sm" id="loadDayT">Carica modello giornata</button><button class="sm" id="rebal" title="Propone nuove grammature per avvicinarsi a kcal e macro obiettivo">⚖ Ribilancia</button><button class="sm dang" id="clrDay">Svuota</button>${pl.days.length>1?'<button class="sm dang" id="delDay">Elimina giorno</button>':''}</div>
-   <div class="small mute">Obiettivo: ${fmt(T.kcal)} kcal · P ${pl.target.pp}% · C ${pl.target.cp}% · G ${pl.target.fp}%</div></div>
+   <div class="small mute">Obiettivo: ${fmt(T.kcal)} kcal · P ${r0(T.p)} g · C ${r0(T.c)} g · G ${r0(T.f)} g</div></div>
    <div class="meters" id="meters"></div><div id="sugg"></div>
   </div>
   <div class="meals" id="meals">${pl.mealNames.map((mn,mi)=>mealCard(pl,day,mn,mi)).join('')}</div>
@@ -1033,13 +1035,15 @@ function vPianoKeep(mi){const y=window.scrollY;vPiano();window.scrollTo(0,y);con
 function bindAdder(card,m,mi){
   const q=card.querySelector('input.q'),qg=card.querySelector('input.qg'),dd=card.querySelector('.dd');let res=[],sel=0,chosen=null;
   const show=()=>{res=search(q.value);sel=0;if(!q.value.trim()){dd.hidden=true;return}dd.hidden=false;draw()};
-  const draw=()=>{dd.innerHTML=res.map((f,i)=>`<div class="${i===sel?'on':''}" data-i="${i}">${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}<span>${f.kcal} kcal · <span class="pc">P${f.p}</span> <span class="cc">C${f.c}</span> <span class="fc">G${f.f}</span></span></div>`).join('')+`<div class="${sel===res.length?'on':''}" data-i="${res.length}" style="color:var(--acc)">🔎 Cerca “${esc(q.value)}” su internet (Open Food Facts)<span>nuovo alimento</span></div>`;const on=dd.querySelector('.on');on&&on.scrollIntoView({block:'nearest'})};
+  const draw=()=>{dd.innerHTML=res.map((f,i)=>`<div class="${i===sel?'on':''}" data-i="${i}">${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}<span>${f.kcal} kcal · <span class="pc">P${f.p}</span> <span class="cc">C${f.c}</span> <span class="fc">G${f.f}</span></span></div>`).join('')+`<div class="${sel===res.length?'on':''}" data-i="${res.length}" style="color:var(--acc)">🔎 Cerca “${esc(q.value)}” su internet (Open Food Facts)<span>nuovo alimento</span></div><div class="${sel===res.length+1?'on':''}" data-i="${res.length+1}" style="color:var(--acc)">✏️ Inserisci “${esc(q.value)}” a mano (kcal e macro)<span>nuovo alimento</span></div>`;const on=dd.querySelector('.on');on&&on.scrollIntoView({block:'nearest'})};
+  const useNew=nf=>{chosen=nf;q.value=nf.n;qg.value=S.lastG[nf.id]||defaultG(nf);qg.focus();qg.select()};
+  const pickI=i=>{if(i<res.length)return pick(res[i]);dd.hidden=true;if(i===res.length)pick(null);else foodDialog(null,{n:q.value.trim(),cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0},useNew)};
   const pick=f=>{if(!f){dd.hidden=true;const qq=q.value;onlineDialog(qq,nf=>{chosen=nf;q.value=nf.n;qg.value=S.lastG[nf.id]||defaultG(nf);qg.focus();qg.select()});return}chosen=f;q.value=f.n;dd.hidden=true;qg.value=S.lastG[f.id]||defaultG(f);qg.focus();qg.select()};
   const add=()=>{if(!chosen)return;const g=+qg.value||0;m.items.push({fid:chosen.id,g});S.usage[chosen.id]=(S.usage[chosen.id]||0)+1;S.lastG[chosen.id]=g;save();vPianoKeep(mi)};
   q.addEventListener('input',()=>{chosen=null;show()});
-  q.addEventListener('keydown',e=>{if(dd.hidden&&e.key!=='Enter')return;if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'){e.preventDefault();if(!dd.hidden)pick(res[sel]);else if(chosen)qg.focus()}else if(e.key==='Escape'){dd.hidden=true}});
+  q.addEventListener('keydown',e=>{if(dd.hidden&&e.key!=='Enter')return;if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length+1,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'){e.preventDefault();if(!dd.hidden)pickI(sel);else if(chosen)qg.focus()}else if(e.key==='Escape'){dd.hidden=true}});
   q.addEventListener('blur',()=>setTimeout(()=>dd.hidden=true,150));
-  dd.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pick(res[+d.dataset.i])}});
+  dd.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pickI(+d.dataset.i)}});
   qg.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}if(e.key==='Escape'){q.focus()}});
 }
 function defaultG(f){const c=f.cat;if(c==='Oli e grassi')return 10;if(c==='Frutta secca e semi')return 20;if(c==='Formaggi')return 50;if(c==='Salumi')return 50;if(c==='Verdure')return 200;if(c==='Frutta')return 150;if(c==='Cereali e derivati')return 80;if(c==='Latte e yogurt')return 125;if(c==='Uova')return 60;return 100}
@@ -1126,14 +1130,14 @@ function subDialog(pl,mi,ii){
 function planSettings(pl){
   const p=S.patients.find(x=>x.id===pl.patientId);const sg=suggestKcal(p);
   modal(`<h2>Obiettivi e pasti<button class="ic" data-close>✕</button></h2>
-   <div class="fgrid"><div><label>Energia (kcal/giorno)</label><input id="tk" type="number" value="${pl.target.kcal}"></div><div><label>Proteine %</label><input id="tp" type="number" value="${pl.target.pp}"></div><div><label>Carboidrati %</label><input id="tc" type="number" value="${pl.target.cp}"></div><div><label>Grassi %</label><input id="tf" type="number" value="${pl.target.fp}"></div><div><label>Data</label><input id="td" type="date" value="${esc(pl.data||'')}"></div></div>
+   <div class="fgrid"><div><label>Energia (kcal/giorno)</label><input id="tk" type="number" value="${pl.target.kcal}"></div><div><label>Proteine (g)</label><input id="tp" type="number" value="${r0(targetG(pl.target).p)}"></div><div><label>Carboidrati (g)</label><input id="tc" type="number" value="${r0(targetG(pl.target).c)}"></div><div><label>Grassi (g)</label><input id="tf" type="number" value="${r0(targetG(pl.target).f)}"></div><div><label>Data</label><input id="td" type="date" value="${esc(pl.data||'')}"></div></div>
    <p class="small mute" id="tinfo"></p>
    ${sg?`<p class="small">Fabbisogno stimato del paziente: <b>${fmt(sg.tdee)} kcal</b> <button class="sm" id="useS">Usa</button></p>`:''}
    <h3 style="margin-top:14px">Pasti</h3><p class="small mute">Rinomina, aggiungi o rimuovi pasti (vale per tutti i giorni del piano).</p>
    <div id="mn"></div><button class="sm" id="addM" style="margin-top:6px">+ Aggiungi pasto</button>
    <div class="row" style="justify-content:flex-end;margin-top:16px"><button data-close>Annulla</button><button class="pri" id="ok">Salva</button></div>`,(m,close)=>{
     let names=[...pl.mealNames];let map=names.map((_,i)=>i);
-    const info=()=>{const k=+m.querySelector('#tk').value,a=+m.querySelector('#tp').value,b=+m.querySelector('#tc').value,c=+m.querySelector('#tf').value;const tg=targetG({kcal:k,pp:a,cp:b,fp:c});m.querySelector('#tinfo').innerHTML=`= Proteine ${r0(tg.p)} g${p.peso?` (${r1(tg.p/p.peso)} g/kg)`:''} · Carboidrati ${r0(tg.c)} g · Grassi ${r0(tg.f)} g · Somma % <b class="${a+b+c===100?'st-ok':'st-bad'}">${a+b+c}%</b>`};
+    const info=()=>{const k=+m.querySelector('#tk').value,a=+m.querySelector('#tp').value,b=+m.querySelector('#tc').value,c=+m.querySelector('#tf').value;const km=a*4+b*4+c*9;const pc=x=>km?r0(x/km*100):0;const ok=k&&Math.abs(km-k)/k<=.03;m.querySelector('#tinfo').innerHTML=`Dai grammi: <b class="${ok?'st-ok':'st-bad'}">${fmt(km)} kcal</b> (obiettivo ${fmt(k)}) · Proteine ${pc(a*4)}%${p.peso?` (${r1(a/p.peso)} g/kg)`:''} · Carboidrati ${pc(b*4)}% · Grassi ${pc(c*9)}% ${!ok&&km?'<button class="sm" id="useKm">Usa '+fmt(km)+' kcal come obiettivo</button>':''}`;const u=m.querySelector('#useKm');u&&(u.onclick=()=>{m.querySelector('#tk').value=r0(km);info()})};
     m.querySelectorAll('#tk,#tp,#tc,#tf').forEach(i=>i.oninput=info);info();
     m.querySelector('#useS')&&(m.querySelector('#useS').onclick=()=>{m.querySelector('#tk').value=sg.tdee;info()});
     const drawM=()=>{m.querySelector('#mn').innerHTML=names.map((n,i)=>`<div class="row" style="margin-bottom:4px"><input data-mi="${i}" value="${esc(n)}"><button class="ic" data-u="${i}">↑</button><button class="ic dang" data-x="${i}">✕</button></div>`).join('');
@@ -1141,7 +1145,7 @@ function planSettings(pl){
       m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;names.splice(i,1);map.splice(i,1);drawM()});
       m.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[names[i-1],names[i]]=[names[i],names[i-1]];[map[i-1],map[i]]=[map[i],map[i-1]];drawM()}})};
     drawM();m.querySelector('#addM').onclick=()=>{names.push('Nuovo pasto');map.push(-1);drawM()};
-    m.querySelector('#ok').onclick=()=>{pl.target={kcal:+m.querySelector('#tk').value,pp:+m.querySelector('#tp').value,cp:+m.querySelector('#tc').value,fp:+m.querySelector('#tf').value};pl.data=m.querySelector('#td').value;
+    m.querySelector('#ok').onclick=()=>{pl.target={kcal:+m.querySelector('#tk').value,pg:+m.querySelector('#tp').value,cg:+m.querySelector('#tc').value,fg:+m.querySelector('#tf').value};pl.data=m.querySelector('#td').value;
       if(map.some((x,i)=>x!==i)||map.length!==pl.mealNames.length){const lost=pl.mealNames.filter((_,i)=>!map.includes(i)&&pl.days.some(d=>d.meals[i].items.length));if(lost.length&&!confirm('I pasti rimossi ('+lost.join(', ')+') contengono alimenti che verranno eliminati. Continuare?'))return;pl.days.forEach(d=>d.meals=map.map(j=>j>=0?d.meals[j]:{items:[],note:''}))}
       pl.mealNames=names;save();close();vPiano()}});
 }
@@ -1201,11 +1205,11 @@ function foodDialog(f,pre,cb){
   const isNew=!f;f=f||pre||{n:'',cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0};const cats=[...new Set(S.foods.map(x=>x.cat))].sort();
   modal(`<h2>${isNew?'Nuovo alimento':'Modifica alimento'}<button class="ic" data-close>✕</button></h2>
   <div class="fgrid"><div style="grid-column:span 2"><label>Nome</label><input id="a_n" value="${esc(f.n)}" style="width:100%"></div><div><label>Categoria</label><input id="a_cat" list="cats" value="${esc(f.cat)}"><datalist id="cats">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></div>
-  <div><label>kcal /100 g</label><input id="a_kcal" type="number" step="any" value="${f.kcal}"></div><div><label>Proteine g</label><input id="a_p" type="number" step="any" value="${f.p}"></div><div><label>Carboidrati g</label><input id="a_c" type="number" step="any" value="${f.c}"></div><div><label>Grassi g</label><input id="a_f" type="number" step="any" value="${f.f}"></div><div><label>Fibra g</label><input id="a_fib" type="number" step="any" value="${f.fib||0}"></div></div>
+  <div><label>kcal /100 g (se 0, calcolate dai macro)</label><input id="a_kcal" type="number" step="any" value="${f.kcal}"></div><div><label>Proteine g</label><input id="a_p" type="number" step="any" value="${f.p}"></div><div><label>Carboidrati g</label><input id="a_c" type="number" step="any" value="${f.c}"></div><div><label>Grassi g</label><input id="a_f" type="number" step="any" value="${f.f}"></div><div><label>Fibra g</label><input id="a_fib" type="number" step="any" value="${f.fib||0}"></div></div>
   <p class="small mute" id="chk"></p>
   <div class="row" style="justify-content:space-between;margin-top:12px">${isNew?'<span></span>':'<button class="dang" id="del">Elimina</button>'}<div class="row"><button data-close>Annulla</button><button class="pri" id="ok">Salva</button></div></div>`,(m,close)=>{
     const v=k=>m.querySelector('#a_'+k).value;const chk=()=>{const est=v('p')*4+v('c')*3.75+v('f')*9;m.querySelector('#chk').textContent=`Controllo: kcal calcolate dai macronutrienti ≈ ${r0(est)} (alcol e arrotondamenti possono spiegare piccole differenze).`};m.querySelectorAll('input').forEach(i=>i.oninput=chk);chk();
-    m.querySelector('#ok').onclick=()=>{if(!v('n').trim())return alert('Inserisci il nome');const rec={n:v('n').trim(),cat:v('cat').trim()||'Altro',kcal:+v('kcal'),p:+v('p'),c:+v('c'),f:+v('f'),fib:+v('fib')};let nf;if(isNew){nf={id:'u'+uid(),...rec};S.foods.push(nf)}else Object.assign(f,rec);refreshFM();save();close();if(cb)cb(nf||f);else vAlimenti()};
+    m.querySelector('#ok').onclick=()=>{if(!v('n').trim())return alert('Inserisci il nome');const rec={n:v('n').trim(),cat:v('cat').trim()||'Altro',kcal:+v('kcal'),p:+v('p'),c:+v('c'),f:+v('f'),fib:+v('fib')};if(!rec.kcal)rec.kcal=r0(rec.p*4+rec.c*4+rec.f*9);let nf;if(isNew){nf={id:'u'+uid(),...rec};S.foods.push(nf)}else Object.assign(f,rec);refreshFM();save();close();if(cb)cb(nf||f);else vAlimenti()};
     const d=m.querySelector('#del');d&&(d.onclick=()=>{const used=S.plans.some(pl=>pl.days.some(dd=>dd.meals.some(mm=>mm.items.some(i=>i.fid===f.id))));if(used&&!confirm('Questo alimento è usato in alcuni piani. Eliminarlo comunque?'))return;if(f.src==='CH')(S.chDeleted=S.chDeleted||[]).push(f.id);S.foods=S.foods.filter(x=>x!==f);refreshFM();save();close();vAlimenti()});
     m.querySelector('#a_n').focus()});
 }
@@ -1217,19 +1221,19 @@ function onlineDialog(q0,cb){
    <p class="small mute">Cerca nella banca dati gratuita <b>Open Food Facts</b> (prodotti confezionati venduti in Italia, valori presi dalle etichette). Puoi scrivere il nome con la marca (es. “gallette riso Esselunga”) oppure il <b>codice a barre</b>. Prima di salvare puoi controllare e correggere i valori.</p>
    <div class="row"><input id="oq" style="flex:1" value="${esc(q0)}" placeholder="Nome prodotto, marca o codice a barre"><button class="pri" id="ogo">Cerca</button></div>
    <div id="ores" style="margin-top:10px"></div>`,(m,close)=>{
-    const box=m.querySelector('#ores');let items=[];
+    const box=m.querySelector('#ores');let items=[];const bindManual=()=>{const b=m.querySelector('#manual');b&&(b.onclick=()=>{close();foodDialog(null,{n:m.querySelector('#oq').value.trim(),cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0},cb)})};
     const go=async()=>{const q=m.querySelector('#oq').value.trim();if(!q)return;box.innerHTML='<div class="mute">Ricerca in corso…</div>';
       const F='code,product_name,product_name_it,brands,quantity,nutriments,categories';
       try{let prods=[];
         if(/^\d{8,14}$/.test(q)){const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${q}.json?fields=${F}`);const d=await r.json();if(d.product)prods=[d.product]}
         else{let busy=false;for(let k=0;k<4&&!prods.length;k++){if(k){box.innerHTML=`<div class="mute">Il server di Open Food Facts è occupato, riprovo (${k}/3)…</div>`;await new Promise(r=>setTimeout(r,1500*k))}try{const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=40&fields=${F}`);if(r.ok){const d=await r.json();prods=d.products||[];break}else busy=true}catch(e){busy=true}}
           try{const ws=q.split(/\s+/);const qs=[q,ws.length>2?ws.slice(0,-1).join(' '):null].filter(Boolean);for(const qq of qs){if(prods.length)break;const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(qq)}&page_size=40&fields=${F}`);const d=await r.json();prods=(d.hits||[]).map(h=>({...h,brands:[].concat(h.brands||[]).map(x=>String(x).replace(/^\w\w:/,'')).join(','),categories:[].concat(h.categories||[]).join(',')}))}}catch(e){}
-          if(!prods.length&&busy){box.innerHTML='<div class="st-bad">Open Food Facts in questo momento è sovraccarico e non risponde alle ricerche per nome. Riprova tra un minuto, oppure scrivi il <b>codice a barre</b> del prodotto (quello funziona quasi sempre).</div>';return}}
+          if(!prods.length&&busy){box.innerHTML='<div class="st-bad">Open Food Facts in questo momento è sovraccarico e non risponde alle ricerche per nome. Riprova tra un minuto, oppure scrivi il <b>codice a barre</b> del prodotto (quello funziona quasi sempre).</div><div style="margin-top:8px"><button class="sm pri" id="manual">✏️ Inserisci a mano kcal e macro</button></div>';bindManual();return}}
         items=prods.map(p=>{const n=p.nutriments||{};const kcal=n['energy-kcal_100g']??(n['energy_100g']!=null?n['energy_100g']/4.184:null);return{name:(p.product_name_it||p.product_name||'').trim(),brand:(p.brands||'').split(',')[0].trim(),qty:p.quantity||'',cats:p.categories||'',kcal,p:n.proteins_100g,c:n.carbohydrates_100g,f:n.fat_100g,fib:n.fiber_100g}}).filter(x=>x.name&&x.kcal!=null&&x.p!=null&&x.c!=null&&x.f!=null);
-        if(!items.length){box.innerHTML='<div class="mute">Nessun prodotto con valori nutrizionali trovato. Prova con meno parole, con la marca, oppure inseriscilo a mano dall’etichetta.</div>';return}
+        if(!items.length){box.innerHTML='<div class="mute">Nessun prodotto con valori nutrizionali trovato. Prova con meno parole, con la marca, oppure inseriscilo a mano dall’etichetta.</div><div style="margin-top:8px"><button class="sm pri" id="manual">✏️ Inserisci a mano kcal e macro</button></div>';bindManual();return}
         box.innerHTML=`<table class="sub"><tr><th>Prodotto</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr>${items.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.name)} <span class="small mute">${esc(x.brand)} ${esc(x.qty)}</span></td><td class="n">${r0(x.kcal)}</td><td class="n pc">${r1(x.p)}</td><td class="n cc">${r1(x.c)}</td><td class="n fc">${r1(x.f)}</td></tr>`).join('')}</table><p class="small mute">Valori per 100 g. Clicca un prodotto per controllarlo e salvarlo.</p>`;
         box.querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{const x=items[+tr.dataset.i];close();foodDialog(null,{n:x.name+(x.brand?' ('+x.brand+')':''),cat:guessCat(x.name+' '+x.cats),kcal:r0(x.kcal),p:r1(x.p),c:r1(x.c),f:r1(x.f),fib:r1(x.fib||0)},cb)});
-      }catch(e){box.innerHTML='<div class="st-bad">Impossibile collegarsi a Open Food Facts. Controlla la connessione a internet e riprova.</div>'}};
+      }catch(e){box.innerHTML='<div class="st-bad">Impossibile collegarsi a Open Food Facts. Controlla la connessione a internet e riprova.</div><div style="margin-top:8px"><button class="sm pri" id="manual">✏️ Inserisci a mano kcal e macro</button></div>';bindManual()}};
     m.querySelector('#ogo').onclick=go;m.querySelector('#oq').onkeydown=e=>{if(e.key==='Enter')go()};m.querySelector('#oq').focus();if(q0)go()});
 }
 
