@@ -295,6 +295,8 @@ Cornetto semplice|Dolci e altro|410|7.5|52|20|2
 Cioccolato fondente 70%|Dolci e altro|540|8|33|42|11
 Cacao amaro in polvere|Dolci e altro|355|20.4|11.5|25.6|30
 Proteine whey (polvere)|Dolci e altro|380|78|7|6|0
+Fiocchi di patate per purè (secchi)|Tuberi|350|8|76|0.6|6
+Polenta istantanea (farina, secca)|Cereali e derivati|355|8.5|76|2.5|3.5
 `;
 
 // --- Banca dati svizzera dei valori nutritivi V7.1 (USAV/BLV, naehrwertdaten.ch, licenza aperta con citazione della fonte).
@@ -635,6 +637,8 @@ const CH_FOODS = `
 70|Quark intero (alla panna), bianco|Formaggi|183|6.9|3.7|15.6|0
 13501|Quark alla frutta, zuccherato|Formaggi|112|8.4|14.1|2.4|0.1
 13394|Quinoa, cruda|Cereali e derivati|362|13.3|58.2|6.6|8.3
+860|Fiocchi di patate per purè con latte in polvere (secchi)|Tuberi|365|11.3|65.5|5.3|4.7
+866|Purè istantaneo preparato (acqua e burro)|Tuberi|80|2|11.5|2.8|0.8
 13396|Quinoa, cotta|Cereali e derivati|117|4.4|19.1|2|2.7
 476|Mela cotogna, cruda|Frutta|47|0.4|7.3|0.5|5.9
 532|Formaggio da raclette|Formaggi|355|25.9|0|27.9|0
@@ -845,7 +849,7 @@ const DEFAULT_MEALS=['Colazione','Spuntino','Pranzo','Merenda','Cena'];
 const WEEK=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
 function baseFoods(){return BASE_FOODS.trim().split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],cat:a[1],kcal:+a[2],p:+a[3],c:+a[4],f:+a[5],fib:+a[6]}})}
 let S=load();
-(function mergeCH(){S.chDeleted=S.chDeleted||[];const have=new Set(S.foods.map(f=>f.id));chFoods().forEach(f=>{if(!have.has(f.id)&&!S.chDeleted.includes(f.id))S.foods.push(f)})})();
+(function mergeCH(){S.chDeleted=S.chDeleted||[];const have=new Set(S.foods.map(f=>f.id));[...baseFoods(),...chFoods()].forEach(f=>{if(!have.has(f.id)&&!S.chDeleted.includes(f.id))S.foods.push(f)})})();
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.foods)return s}catch(e){}
   return{foods:baseFoods(),patients:[],plans:[],templates:[],usage:{},lastG:{},settings:{studio:'',contatti:'',footer:'Bere almeno 1,5–2 litri di acqua al giorno. I grammi si intendono a crudo e al netto degli scarti, salvo diversa indicazione.'},ui:{view:'pazienti',patientId:null,planId:null,day:0}};
@@ -975,7 +979,7 @@ function mealCard(pl,day,mn,mi){
   <div class="hd"><h3>${esc(mn)} <span class="small mute" data-mk="${mi}"></span></h3>
    <div class="acts"><button class="ic" data-act="alts" title="Proponi alimenti alternativi con stesse kcal e macro" style="color:var(--acc);font-weight:600">🔀 alternative</button><button class="ic" data-act="copyMeal" title="Copia questo pasto su altri giorni">⧉ copia</button><button class="ic" data-act="insT" title="Inserisci un modello di pasto">＋ modello</button><button class="ic" data-act="saveT" title="Salva come modello di pasto">★ salva</button><button class="ic" data-act="clrMeal" title="Svuota pasto">✕</button></div></div>
   <table><thead><tr><th>Alimento</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th><th></th></tr></thead>
-  <tbody>${m.items.map((it,ii)=>{const f=FM[it.fid];return`<tr data-ii="${ii}"><td>${f?esc(f.n):'<i class="mute">alimento eliminato</i>'}${altText(it)?`<div class="alts">oppure: ${esc(altText(it))}</div>`:''}</td><td class="n"><input class="g" type="number" min="0" step="5" value="${it.g}" data-ii="${ii}"></td><td class="n" data-c="kcal"></td><td class="n pc" data-c="p"></td><td class="n cc" data-c="c"></td><td class="n fc" data-c="f"></td><td class="n" style="white-space:nowrap"><button class="ic" data-sub="${ii}" title="Sostituisci con equivalente">⇄</button><button class="ic" data-up="${ii}" title="Sposta su">↑</button><button class="ic" data-rm="${ii}" title="Rimuovi">✕</button></td></tr>`}).join('')}</tbody>
+  <tbody>${m.items.map((it,ii)=>{const f=FM[it.fid];return`<tr data-ii="${ii}"><td>${f?esc(f.n):'<i class="mute">alimento eliminato</i>'}<div class="alts" data-alt="${ii}">${altText(it)?'oppure: '+esc(altText(it)):''}</div></td><td class="n"><input class="g" type="number" min="0" step="5" value="${it.g}" data-ii="${ii}"></td><td class="n" data-c="kcal"></td><td class="n pc" data-c="p"></td><td class="n cc" data-c="c"></td><td class="n fc" data-c="f"></td><td class="n" style="white-space:nowrap"><button class="ic" data-sub="${ii}" title="Sostituisci con equivalente">⇄</button><button class="ic" data-up="${ii}" title="Sposta su">↑</button><button class="ic" data-rm="${ii}" title="Rimuovi">✕</button></td></tr>`}).join('')}</tbody>
   <tfoot><tr><td>Totale pasto</td><td></td><td class="n" data-t="kcal"></td><td class="n pc" data-t="p"></td><td class="n cc" data-t="c"></td><td class="n fc" data-t="f"></td><td></td></tr></tfoot></table>
   <div class="adder"><input class="q" placeholder="Aggiungi alimento… (scrivi, ↑↓, Invio)" autocomplete="off"><input class="qg" type="number" placeholder="g" min="0" step="5"><div class="dd" hidden></div></div>
   <textarea class="note" placeholder="Note / alternative per il paziente (es. 'a scelta: …')" data-note="${mi}">${esc(m.note||'')}</textarea>
@@ -984,7 +988,7 @@ function mealCard(pl,day,mn,mi){
 function updateNumbers(){
   const pl=curPlan();if(!pl)return;const day=pl.days[S.ui.day];const T=targetG(pl.target);
   document.querySelectorAll('.meal').forEach(card=>{const mi=+card.dataset.mi;const m=day.meals[mi];
-    card.querySelectorAll('tbody tr').forEach(tr=>{const it=m.items[+tr.dataset.ii];const n=nut([it]);tr.querySelector('[data-c=kcal]').textContent=fmt(n.kcal);tr.querySelector('[data-c=p]').textContent=r1(n.p);tr.querySelector('[data-c=c]').textContent=r1(n.c);tr.querySelector('[data-c=f]').textContent=r1(n.f)});
+    card.querySelectorAll('tbody tr').forEach(tr=>{const it=m.items[+tr.dataset.ii];const n=nut([it]);const al=tr.querySelector('[data-alt]');if(al)al.textContent=altText(it)?'oppure: '+altText(it):'';tr.querySelector('[data-c=kcal]').textContent=fmt(n.kcal);tr.querySelector('[data-c=p]').textContent=r1(n.p);tr.querySelector('[data-c=c]').textContent=r1(n.c);tr.querySelector('[data-c=f]').textContent=r1(n.f)});
     const t=nut(m.items);card.querySelector('[data-t=kcal]').textContent=fmt(t.kcal);card.querySelector('[data-t=p]').textContent=r1(t.p);card.querySelector('[data-t=c]').textContent=r1(t.c);card.querySelector('[data-t=f]').textContent=r1(t.f);
     card.querySelector(`[data-mk="${mi}"]`).textContent=T.kcal&&t.kcal?`· ${r0(t.kcal/T.kcal*100)}% del giorno`:''});
   const n=dayNut(day);
@@ -1036,7 +1040,7 @@ function bindAdder(card,m,mi){
   const show=()=>{res=search(q.value);sel=0;if(!q.value.trim()){dd.hidden=true;return}dd.hidden=false;draw()};
   const draw=()=>{dd.innerHTML=res.map((f,i)=>`<div class="${i===sel?'on':''}" data-i="${i}">${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}<span>${f.kcal} kcal · <span class="pc">P${f.p}</span> <span class="cc">C${f.c}</span> <span class="fc">G${f.f}</span></span></div>`).join('')+`<div class="${sel===res.length?'on':''}" data-i="${res.length}" style="color:var(--acc)">🔎 Cerca “${esc(q.value)}” su internet (Open Food Facts)<span>nuovo alimento</span></div><div class="${sel===res.length+1?'on':''}" data-i="${res.length+1}" style="color:var(--acc)">✏️ Inserisci “${esc(q.value)}” a mano (kcal e macro)<span>nuovo alimento</span></div>`;const on=dd.querySelector('.on');on&&on.scrollIntoView({block:'nearest'})};
   const useNew=nf=>{chosen=nf;q.value=nf.n;qg.value=S.lastG[nf.id]||defaultG(nf);qg.focus();qg.select()};
-  const pickI=i=>{if(i<res.length)return pick(res[i]);dd.hidden=true;if(i===res.length)pick(null);else foodDialog(null,{n:q.value.trim(),cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0},useNew)};
+  const pickI=i=>{if(i<res.length)return pick(res[i]);dd.hidden=true;if(i===res.length)pick(null);else foodDialog(null,{n:q.value.trim(),cat:guessCat(q.value),kcal:0,p:0,c:0,f:0,fib:0},useNew)};
   const pick=f=>{if(!f){dd.hidden=true;const qq=q.value;onlineDialog(qq,nf=>{chosen=nf;q.value=nf.n;qg.value=S.lastG[nf.id]||defaultG(nf);qg.focus();qg.select()});return}chosen=f;q.value=f.n;dd.hidden=true;qg.value=S.lastG[f.id]||defaultG(f);qg.focus();qg.select()};
   const add=()=>{if(!chosen)return;const g=+qg.value||0;m.items.push({fid:chosen.id,g});S.usage[chosen.id]=(S.usage[chosen.id]||0)+1;S.lastG[chosen.id]=g;save();vPianoKeep(mi)};
   q.addEventListener('input',()=>{chosen=null;show()});
@@ -1066,23 +1070,41 @@ function insertTemplate(pl,mi){
 const EQ={'Carne':['Carne','Pesce','Uova','Salumi','Legumi','Formaggi'],'Pesce':['Pesce','Carne','Uova','Salumi','Legumi','Formaggi'],'Uova':['Uova','Carne','Pesce','Salumi','Formaggi','Legumi'],'Salumi':['Salumi','Carne','Pesce','Uova','Formaggi'],'Formaggi':['Formaggi'],'Legumi':['Legumi','Carne','Pesce','Uova'],'Cereali e derivati':['Cereali e derivati','Tuberi','Legumi'],'Tuberi':['Tuberi','Cereali e derivati'],'Latte e yogurt':['Latte e yogurt'],'Frutta':['Frutta'],'Verdure':['Verdure'],'Oli e grassi':['Oli e grassi','Frutta secca e semi'],'Frutta secca e semi':['Frutta secca e semi','Oli e grassi'],'Dolci e altro':['Dolci e altro','Cereali e derivati']};
 const rg=g=>g>=30?Math.round(g/5)*5:Math.max(1,Math.round(g));
 function altText(it){return(it.alts||[]).filter(a=>FM[a.fid]).map(a=>FM[a.fid].n+' '+a.g+' g').join(' · ')}
-function equivalents(it,limit=10){const f0=FM[it.fid];if(!f0||!it.g)return[];const n0=nut([it]);const mm=mainMacro(f0);const cats=EQ[f0.cat]||[f0.cat];
-  return S.foods.filter(f=>f.id!==f0.id&&cats.includes(f.cat)&&f[mm]>0).map(f=>{const g=rg(n0[mm]/f[mm]*100);const n=nut([{fid:f.id,g}]);const dk=n0.kcal?(n.kcal-n0.kcal)/n0.kcal:0;const dev=Math.abs(n.kcal-n0.kcal)+4*Math.abs(n.p-n0.p)+4*Math.abs(n.c-n0.c)+9*Math.abs(n.f-n0.f);return{f,g,n,dk,score:dev/(n0.kcal||1)*(1-Math.min(.3,(S.usage[f.id]||0)*.03))}})
-   .filter(x=>Math.abs(x.dk)<=.15&&x.g>0&&x.g<=Math.max(400,it.g*4)).sort((a,b)=>a.score-b.score).slice(0,limit)}
+function shares(n){const t=n.p*4+n.c*4+n.f*9||1;return[n.p*4/t,n.c*4/t,n.f*9/t]}
+function profDist(a,b){const x=shares(a),y=shares(b);return(Math.abs(x[0]-y[0])+Math.abs(x[1]-y[1])+Math.abs(x[2]-y[2]))/2}
+function equivGrams(it,f){const f0=FM[it.fid];const n0=nut([it]);const mm=profDist(f,f0)>.3?'kcal':mainMacro(f0);const v=f[mm]>0&&n0[mm]>0?n0[mm]/f[mm]*100:(f.kcal?n0.kcal/f.kcal*100:100);return rg(v)}
+function equivalents(it,limit=30){const f0=FM[it.fid];if(!f0||!it.g)return[];const n0=nut([it]);const mm=mainMacro(f0);const cats=EQ[f0.cat];
+  const NOALT=/^(farina(?!.*polenta)|amido|fecola|impasto|pangrattato|semola di grano|crusca|germe|lievito)/i;return S.foods.filter(f=>f.id!==f0.id&&!NOALT.test(f.n)&&(!cats||cats.includes(f.cat)||f.cat==='Altro')&&f[mm]>0&&profDist(f,f0)<=.3&&(cats||(f.kcal>=f0.kcal/2.5&&f.kcal<=f0.kcal*2.5))).map(f=>{const g=equivGrams(it,f);const n=nut([{fid:f.id,g}]);const dk=n0.kcal?(n.kcal-n0.kcal)/n0.kcal:0;const dev=Math.abs(n.kcal-n0.kcal)+4*Math.abs(n.p-n0.p)+4*Math.abs(n.c-n0.c)+9*Math.abs(n.f-n0.f);return{f,g,n,dk,score:(dev/(n0.kcal||1)+profDist(f,f0))*(1-Math.min(.3,(S.usage[f.id]||0)*.03))}})
+   .filter(x=>Math.abs(x.dk)<=.15&&x.g>0&&x.g<=Math.max(500,it.g*5)).sort((a,b)=>a.score-b.score).slice(0,limit)}
 function altsDialog(pl,mi){
   const m=pl.days[S.ui.day].meals[mi];if(!m.items.length)return alert('Il pasto è vuoto.');
-  const sel=m.items.map(it=>new Set((it.alts||[]).map(a=>a.fid)));const lists=m.items.map(it=>equivalents(it,10));
+  // per ogni alimento: righe = alternative già scelte (anche inserite a mano) + proposte automatiche
+  const rows=m.items.map(it=>{const saved=(it.alts||[]).filter(a=>FM[a.fid]).map(a=>({fid:a.fid,g:a.g,on:true}));const have=new Set(saved.map(a=>a.fid));return saved.concat(equivalents(it,30).filter(x=>!have.has(x.f.id)).map(x=>({fid:x.f.id,g:x.g,on:false})))});
   const sign=x=>(x>=0?'+':'')+x;
+  const rowHtml=(it,ii,r,k)=>{const n0=nut([it]);const n=nut([{fid:r.fid,g:r.g}]);const dk=n0.kcal?(n.kcal-n0.kcal)/n0.kcal:0;return`<tr data-row="${ii}-${k}" data-name="${esc(norm(FM[r.fid].n))}"><td><input type="checkbox" data-ii="${ii}" data-k="${k}" ${r.on?'checked':''}></td><td>${esc(FM[r.fid].n)}</td><td class="n"><input class="g" type="number" min="0" step="5" value="${r.g}" data-gi="${ii}" data-gk="${k}" style="width:64px;text-align:right;padding:2px 4px"></td><td class="n" data-v="kcal">${fmt(n.kcal)} <span class="small ${Math.abs(dk)<=.05?'st-ok':'st-warn'}">${sign(r0(dk*100))}%</span></td><td class="n pc" data-v="p">${r1(n.p)}</td><td class="n cc" data-v="c">${r1(n.c)}</td><td class="n fc" data-v="f">${r1(n.f)}</td></tr>`};
   modal(`<h2>Alternative per ${esc(pl.mealNames[mi])}<button class="ic" data-close>✕</button></h2>
-   <p class="small mute">Per ogni alimento propongo sostituti con lo stesso nutriente principale (proteine per carne/pesce, carboidrati per pasta/pane…) e calorie entro ±15%. Spunta quelli da dare al paziente: compariranno sotto l'alimento e nel PDF come “oppure: …”.</p>
+   <p class="small mute">Propongo alimenti con <b>profilo nutrizionale simile</b> (stessa ripartizione di proteine, carboidrati e grassi) e grammi calcolati sul nutriente principale, con calorie entro ±15%. Puoi cambiare i grammi, filtrare la lista o aggiungere un alimento a mano. Quelli spuntati compaiono sotto l'alimento e nel PDF come “oppure: …”.</p>
    <div class="row" style="margin-bottom:8px"><button class="sm" id="auto3">Scegli in automatico le 3 migliori</button><button class="sm" id="none">Togli tutte</button></div>
-   ${m.items.map((it,ii)=>{const f=FM[it.fid];if(!f)return'';const n0=nut([it]);return`<div style="margin-bottom:12px"><b>${esc(f.n)} ${it.g} g</b> <span class="small mute">${fmt(n0.kcal)} kcal · P ${r1(n0.p)} · C ${r1(n0.c)} · G ${r1(n0.f)}</span>
-     ${lists[ii].length?`<table><tr><th style="width:24px"></th><th>Alternativa</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr>${lists[ii].map((x,k)=>`<tr><td><input type="checkbox" data-ii="${ii}" data-k="${k}" ${sel[ii].has(x.f.id)?'checked':''}></td><td>${esc(x.f.n)}</td><td class="n"><b>${x.g}</b></td><td class="n">${fmt(x.n.kcal)} <span class="small ${Math.abs(x.dk)<=.05?'st-ok':'st-warn'}">${sign(r0(x.dk*100))}%</span></td><td class="n pc">${r1(x.n.p)}</td><td class="n cc">${r1(x.n.c)}</td><td class="n fc">${r1(x.n.f)}</td></tr>`).join('')}</table>`:'<div class="small mute">Nessuna alternativa abbastanza simile nel database.</div>'}</div>`}).join('')}
+   ${m.items.map((it,ii)=>{const f=FM[it.fid];if(!f)return'';const n0=nut([it]);return`<div style="margin-bottom:14px" data-item="${ii}"><div class="row" style="justify-content:space-between"><div><b>${esc(f.n)} ${it.g} g</b> <span class="small mute">${fmt(n0.kcal)} kcal · P ${r1(n0.p)} · C ${r1(n0.c)} · G ${r1(n0.f)}</span></div><div class="row"><input class="flt" data-fi="${ii}" placeholder="filtra…" style="width:130px;padding:3px 6px"><button class="sm" data-man="${ii}">+ aggiungi a mano</button></div></div>
+     <div style="max-height:260px;overflow:auto;margin-top:4px"><table><thead><tr><th style="width:24px"></th><th>Alternativa</th><th class="n">g</th><th class="n">kcal</th><th class="n pc">P</th><th class="n cc">C</th><th class="n fc">G</th></tr></thead><tbody data-tb="${ii}">${rows[ii].map((r,k)=>rowHtml(it,ii,r,k)).join('')||''}</tbody></table>${rows[ii].length?'':'<div class="small mute" data-empty="'+ii+'">Nessuna alternativa abbastanza simile nel database: aggiungila a mano.</div>'}</div></div>`}).join('')}
    <div class="row" style="justify-content:flex-end"><button data-close>Annulla</button><button class="pri" id="ok">Salva alternative</button></div>`,(md,close)=>{
-    const boxes=()=>[...md.querySelectorAll('input[type=checkbox]')];
+    const boxes=()=>[...md.querySelectorAll('input[type=checkbox][data-ii]')];
+    const bindRow=tr=>{const gi=tr.querySelector('input.g');gi.oninput=()=>{const ii=+gi.dataset.gi,k=+gi.dataset.gk;rows[ii][k].g=+gi.value||0;const it=m.items[ii];const n0=nut([it]);const n=nut([{fid:rows[ii][k].fid,g:rows[ii][k].g}]);const dk=n0.kcal?(n.kcal-n0.kcal)/n0.kcal:0;tr.querySelector('[data-v=kcal]').innerHTML=`${fmt(n.kcal)} <span class="small ${Math.abs(dk)<=.05?'st-ok':'st-warn'}">${sign(r0(dk*100))}%</span>`;tr.querySelector('[data-v=p]').textContent=r1(n.p);tr.querySelector('[data-v=c]').textContent=r1(n.c);tr.querySelector('[data-v=f]').textContent=r1(n.f);tr.querySelector('input[type=checkbox]').checked=true}};
+    md.querySelectorAll('tr[data-row]').forEach(bindRow);
+    md.querySelectorAll('.flt').forEach(inp=>inp.oninput=()=>{const t=norm(inp.value).split(/\s+/).filter(Boolean);md.querySelectorAll(`tbody[data-tb="${inp.dataset.fi}"] tr`).forEach(tr=>tr.hidden=!t.every(w=>tr.dataset.name.includes(w)))});
+    md.querySelectorAll('[data-man]').forEach(b=>b.onclick=()=>{const ii=+b.dataset.man;const it=m.items[ii];pickFoodDialog('Aggiungi alternativa a '+FM[it.fid].n,f=>{const r={fid:f.id,g:equivGrams(it,f),on:true};rows[ii].unshift(r);
+      // ridisegna la tabella di quell'alimento
+      const tb=md.querySelector(`tbody[data-tb="${ii}"]`);tb.innerHTML=rows[ii].map((r,k)=>rowHtml(it,ii,r,k)).join('');tb.querySelectorAll('tr[data-row]').forEach(bindRow);const e=md.querySelector(`[data-empty="${ii}"]`);e&&e.remove();const gi=tb.querySelector('input.g');gi&&(gi.focus(),gi.select())})});
     md.querySelector('#auto3').onclick=()=>boxes().forEach(b=>b.checked=+b.dataset.k<3&&!['Verdure','Oli e grassi'].includes(FM[m.items[+b.dataset.ii].fid]?.cat));
     md.querySelector('#none').onclick=()=>boxes().forEach(b=>b.checked=false);
-    md.querySelector('#ok').onclick=()=>{m.items.forEach(it=>it.alts=[]);boxes().filter(b=>b.checked).forEach(b=>{const ii=+b.dataset.ii,x=lists[ii][+b.dataset.k];m.items[ii].alts.push({fid:x.f.id,g:x.g})});save();close();vPianoKeep(mi);toast('Alternative salvate')}});
+    md.querySelector('#ok').onclick=()=>{m.items.forEach(it=>it.alts=[]);boxes().filter(b=>b.checked).forEach(b=>{const ii=+b.dataset.ii,r=rows[ii][+b.dataset.k];if(r.g>0)m.items[ii].alts.push({fid:r.fid,g:r.g})});save();close();vPianoKeep(mi);toast('Alternative salvate')}});
+}
+function pickFoodDialog(title,cb){
+  modal(`<h2>${esc(title)}<button class="ic" data-close>✕</button></h2><input id="pq" placeholder="Cerca alimento…" style="width:100%;margin-bottom:8px" autocomplete="off"><div class="list" id="pl"></div><p class="small mute">Non lo trovi? <a href="#" id="pnew">Crealo a mano</a> oppure <a href="#" id="pweb">cercalo su internet</a>.</p>`,(m,close)=>{
+    const q=m.querySelector('#pq');let res=[];const draw=()=>{res=search(q.value,20);m.querySelector('#pl').innerHTML=res.map((f,i)=>`<div class="it" data-i="${i}"><span>${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}</span><span class="small mute">${f.kcal} kcal · P${f.p} C${f.c} G${f.f}</span></div>`).join('');m.querySelectorAll('#pl [data-i]').forEach(el=>el.onclick=()=>{close();cb(res[+el.dataset.i])})};
+    q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter'&&res[0]){close();cb(res[0])}};q.focus();
+    m.querySelector('#pnew').onclick=e=>{e.preventDefault();close();foodDialog(null,{n:q.value.trim(),cat:guessCat(q.value),kcal:0,p:0,c:0,f:0,fib:0},cb)};
+    m.querySelector('#pweb').onclick=e=>{e.preventDefault();close();onlineDialog(q.value.trim(),cb)}});
 }
 // ---------- Ribilanciamento automatico delle grammature ----------
 function suggestRebalance(pl,day,fixed,manual){
@@ -1209,18 +1231,18 @@ function foodDialog(f,pre,cb){
   <div class="row" style="justify-content:space-between;margin-top:12px">${isNew?'<span></span>':'<button class="dang" id="del">Elimina</button>'}<div class="row"><button data-close>Annulla</button><button class="pri" id="ok">Salva</button></div></div>`,(m,close)=>{
     const v=k=>m.querySelector('#a_'+k).value;const chk=()=>{const est=v('p')*4+v('c')*3.75+v('f')*9;m.querySelector('#chk').textContent=`Controllo: kcal calcolate dai macronutrienti ≈ ${r0(est)} (alcol e arrotondamenti possono spiegare piccole differenze).`};m.querySelectorAll('input').forEach(i=>i.oninput=chk);chk();
     m.querySelector('#ok').onclick=()=>{if(!v('n').trim())return alert('Inserisci il nome');const rec={n:v('n').trim(),cat:v('cat').trim()||'Altro',kcal:+v('kcal'),p:+v('p'),c:+v('c'),f:+v('f'),fib:+v('fib')};if(!rec.kcal)rec.kcal=r0(rec.p*4+rec.c*4+rec.f*9);let nf;if(isNew){nf={id:'u'+uid(),...rec};S.foods.push(nf)}else Object.assign(f,rec);refreshFM();save();close();if(cb)cb(nf||f);else vAlimenti()};
-    const d=m.querySelector('#del');d&&(d.onclick=()=>{const used=S.plans.some(pl=>pl.days.some(dd=>dd.meals.some(mm=>mm.items.some(i=>i.fid===f.id))));if(used&&!confirm('Questo alimento è usato in alcuni piani. Eliminarlo comunque?'))return;if(f.src==='CH')(S.chDeleted=S.chDeleted||[]).push(f.id);S.foods=S.foods.filter(x=>x!==f);refreshFM();save();close();vAlimenti()});
+    const d=m.querySelector('#del');d&&(d.onclick=()=>{const used=S.plans.some(pl=>pl.days.some(dd=>dd.meals.some(mm=>mm.items.some(i=>i.fid===f.id))));if(used&&!confirm('Questo alimento è usato in alcuni piani. Eliminarlo comunque?'))return;if(f.src==='CH'||/^b\d/.test(f.id))(S.chDeleted=S.chDeleted||[]).push(f.id);S.foods=S.foods.filter(x=>x!==f);refreshFM();save();close();vAlimenti()});
     m.querySelector('#a_n').focus()});
 }
 
 // ---------- Ricerca online (Open Food Facts: banca dati libera di prodotti confezionati) ----------
-function guessCat(t){t=norm(t);const R=[['Latte e yogurt','yogurt|latte|skyr|kefir|bevanda'],['Formaggi','formagg|mozzarell|ricotta|grana|parmigian|stracchino|feta|philadelphia|fiocchi di latte'],['Salumi','prosciutto|bresaola|salame|speck|mortadella|fesa'],['Pesce','tonno|salmone|merluzzo|sgombro|alici|pesce|gamber'],['Legumi','ceci|lenticch|fagiol|piselli|soia|tofu|hummus|legum'],['Frutta secca e semi','mandorl|noci|nocciol|anacard|pistacch|arachid|semi'],['Dolci e altro','biscott|cioccolat|merendin|crema|marmellat|confettur|wafer|torta|barretta|protein'],['Cereali e derivati','pasta|riso|pane|gallett|cracker|fette|cereal|avena|muesli|farro|orzo|grissin|piadin|cous|quinoa|farina|gnocchi'],['Oli e grassi','olio|burro|margarin|pesto'],['Verdure','verdur|minestron|passata|pomodor|spinac|insalat'],['Frutta','frutta|mela|pera|banana|frutti']];for(const [c,rx] of R)if(new RegExp(rx).test(t))return c;return'Altro'}
+function guessCat(t){t=norm(t);const R=[['Latte e yogurt','yogurt|latte|skyr|kefir|bevanda'],['Formaggi','formagg|mozzarell|ricotta|grana|parmigian|stracchino|feta|philadelphia|fiocchi di latte'],['Salumi','prosciutto|bresaola|salame|speck|mortadella|fesa'],['Pesce','tonno|salmone|merluzzo|sgombro|alici|pesce|gamber'],['Legumi','ceci|lenticch|fagiol|piselli|soia|tofu|hummus|legum'],['Frutta secca e semi','mandorl|noci|nocciol|anacard|pistacch|arachid|semi'],['Dolci e altro','biscott|cioccolat|merendin|crema|marmellat|confettur|wafer|torta|barretta|protein'],['Cereali e derivati','pasta|riso|pane|panfiocc|schiacciatin|tarall|bruschett|gallett|cracker|fette|cereal|avena|muesli|farro|orzo|grissin|piadin|cous|quinoa|farina|gnocchi'],['Oli e grassi','olio|burro|margarin|pesto'],['Verdure','verdur|minestron|passata|pomodor|spinac|insalat'],['Frutta','frutta|mela|pera|banana|frutti']];for(const [c,rx] of R)if(new RegExp(rx).test(t))return c;return'Altro'}
 function onlineDialog(q0,cb){
   modal(`<h2>Cerca alimento su internet<button class="ic" data-close>✕</button></h2>
    <p class="small mute">Cerca nella banca dati gratuita <b>Open Food Facts</b> (prodotti confezionati venduti in Italia, valori presi dalle etichette). Puoi scrivere il nome con la marca (es. “gallette riso Esselunga”) oppure il <b>codice a barre</b>. Prima di salvare puoi controllare e correggere i valori.</p>
    <div class="row"><input id="oq" style="flex:1" value="${esc(q0)}" placeholder="Nome prodotto, marca o codice a barre"><button class="pri" id="ogo">Cerca</button></div>
    <div id="ores" style="margin-top:10px"></div>`,(m,close)=>{
-    const box=m.querySelector('#ores');let items=[];const bindManual=()=>{const b=m.querySelector('#manual');b&&(b.onclick=()=>{close();foodDialog(null,{n:m.querySelector('#oq').value.trim(),cat:'Altro',kcal:0,p:0,c:0,f:0,fib:0},cb)})};
+    const box=m.querySelector('#ores');let items=[];const bindManual=()=>{const b=m.querySelector('#manual');b&&(b.onclick=()=>{close();foodDialog(null,{n:m.querySelector('#oq').value.trim(),cat:guessCat(m.querySelector('#oq').value),kcal:0,p:0,c:0,f:0,fib:0},cb)})};
     const go=async()=>{const q=m.querySelector('#oq').value.trim();if(!q)return;box.innerHTML='<div class="mute">Ricerca in corso…</div>';
       const F='code,product_name,product_name_it,brands,quantity,nutriments,categories';
       try{let prods=[];
