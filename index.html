@@ -1109,23 +1109,37 @@ function pickFoodDialog(title,cb){
 // ---------- Ribilanciamento automatico delle grammature ----------
 function suggestRebalance(pl,day,fixed,manual){
   const box=$('#sugg');if(!box)return;const T=targetG(pl.target);if(!T.kcal){box.innerHTML='';return}
-  const items=day.meals.flatMap((m,mi)=>m.items.map(it=>({it,mi}))).filter(x=>FM[x.it.fid]);
   const n=dayNut(day);const dk=(n.kcal-T.kcal)/T.kcal;
   if(!manual&&Math.abs(dk)<=.03&&['p','c','f'].every(k=>!T[k]||Math.abs(n[k]-T[k])/T[k]<=.10)){box.innerHTML='';return}
-  const free=items.filter(x=>x.it!==fixed&&x.it.g>0&&nut([x.it]).kcal>=25&&FM[x.it.fid].cat!=='Verdure');
-  if(!free.length){box.innerHTML='';return}
-  const K=['kcal','p','c','f'],W={kcal:4,p:1,c:1,f:1},lam=.03;
-  const A=free.map(x=>nut([x.it]));const tot={...n};const s=free.map(()=>1);
-  for(let iter=0;iter<60;iter++)free.forEach((x,i)=>{let num=lam,den=lam;K.forEach(k=>{if(!T[k])return;const r=T[k]-(tot[k]-s[i]*A[i][k]);num+=W[k]*A[i][k]*r/T[k]**2;den+=W[k]*A[i][k]**2/T[k]**2});let ns=Math.min(1.6,Math.max(.4,num/den));K.forEach(k=>tot[k]+=(ns-s[i])*A[i][k]);s[i]=ns});
-  const ch=free.map((x,i)=>({x,ng:rg(x.it.g*s[i])})).filter(c=>Math.abs(c.ng-c.x.it.g)>=Math.max(3,c.x.it.g*.08));
-  if(!ch.length){box.innerHTML=manual?'<div class="sugg">Le grammature sono già il più vicino possibile all\'obiettivo.</div>':'';return}
-  const after=dayNut({meals:day.meals.map(m=>({items:m.items.map(it=>{const c=ch.find(c=>c.x.it===it);return c?{...it,g:c.ng}:it})}))});
-  box.innerHTML=`<div class="sugg"><b>💡 Consiglio:</b> il giorno è a ${fmt(n.kcal)} kcal (${dk>=0?'+':''}${fmt(n.kcal-T.kcal)} rispetto all'obiettivo) · P ${r0(n.p)}/${r0(T.p)} g · C ${r0(n.c)}/${r0(T.c)} g · G ${r0(n.f)}/${r0(T.f)} g. Per riavvicinarti propongo:
-   <ul>${ch.map(c=>`<li>${esc(pl.mealNames[c.x.mi])}: ${esc(FM[c.x.it.fid].n)} <b>${c.x.it.g} → ${c.ng} g</b></li>`).join('')}</ul>
-   <span class="small">Dopo: <b>${fmt(after.kcal)} kcal</b> · P ${r0(after.p)}/${r0(T.p)} g · C ${r0(after.c)}/${r0(T.c)} g · G ${r0(after.f)}/${r0(T.f)} g</span>
-   <div class="row" style="margin-top:6px"><button class="sm pri" id="sgOk">Applica</button><button class="sm" id="sgNo">Ignora</button></div></div>`;
-  $('#sgOk').onclick=()=>{ch.forEach(c=>{const it=c.x.it;if(it.alts&&it.g)it.alts.forEach(a=>a.g=rg(a.g*c.ng/it.g));it.g=c.ng});save();const y=window.scrollY;vPiano();window.scrollTo(0,y);toast('Grammature aggiornate')};
-  $('#sgNo').onclick=()=>box.innerHTML='';
+  const all=day.meals.flatMap((m,mi)=>m.items.map(it=>({it,mi}))).filter(x=>FM[x.it.fid]);
+  // righe modificabili: alimenti con almeno 25 kcal (verdure escluse); il resto resta fisso
+  const R=all.filter(x=>x.it.g>0&&nut([x.it]).kcal>=25&&FM[x.it.fid].cat!=='Verdure').map(x=>({...x,g0:x.it.g,g:x.it.g,lock:x.it===fixed}));
+  if(!R.length){box.innerHTML='';return}
+  const fixedTot=nut(all.filter(x=>!R.some(r=>r.it===x.it)).map(x=>x.it));
+  const per=R.map(r=>{const f=FM[r.it.fid];return{kcal:f.kcal/100,p:f.p/100,c:f.c/100,f:f.f/100}});
+  const K=['kcal','p','c','f'],W={kcal:5,p:1.5,c:1,f:1.2},lam=.004;
+  const tot=()=>{const t={...fixedTot};R.forEach((r,i)=>K.forEach(k=>t[k]+=per[i][k]*r.g));return t};
+  const obj=t=>K.reduce((a,k)=>a+(T[k]?W[k]*((t[k]-T[k])/T[k])**2:0),0)+R.reduce((a,r)=>a+(r.lock?0:lam*((r.g-r.g0)/r.g0)**2),0);
+  const solve=()=>{
+    // 1) ottimizzazione continua (discesa per coordinate) sui soli alimenti non bloccati
+    const t=tot();for(let it=0;it<120;it++)R.forEach((r,i)=>{if(r.lock)return;let num=lam/r.g0,den=lam/r.g0**2;K.forEach(k=>{if(!T[k])return;const a=per[i][k],rest=t[k]-a*r.g;num+=W[k]*a*(T[k]-rest)/T[k]**2;den+=W[k]*a*a/T[k]**2});let ng=Math.min(r.g0*2.2,Math.max(r.g0*.25,num/den));K.forEach(k=>t[k]+=per[i][k]*(ng-r.g));r.g=ng});
+    // 2) arrotondamento e rifinitura a passi interi
+    R.forEach(r=>{if(!r.lock)r.g=rg(r.g)});
+    for(let pass=0;pass<40;pass++){let imp=false;R.forEach(r=>{if(r.lock)return;const st=r.g>=30?5:1;const b=obj(tot());for(const d of[st,-st]){const old=r.g;if(old+d<=0)continue;r.g=old+d;if(obj(tot())<b-1e-9){imp=true;break}r.g=old}});if(!imp)break}
+  };
+  const draw=()=>{const a=tot();const cls=k=>status(a[k],T[k]);
+    box.innerHTML=`<div class="sugg"><div class="row" style="justify-content:space-between"><div><b>💡 Ribilanciamento:</b> ora il giorno è a ${fmt(n.kcal)} kcal · P ${r0(n.p)}/${r0(T.p)} · C ${r0(n.c)}/${r0(T.c)} · G ${r0(n.f)}/${r0(T.f)} g</div><span class="small mute">Cambia un valore e premi Invio: il resto si ricalcola. 🔒 = non toccare.</span></div>
+     <div style="max-height:170px;overflow:auto;margin:6px 0"><table><tr><th style="width:30px">🔒</th><th>Pasto</th><th>Alimento</th><th class="n">ora</th><th class="n">proposta g</th></tr>
+     ${R.map((r,i)=>`<tr><td><input type="checkbox" data-lk="${i}" ${r.lock?'checked':''}></td><td class="small mute">${esc(pl.mealNames[r.mi])}</td><td>${esc(FM[r.it.fid].n)}</td><td class="n">${r.g0}</td><td class="n"><input type="number" min="0" step="${r.g>=30?5:1}" data-rg="${i}" value="${r.g}" style="width:72px;text-align:right;padding:2px 5px;${r.g!==r.g0?'font-weight:700;border-color:var(--warn)':''}"></td></tr>`).join('')}</table></div>
+     <div class="small">Risultato: <b class="${cls('kcal')}">${fmt(a.kcal)}/${fmt(T.kcal)} kcal</b> · <span class="${cls('p')}">P ${r0(a.p)}/${r0(T.p)} g</span> · <span class="${cls('c')}">C ${r0(a.c)}/${r0(T.c)} g</span> · <span class="${cls('f')}">G ${r0(a.f)}/${r0(T.f)} g</span></div>
+     <div class="row" style="margin-top:6px"><button class="sm pri" id="sgOk">Applica</button><button class="sm" id="sgRe">Sblocca tutto e ricalcola</button><button class="sm" id="sgNo">Ignora</button></div></div>`;
+    box.querySelectorAll('[data-rg]').forEach(inp=>{const go=()=>{const r=R[+inp.dataset.rg];const v=+inp.value;if(!(v>=0)||v===r.g)return;r.g=v;r.lock=true;solve();draw();const nx=box.querySelector(`[data-rg="${+inp.dataset.rg}"]`);nx&&nx.focus()};inp.addEventListener('change',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})});
+    box.querySelectorAll('[data-lk]').forEach(c=>c.onchange=()=>{R[+c.dataset.lk].lock=c.checked;solve();draw()});
+    $('#sgRe').onclick=()=>{R.forEach(r=>{r.lock=r.it===fixed;if(!r.lock)r.g=r.g0});solve();draw()};
+    $('#sgOk').onclick=()=>{R.forEach(r=>{const it=r.it;if(r.g===it.g)return;if(it.alts&&it.g)it.alts.forEach(a=>a.g=rg(a.g*r.g/it.g));it.g=r.g});save();const y=window.scrollY;vPiano();window.scrollTo(0,y);toast('Grammature aggiornate')};
+    $('#sgNo').onclick=()=>box.innerHTML='';
+  };
+  solve();draw();
 }
 function mainMacro(f){if(['Carne','Pesce','Uova','Salumi'].includes(f.cat))return'p';if(['Cereali e derivati','Tuberi','Frutta'].includes(f.cat))return'c';if(['Oli e grassi','Frutta secca e semi'].includes(f.cat))return'f';return'kcal'}
 function subDialog(pl,mi,ii){
