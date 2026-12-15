@@ -906,7 +906,7 @@ function search(q,limit=12){const toks=norm(q).split(/\s+/).filter(Boolean);if(!
 function curPatient(){return S.patients.find(p=>p.id===S.ui.patientId)}
 function curPlan(){return S.plans.find(p=>p.id===S.ui.planId)}
 function patName(p){return p?((p.cognome||'')+' '+(p.nome||'')).trim()||'(senza nome)':''}
-function modal(html,onMount){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML='<div class="modal">'+html+'</div>';bg.addEventListener('mousedown',e=>{if(e.target===bg)bg.remove()});document.body.appendChild(bg);const close=()=>bg.remove();bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);const esch=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esch)}};document.addEventListener('keydown',esch);onMount&&onMount(bg.querySelector('.modal'),close);return close}
+function modal(html,onMount){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML='<div class="modal">'+html+'</div>';bg.addEventListener('mousedown',e=>{if(e.target===bg)bg.remove()});document.body.appendChild(bg);const close=()=>bg.remove();bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);const esch=e=>{if(e.key==='Escape'){const all=document.querySelectorAll('.modal-bg');if(all[all.length-1]!==bg&&document.body.contains(bg))return;close();document.removeEventListener('keydown',esch)}};document.addEventListener('keydown',esch);onMount&&onMount(bg.querySelector('.modal'),close);return close}
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 // ---------- Navigazione ----------
@@ -963,18 +963,23 @@ function bindPatientForm(p){
 function openPlan(id){const pl=S.plans.find(x=>x.id===id);S.ui.planId=id;S.ui.patientId=pl.patientId;S.ui.day=0;S.ui.view='piano';save();render()}
 function emptyPlan(p,nd=7){const sg=suggestKcal(p);return{id:uid(),patientId:p.id,nome:'Piano '+new Date().toLocaleDateString('it-IT'),data:new Date().toISOString().slice(0,10),target:gTarget(sg?sg.tdee:1800,20,50,30),mealNames:[...DEFAULT_MEALS],days:Array.from({length:nd},(_,i)=>({name:WEEK[i]||('Giorno '+(i+1)),meals:DEFAULT_MEALS.map(()=>({items:[],note:''}))})),note:''}}
 function newPlanDialog(p){
-  const others=S.plans;const dayT=S.templates.filter(t=>t.tipo==='giorno');
+  const dayT=S.templates.filter(t=>t.tipo==='giorno');const mine=S.plans.filter(x=>x.patientId===p.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));const others=S.plans.filter(x=>x.patientId!==p.id);const L=S.lib||[];
+  const it=(attr,id,label,right)=>`<div class="it" data-${attr}="${id}" data-s="${esc(norm(label))}"><span>${label}</span><span class="mute small">${right}</span></div>`;
   modal(`<h2>Nuovo piano per ${esc(patName(p))}<button class="ic" data-close>✕</button></h2>
-   <div class="fgrid"><div><label>Numero di giorni</label><select id="nd">${[1,2,3,4,5,6,7].map(n=>`<option ${n===7?'selected':''}>${n}</option>`).join('')}</select></div></div>
+   <div class="row"><div><label>Numero di giorni (piano vuoto o modello)</label><select id="nd">${[1,2,3,4,5,6,7].map(n=>`<option ${n===7?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1"><label>Cerca</label><input id="npq" placeholder="Cerca tra piani e diete…" style="width:100%"></div></div>
    <p><b>Come vuoi partire?</b></p>
-   <div class="list">
-    <div class="it" data-m="vuoto"><span>Piano vuoto</span></div>
-    ${dayT.length?`<div class="mute small" style="margin:8px 0 2px">Da un modello di giornata (copiato su tutti i giorni)</div>`+dayT.map(t=>`<div class="it" data-t="${t.id}"><span>${esc(t.nome)}</span><span class="mute small">${fmt(nut(t.meals.flatMap(m=>m.items)).kcal)} kcal</span></div>`).join(''):''}
-    ${others.length?`<div class="mute small" style="margin:8px 0 2px">Copia da un piano esistente</div>`+others.map(o=>`<div class="it" data-p="${o.id}"><span>${esc(o.nome)} <span class="tag">${esc(patName(S.patients.find(x=>x.id===o.patientId)))}</span></span><span class="mute small">${fmt(o.target.kcal)} kcal</span></div>`).join(''):''}
+   <div class="list" id="npl">
+    <div class="it" data-m="vuoto"><span>📄 Piano vuoto</span></div>
+    ${mine.length?`<div class="mute small grp" style="margin:8px 0 2px">Copia di un piano precedente di ${esc(patName(p))}</div>`+mine.map(o=>it('p',o.id,esc(o.nome),`${fmtD(o.data)} · ${fmt(o.target.kcal)} kcal`)).join(''):''}
+    ${L.length?`<div class="mute small grp" style="margin:8px 0 2px">Da una dieta importata</div>`+L.map(l=>it('l',l.id,esc(l.nome),`${l.days.length} ${l.days.length>1?'giorni':'giorno'} · ${fmt(libKcal(l))} kcal`)).join(''):`<div class="mute small grp" style="margin:8px 0 2px">Da una dieta importata: nessuna ancora (Impostazioni → Importa diete)</div>`}
+    ${dayT.length?`<div class="mute small grp" style="margin:8px 0 2px">Da un modello di giornata (copiato su tutti i giorni)</div>`+dayT.map(t=>it('t',t.id,esc(t.nome),`${fmt(nut(t.meals.flatMap(m=>m.items)).kcal)} kcal`)).join(''):''}
+    ${others.length?`<div class="mute small grp" style="margin:8px 0 2px">Copia dal piano di un altro paziente</div>`+others.map(o=>it('p',o.id,`${esc(o.nome)} <span class="tag">${esc(patName(S.patients.find(x=>x.id===o.patientId)))}</span>`,`${fmt(o.target.kcal)} kcal`)).join(''):''}
    </div>`,(m,close)=>{
-    m.querySelectorAll('.it').forEach(el=>el.onclick=()=>{const nd=+m.querySelector('#nd').value;let pl=emptyPlan(p,nd);
+    m.querySelector('#npq').oninput=e=>{const q=norm(e.target.value);m.querySelectorAll('#npl [data-s]').forEach(el=>el.style.display=!q||el.dataset.s.includes(q)?'':'none')};
+    m.querySelectorAll('#npl .it').forEach(el=>el.onclick=()=>{const nd=+m.querySelector('#nd').value;let pl=emptyPlan(p,nd);
       if(el.dataset.t){const t=S.templates.find(x=>x.id===el.dataset.t);pl.mealNames=[...t.mealNames];pl.days.forEach(d=>d.meals=clone(t.meals))}
       if(el.dataset.p){const src=S.plans.find(x=>x.id===el.dataset.p);pl=clone(src);pl.id=uid();pl.patientId=p.id;pl.nome=src.nome+' (copia)';pl.data=new Date().toISOString().slice(0,10)}
+      if(el.dataset.l){const lib=L.find(x=>x.id===el.dataset.l);const miss=libAllItems(lib).filter(x=>!x.fid||!FM[x.fid]).length;if(miss&&!confirm(`In questa dieta ci sono alimenti non abbinati al database: verranno saltati. Puoi abbinarli in Impostazioni → Importa diete.\n\nContinuare?`))return;pl=libToPlan(lib,p)}
       S.plans.push(pl);save();close();openPlan(pl.id)});
    });
 }
@@ -1146,10 +1151,10 @@ function altsDialog(pl,mi){
     md.querySelector('#none').onclick=()=>boxes().forEach(b=>b.checked=false);
     md.querySelector('#ok').onclick=()=>{m.items.forEach(it=>it.alts=[]);boxes().filter(b=>b.checked).forEach(b=>{const ii=+b.dataset.ii,r=rows[ii][+b.dataset.k];if(r.g>0)m.items[ii].alts.push({fid:r.fid,g:r.g})});save();close();vPianoKeep(mi);toast('Alternative salvate')}});
 }
-function pickFoodDialog(title,cb){
+function pickFoodDialog(title,cb,q0){
   modal(`<h2>${esc(title)}<button class="ic" data-close>✕</button></h2><input id="pq" placeholder="Cerca alimento…" style="width:100%;margin-bottom:8px" autocomplete="off"><div class="list" id="pl"></div><p class="small mute">Non lo trovi? <a href="#" id="pnew">Crealo a mano</a> oppure <a href="#" id="pweb">cercalo su internet</a>.</p>`,(m,close)=>{
     const q=m.querySelector('#pq');let res=[];const draw=()=>{res=search(q.value,20);m.querySelector('#pl').innerHTML=res.map((f,i)=>`<div class="it" data-i="${i}"><span>${esc(f.n)}${f.src==='CH'?' <small class="tag">CH</small>':''}</span><span class="small mute">${f.kcal} kcal · P${f.p} C${f.c} G${f.f}</span></div>`).join('');m.querySelectorAll('#pl [data-i]').forEach(el=>el.onclick=()=>{close();cb(res[+el.dataset.i])})};
-    q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter'&&res[0]){close();cb(res[0])}};q.focus();
+    q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter'&&res[0]){close();cb(res[0])}};if(q0){q.value=q0;draw();if(!res.length){q.value=mtoks(q0).slice(0,2).join(' ');draw()}}q.focus();
     m.querySelector('#pnew').onclick=e=>{e.preventDefault();close();foodDialog(null,{n:q.value.trim(),cat:guessCat(q.value),kcal:0,p:0,c:0,f:0,fib:0},cb)};
     m.querySelector('#pweb').onclick=e=>{e.preventDefault();close();onlineDialog(q.value.trim(),cb)}});
 }
@@ -1474,13 +1479,91 @@ function onlineDialog(q0,cb){
 }
 
 // ================= IMPOSTAZIONI / BACKUP =================
+function nbRowsFromPage(tc){const rows=[];for(const it0 of tc.items){const it={...it0,str:(it0.str||'').replace(/\u0000/g,'(')};if(!it.str.trim())continue;const y=Math.round(it.transform[5]),x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<=3);if(!r){r={y,its:[]};rows.push(r)}r.its.push({x,s:it.str,h:it.height})}
+ rows.sort((a,b)=>b.y-a.y);return rows.map(r=>{r.its.sort((a,b)=>a.x-b.x);return{x:r.its[0].x,h:Math.max(...r.its.map(t=>t.h)),parts:r.its.map(t=>t.s.trim()).filter(Boolean)}}).map(r=>{const p=[];r.parts.forEach(x=>{if(p.length&&/\($/.test(p[p.length-1]))p[p.length-1]+=x;else p.push(x)});r.parts=p;return r})}
+function nbFixName(s){s=s.replace(/\s+/g,' ').trim();if(/\)$/.test(s)&&!/\(/.test(s)){const i=s.lastIndexOf(' ',s.length-2);const k=s.search(/\s[A-ZÀ-Ý][^\s]*\)$/);s=k>0?s.slice(0,k)+' ('+s.slice(k+1):s}return s.replace(/\s+\)/,')')}
+function nbQty(parts){for(let i=parts.length-1;i>=1;i--){if(/^(g|gr|ml|kg)$/i.test(parts[i])&&/^\d+([.,]\d+)?$/.test(parts[i-1])){let j=i-1;while(j>0&&false)j--;return{i:i-1,g:+parts[i-1].replace(',','.')*(/kg/i.test(parts[i])?1000:1)}}}return null}
+function parseNutribook(rows){
+ const res={intro:'',introTitle:'',days:[]};let inPlan=false,mode='',day=null,meal=null,main=null,introOn=false,introT=[];
+ const getDay=n=>{let d=res.days.find(x=>x.name===n);if(!d){d={name:n,meals:[],note:''};res.days.push(d)}return d};
+ for(const r of rows){const t=r.parts.join(' ').replace(/\s+/g,' ').trim();if(!t)continue;
+  if(/powered by/i.test(t)&&/Elaborato da/i.test(t))continue;
+  if(r.h>=14&&r.h<20){ // section title
+   if(/^Pianificazione$/i.test(t)){inPlan=true;mode='';continue}
+   if(/^Riepilogo del piano/i.test(t)){mode='skip';continue}
+   if(/^Raccomandazioni$/i.test(t)){if(res.days.length){break}introOn=true;continue}
+   if(/^Giorno\s+\d+$/i.test(t)||inPlan){day=getDay(t);meal=null;inPlan=true;introOn=false;mode='';continue}
+   continue}
+  if(mode==='skip'&&!(r.h>=11&&r.h<14))continue;
+  if(r.h>=11&&r.h<14&&!/^Nota a /i.test(t)){ // meal header
+   if(!inPlan&&!/ - /.test(t)&&!res.days.length)continue;
+   inPlan=true;introOn=false;let dn,mn;const m=t.match(/^(.*?)\s+-\s+(.*)$/);if(m){dn=m[1];mn=m[2]}else{dn=day?day.name:'Giorno 1';mn=t}
+   day=getDay(dn);meal={name:mn,items:[],note:''};day.meals.push(meal);main=null;mode='';continue}
+  if(introOn&&!inPlan){if(r.h>=9.5&&r.h<11){if(!res.introTitle&&!introT.length){res.introTitle=t;continue}introT.push('## '+t)}else introT.push((r.x>45?'- ':'')+t);continue}
+  if(/^Nota a /i.test(t)&&day&&t.slice(7).trim()===day.name){mode='daynote';continue}
+  if(mode==='daynote'&&!meal){day.note+=(day.note?'\n':'')+t;continue}
+  if(!inPlan||!meal)continue;
+  if(/^Nota a /i.test(t)){mode='note';continue}
+  if(/^Il pasto è composto/i.test(t)){mode=/\.$/.test(t)?'':'compose';continue}
+  if(mode==='compose'){if(/\.$/.test(t))mode='';continue}
+  if(/^Puoi sostituire .* con:$/i.test(t)){mode='alt';continue}
+  if(mode==='note'){meal.note+=(meal.note?'\n':'')+t;continue}
+  const q=nbQty(r.parts);
+  if(q){const np=r.parts.slice(0,q.i);if(np.length>1&&/\)$/.test(np[np.length-1])&&!/\(/.test(np[np.length-1]))np[np.length-1]='('+np[np.length-1];const name=np.join(' ').replace(/\s+/g,' ').trim();const it={raw:name,g:q.g};
+   if(r.x<43||mode!=='alt'){it.alts=[];meal.items.push(it);main=it;mode=''}else if(main){main.alts.push(it)}continue}
+  if(r.x<43&&!q){meal.note+=(meal.note?'\n':'')+t}
+ }
+ res.intro=introT.join('\n');res.days=res.days.filter(d=>d.meals.some(m=>m.items.length));return res}
+// ---------- Importa diete (PDF Nutribook) ----------
+const PDFJS_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs',PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+let _pdfjs=null;async function loadPdfjs(){if(_pdfjs)return _pdfjs;const m=await import(PDFJS_URL);m.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;_pdfjs=m;return m}
+async function pdfRows(file){const pdfjs=await loadPdfjs();const doc=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let rows=[];for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);rows=rows.concat(nbRowsFromPage(await pg.getTextContent()))}return rows}
+const MSTOP=new Set(['di','da','e','con','al','alla','allo','ai','agli','alle','del','della','dello','dei','degli','delle','il','la','lo','le','gli','in','per','d','l','media','tipo','g']);
+function mtoks(s){return norm(s).replace(/['’]/g,' ').split(/[^a-z0-9%]+/).filter(t=>t.length>1&&!MSTOP.has(t))}
+const stem=t=>t.length>=4?t.replace(/[aeiou]$/,''):t;
+function matchFood(raw){const key=norm(raw).trim();S.foodAlias=S.foodAlias||{};const al=S.foodAlias[key];if(al&&FM[al])return{fid:al,sure:true};
+ const ex=S.foods.find(f=>norm(f.n)===key);if(ex)return{fid:ex.id,sure:true};
+ const base=raw.replace(/\s*\([^)]*\)\s*$/,'');const tk=mtoks(base);if(!tk.length)return{fid:null,sure:false};
+ let best=null,bs=-9;for(const f of S.foods){const ft=mtoks(f.n);const eq=(t,w)=>w.startsWith(stem(t))||(stem(w).length>=5&&t.startsWith(stem(w)));let m=0;tk.forEach(t=>{if(ft.some(w=>eq(t,w)))m++});if(!m)continue;const extra=ft.filter(w=>!tk.some(t=>eq(t,w))).length;const first=ft[0]&&eq(tk[0],ft[0]);
+  let sc=m/tk.length-.06*extra+(first?.15:(tk.length===1?-.5:0))+Math.min(.05,(S.usage[f.id]||0)*.005);if(f.src!=='CH')sc+=.02;if(sc>bs){bs=sc;best=f}}
+ if(!best||bs<.7)return{fid:null,sure:false};return{fid:best.id,sure:bs>=1.1}}
+function libAllItems(lib){const out=[];lib.days.forEach(d=>d.meals.forEach(m=>m.items.forEach(it=>{out.push(it);(it.alts||[]).forEach(a=>out.push(a))})));return out}
+function setImport(){const L=S.lib||[];
+ $('#setBody').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Importa diete</h2><div class="row"><button class="pri" id="libAdd">⬆ Carica PDF di Nutribook</button><input type="file" id="libFile" accept="application/pdf,.pdf" multiple hidden></div></div>
+ <p class="small mute">Carica i piani alimentari già fatti con Nutribook (anche più file insieme). Il programma legge giorni, pasti, alimenti, grammi, alternative e note, e li abbina agli alimenti del database. Poi, quando crei un nuovo piano, potrai partire da una di queste diete e modificarla.</p>
+ <div id="libProg"></div>
+ ${L.length?`<table><tr><th>Dieta</th><th>Importata il</th><th class="n">Giorni</th><th class="n">kcal medie</th><th>Alimenti</th><th></th></tr>${L.map(l=>{const all=libAllItems(l);const miss=all.filter(x=>!x.fid||!FM[x.fid]).length;return`<tr><td>${esc(l.nome)}</td><td>${fmtD(l.data)}</td><td class="n">${l.days.length}</td><td class="n">${fmt(libKcal(l))}</td><td>${miss?`<span class="flag f1">⚠ ${new Set(all.filter(x=>!x.fid||!FM[x.fid]).map(x=>norm(x.raw))).size} da abbinare</span>`:'<span class="small mute">tutti abbinati ✓</span>'}</td><td class="n" style="white-space:nowrap"><button class="sm" data-lrev="${l.id}">Abbina alimenti</button> <button class="sm" data-lren="${l.id}">Rinomina</button> <button class="sm dang" data-ldel="${l.id}">Elimina</button></td></tr>`}).join('')}</table>`:'<div class="mute">Nessuna dieta importata.</div>'}</div>`;
+ $('#libAdd').onclick=()=>$('#libFile').click();
+ $('#libFile').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;let done=[];for(const f of files){$('#libProg').innerHTML=`<p>⏳ Leggo “${esc(f.name)}”…</p>`;try{const rows=await pdfRows(f);const r=parseNutribook(rows);if(!r.days.length)throw new Error('non ho trovato giorni e pasti: è un piano esportato da Nutribook?');
+   const lib={id:uid(),nome:f.name.replace(/\.pdf$/i,'').replace(/_/g,' '),data:new Date().toISOString().slice(0,10),intro:r.intro,introTitle:r.introTitle,days:r.days};libAllItems(lib).forEach(it=>{const m=matchFood(it.raw);it.fid=m.fid;it.sure=m.sure});S.lib=S.lib||[];S.lib.push(lib);done.push(lib)}catch(err){alert(`Impossibile leggere “${f.name}”: ${err.message||err}`)}}
+  save();setImport();if(done.length===1)libReview(done[0]);else if(done.length)toast(done.length+' diete importate: controlla gli abbinamenti')};
+ document.querySelectorAll('[data-lrev]').forEach(b=>b.onclick=()=>libReview(L.find(l=>l.id===b.dataset.lrev)));
+ document.querySelectorAll('[data-lren]').forEach(b=>b.onclick=()=>{const l=L.find(x=>x.id===b.dataset.lren);const n=prompt('Nome della dieta',l.nome);if(n){l.nome=n;save();setImport()}});
+ document.querySelectorAll('[data-ldel]').forEach(b=>b.onclick=()=>{const l=L.find(x=>x.id===b.dataset.ldel);if(confirm(`Eliminare “${l.nome}” dalle diete importate? I piani già creati da questa dieta restano.`)){S.lib=L.filter(x=>x!==l);save();setImport()}});}
+function libKcal(l){const ks=l.days.map(d=>nut(d.meals.flatMap(m=>m.items.filter(it=>it.fid&&FM[it.fid])))).map(n=>n.kcal);return ks.length?ks.reduce((a,b)=>a+b,0)/ks.length:0}
+function libReview(lib){const groups={};libAllItems(lib).forEach(it=>{const k=norm(it.raw).trim();(groups[k]=groups[k]||{raw:it.raw,items:[]}).items.push(it)});
+ const G=Object.values(groups).sort((a,b)=>{const s=g=>!g.items[0].fid?0:(g.items[0].sure?2:1);return s(a)-s(b)||a.raw.localeCompare(b.raw)});
+ const row=(g,i)=>{const it=g.items[0];const f=it.fid&&FM[it.fid];return`<tr data-gi="${i}"><td>${esc(g.raw)} <span class="small mute">×${g.items.length}</span></td><td>${f?`${it.sure?'✓':'<span title="Abbinamento automatico da verificare">❓</span>'} ${esc(f.n)} <span class="small mute">${f.kcal} kcal</span>`:'<span class="flag f2">non abbinato</span>'}</td><td class="n" style="white-space:nowrap"><button class="sm" data-gch="${i}">Cerca</button> <button class="sm" data-gnew="${i}">Crea</button> <button class="sm" data-gweb="${i}">🔎 Internet</button>${f&&!it.sure?` <button class="sm" data-gok="${i}">OK</button>`:''}</td></tr>`};
+ modal(`<h2>Abbina gli alimenti: ${esc(lib.nome)}<button class="ic" data-close>✕</button></h2><p class="small mute">✓ abbinato · ❓ abbinato in automatico, controlla · <b>non abbinato</b>: scegli tu. <b>Cerca</b> = scegli dal database · <b>Crea</b> = nuovo alimento con i valori a mano · <b>Internet</b> = cerca su Open Food Facts. Gli abbinamenti vengono ricordati per le prossime diete importate. Gli alimenti non abbinati vengono saltati quando crei il piano.</p>
+  <div style="max-height:56vh;overflow:auto"><table id="lrTab"><tr><th>Nel PDF</th><th>Alimento nel database</th><th></th></tr>${G.map(row).join('')}</table></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" data-close>Fatto</button></div>`,(m,close)=>{
+  const setG=(i,f,sure=true)=>{const g=G[i];g.items.forEach(it=>{it.fid=f?f.id:null;it.sure=sure});if(f&&sure){S.foodAlias=S.foodAlias||{};S.foodAlias[norm(g.raw).trim()]=f.id}save();const tr=m.querySelector(`tr[data-gi="${i}"]`);tr.outerHTML=row(g,i);bind()};
+  const bind=()=>{m.querySelectorAll('[data-gch]').forEach(b=>b.onclick=()=>{const i=+b.dataset.gch;pickFoodDialog('Abbina “'+G[i].raw+'” a…',f=>setG(i,f),G[i].raw.replace(/\s*\([^)]*\)\s*$/,''))});
+   m.querySelectorAll('[data-gnew]').forEach(b=>b.onclick=()=>{const i=+b.dataset.gnew;foodDialog(null,{n:G[i].raw,cat:guessCat(G[i].raw),kcal:0,p:0,c:0,f:0,fib:0},f=>setG(i,f))});
+   m.querySelectorAll('[data-gweb]').forEach(b=>b.onclick=()=>{const i=+b.dataset.gweb;onlineDialog(G[i].raw.replace(/[()]/g,' '),f=>setG(i,f))});
+   m.querySelectorAll('[data-gok]').forEach(b=>b.onclick=()=>{const i=+b.dataset.gok;setG(i,FM[G[i].items[0].fid])})};bind();
+  const obs=new MutationObserver(()=>{if(!document.body.contains(m)){obs.disconnect();if(S.ui.view==='impostazioni'&&S.ui.setTab==='import')setImport()}});obs.observe(document.body,{childList:true})})}
+function libToPlan(lib,p){const names=[];lib.days.forEach(d=>d.meals.forEach(m=>{if(!names.includes(m.name))names.push(m.name)}));
+ const pl=emptyPlan(p,lib.days.length);pl.nome=lib.nome;pl.mealNames=names;
+ pl.days=lib.days.map(d=>({name:d.name,note:d.note||'',meals:names.map(mn=>{const m=d.meals.find(x=>x.name===mn);return{note:m?m.note||'':'',items:m?m.items.filter(it=>it.fid&&FM[it.fid]).map(it=>({fid:it.fid,g:it.g,alts:(it.alts||[]).filter(a=>a.fid&&FM[a.fid]).map(a=>({fid:a.fid,g:a.g}))})):[]}})}));
+ const ns=pl.days.map(d=>dayNut(d));const avg=k=>ns.reduce((s,n)=>s+n[k],0)/Math.max(1,ns.length);if(avg('kcal')>0)pl.target={kcal:Math.round(avg('kcal')/10)*10,pg:r0(avg('p')),cg:r0(avg('c')),fg:r0(avg('f'))};
+ if(lib.intro)pl.intro={title:lib.introTitle||'Obiettivo del piano alimentare',text:lib.intro};return pl}
 // ---------- Impostazioni ----------
-const SET_TABS=[['pdf','📄 Intestazione PDF'],['recs','📝 Raccomandazioni'],['portions','🥄 Porzioni pratiche'],['anam','📋 Anamnesi'],['conds','⚠ Allergie e problematiche'],['backup','💾 Backup']];
+const SET_TABS=[['pdf','📄 Intestazione PDF'],['recs','📝 Raccomandazioni'],['portions','🥄 Porzioni pratiche'],['anam','📋 Anamnesi'],['conds','⚠ Allergie e problematiche'],['import','📥 Importa diete'],['backup','💾 Backup']];
 let ptQ='',ptL='',ptN=10;
 function vImpostazioni(){const tab=S.ui.setTab||'pdf';
   $('#app').innerHTML=`<div class="chips settabs" style="margin-bottom:12px">${SET_TABS.map(([k,l])=>`<button class="${k===tab?'pri':''}" data-st="${k}">${l}</button>`).join('')}</div><div id="setBody"></div>`;
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{S.ui.setTab=b.dataset.st;save();vImpostazioni()});
-  ({pdf:setPdf,recs:setRecs,portions:setPortions,anam:setAnam,conds:setConds,backup:setBackup})[tab]();}
+  ({pdf:setPdf,recs:setRecs,portions:setPortions,anam:setAnam,conds:setConds,import:setImport,backup:setBackup})[tab]();}
 function setPdf(){const st=S.settings;
   $('#setBody').innerHTML=`<div class="card"><h2>Intestazione del PDF</h2><div class="fgrid"><div style="grid-column:span 2"><label>Nome professionista</label><input id="s_studio" value="${esc(st.studio)}" style="width:100%" placeholder="Dott.ssa …"></div><div style="grid-column:span 2"><label>Qualifica</label><input id="s_qualifica" value="${esc(st.qualifica||'')}" style="width:100%" placeholder="Biologa Nutrizionista"></div><div style="grid-column:span 2"><label>Frase in copertina</label><input id="s_motto" value="${esc(st.motto||'')}" style="width:100%" placeholder="Mangiare bene, per vivere bene"></div></div>
   <div class="row" style="margin-top:10px"><div><label>Logo (copertina del PDF)</label>${st.logo?`<img src="${st.logo}" style="max-height:80px;border:1px solid var(--line);border-radius:6px;padding:4px;background:#fff">`:'<span class="mute small">nessun logo</span>'}</div><button id="logoBtn">${st.logo?'Cambia logo':'Carica logo'}</button>${st.logo?'<button class="dang" id="logoDel">Togli</button>':''}${st.logo!==DEFAULT_LOGO?'<button id="logoDef">Usa logo RP</button>':''}<input type="file" id="logoFile" accept="image/*" hidden></div>
